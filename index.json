@@ -2564,7 +2564,8 @@
   "does": "Makes a map that moves: from the whole globe to one place, lands that take colour, ways that grow, names at their place.",
   "runs": "node",
   "needs": [
-   "node-modules"
+   "node-modules",
+   "world-atlas"
   ],
   "card": "no",
   "test": "test_map_film",

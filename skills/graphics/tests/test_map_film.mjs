@@ -40,6 +40,8 @@ try {
   said = e.message;
 }
 test('an unknown land is named, with one like it', said.includes('squareland'));
+const date = new Globe({ features: [{ properties: { name: 'D' }, geometry: { type: 'Polygon', coordinates: [[[170, 60], [-170, 60], [-170, 70], [170, 70], [170, 60]]] } }] });
+test('a land over the line of the date is not led round the earth', Math.abs(Math.abs(date.middle('D').at[0]) - 180) < 0.01 && date.lands[0].parts[0][0].every(p => p[0] < 0), JSON.stringify(date.middle('D')));
 const S = [{ t: 0, at: [0, 0], wide: 2000 }, { t: 4, at: [90, 0], wide: 1000, over: 3 }],
   W = Array.from({ length: 41 }, (_, i) => G.fly(S, i / 10));
 test('the camera stands, goes up, comes down', W[9].at[0] < 1e-6 && Math.max(...W.map(w => w.wide)) > 8000 && Math.abs(W[40].wide - 1000) < 1e-6 && Math.abs(W[40].at[0] - 90) < 1e-6);

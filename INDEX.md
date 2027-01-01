@@ -215,7 +215,7 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 
 | tool | what it does | runs in | card | needs |
 |---|---|---|---|---|
-| [`map_film`](skills/graphics/scripts/map_film.mjs) | Makes a map that moves: from the whole globe to one place, lands that take colour, ways that grow, names at their place. | node | no | node-modules |
+| [`map_film`](skills/graphics/scripts/map_film.mjs) | Makes a map that moves: from the whole globe to one place, lands that take colour, ways that grow, names at their place. | node | no | node-modules, world-atlas |
 | [`screen_demo`](skills/graphics/scripts/screen_demo.mjs) | Films how a web page or program in the browser is used: a cursor that glides, real clicks, real typing, the camera goes near. | node | no | node-modules |
 | [`words_fit`](skills/graphics/scripts/words_fit.mjs) | Finds words in a graphics page that are cut off, lie over each other, are too small for a phone or stand too short to be read. | node | no | node-modules |
 

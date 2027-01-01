@@ -16,6 +16,8 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show words_fit          # 
 python "$KIT/kit.py" get node-modules                                         # once: shows what it would fetch (45 MB); --yes after the user has agreed
 ```
 
+![A way from London to Iceland, drawn by map_film](references/map.jpg)
+
 ## Order of work
 
 1. **One sentence:** "The viewer sees [thing] do [action] in [place], and understands [idea]." If only cards, arrows and glowing boxes come to mind, the sentence is not finished.
@@ -35,6 +37,7 @@ python "$KIT/kit.py" get node-modules                                         # 
 | any HTML, SVG or CSS page as a film in 4K | `frames`; the page offers `window.at(seconds)` |
 | to know whether the words fit, in both shapes | `words_fit` |
 | a map that moves: globe to one land, ways that grow, lands that take colour | `map_film` |
+| (a complete map film to copy: [examples/map_iceland.json](examples/map_iceland.json)) | |
 | a program in the browser: gliding cursor, real clicks and typing, going near | `screen_demo` |
 | clay, flat cartoon colours with an outline, in Blender | `handmade` (skill `cartoon`) |
 | one graph that grows and cannot lie | `graph` (skill `edit`) |

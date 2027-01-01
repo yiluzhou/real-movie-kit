@@ -474,6 +474,26 @@
    ]
   },
   {
+   "id": "world-atlas",
+   "name": "world-atlas 2.0.2",
+   "what": "outlines of all lands in three sizes, out of Natural Earth, for map_film",
+   "licence": "ISC; the data of Natural Earth is public domain",
+   "size": "8 MB",
+   "files": [
+    {
+     "url": "https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz",
+     "sha256": "032e7765f2ce00edaeafec23ff22bc3b77e42987c257da944cc585b452c05b97",
+     "strip": 1
+    }
+   ],
+   "check": "countries-110m.json",
+   "page": "https://github.com/topojson/world-atlas",
+   "skills": [
+    "graphics"
+   ],
+   "note": "State of 2019. Borders are drawn as they are held in fact, not as every state claims them: look before a film about a disputed place"
+  },
+  {
    "id": "sfx-kit",
    "name": "SFX Kit 1.0.0 by Wyzowl",
    "what": "320 calculated short sounds (pops, ticks, pages, chimes, writing), each with the moment that has to meet the picture",

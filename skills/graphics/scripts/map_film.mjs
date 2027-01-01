@@ -1,8 +1,12 @@
 // Makes a map that moves: from the whole globe to one place, lands that take colour, ways that grow, names at their place.
 //
-//   python kit.py run map_film SCENE.json OUT.mp4 --world WORLD.json                         1920x1080, 30 pictures a second
-//   python kit.py run map_film SCENE.json OUT.mp4 --world WORLD.json --size 1080x1920        the same upright
-//   python kit.py run map_film SCENE.json OUT.png --world WORLD.json --at 3.5                one picture
+//   python kit.py run map_film SCENE.json OUT.mp4                         1920x1080, 30 pictures a second
+//   python kit.py run map_film SCENE.json OUT.mp4 --size 1080x1920        the same upright
+//   python kit.py run map_film SCENE.json OUT.png --at 3.5                one picture
+//   python kit.py run map_film --lands                                    the names of all lands
+//
+//   --detail 110|50|10      how fine the coasts are; without it: by how near the camera comes
+//   --world WORLD.json      outlines of your own, GeoJSON or TopoJSON (districts, old borders)
 //
 // SCENE.json:
 //
@@ -18,14 +22,13 @@
 //   at = degrees east, degrees north (west and south are negative: the usual mistake is to change them round)
 //   wide = kilometres across the picture; a land without "wide" fills two thirds of it; over = seconds of the flight, before it the camera stands
 //
-// WORLD.json: outlines of lands as GeoJSON or TopoJSON. Free ones: the npm package world-atlas (from Natural Earth, public domain),
-// countries-110m.json for the whole earth, countries-50m.json or -10m for one land. Borders are disputed in many places, and every source
+// The lands come from world-atlas (Natural Earth, public domain; python kit.py get world-atlas, 8 MB). Borders are disputed in many places, and every source
 // takes a side: say on the map whose borders they are, and look at them before a film about such a place.
 //
-// It names places that are not seen when their name appears, and lands it does not know. Places, areas and ways are checked against formulas with made-up lands;
-// with a real file of the whole world it was not run yet.
+// It names places that are not seen when their name appears, and lands it does not know. Measured: 1920x1080 .26 s a picture, processor only.
+// Let a long way grow while the picture is still wide, and fly afterwards: the camera is quicker than the line.
 
-// kit: runs=node needs=node-modules card=no test=test_map_film from=mapcast
+// kit: runs=node needs=node-modules,world-atlas card=no test=test_map_film from=mapcast
 
 // A map film out of one list, flights between lands, the note whose borders are shown: idea of mapcast by 21prnv (MIT). Own code.
 
@@ -33,7 +36,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { temp } from '../../../lib/moviekit.mjs';
+import { store, temp } from '../../../lib/moviekit.mjs';
 import { Globe } from '../../browser/scripts/src/globe.js';
 
 const a = process.argv.slice(2),
@@ -45,13 +48,20 @@ const a = process.argv.slice(2),
     console.error('WRONG ' + text);
     process.exit(1);
   };
-if (a.length < 2 || a[0].startsWith('--') || a[1].startsWith('--') || !opt('--world')) {
-  console.error('map_film SCENE.json OUT.mp4 --world WORLD.json    (python kit.py show map_film)');
+if (a[0] === '--lands') {
+  const T = JSON.parse(readFileSync(store('world-atlas', 'countries-50m.json'), 'utf8'));
+  console.log(T.objects.countries.geometries.map(g => g.properties.name).sort().join(', '));
+  process.exit(0);
+}
+if (a.length < 2 || a[0].startsWith('--') || a[1].startsWith('--')) {
+  console.error('map_film SCENE.json OUT.mp4    (python kit.py show map_film)');
   process.exit(2);
 }
-for (const f of [a[0], opt('--world')]) if (!existsSync(f)) stop('there is no ' + f);
+for (const f of [a[0], opt('--world')]) if (f && !existsSync(f)) stop('there is no ' + f);
 const S = JSON.parse(readFileSync(a[0], 'utf8')),
-  world = JSON.parse(readFileSync(opt('--world'), 'utf8')),
+  near = Math.min(...(S.camera || []).map(c => c.wide || 1500)),
+  fine = opt('--detail', near > 6000 ? '110' : near > 700 ? '50' : '10'),
+  world = JSON.parse(readFileSync(opt('--world') || store('world-atlas', `countries-${fine}m.json`), 'utf8')),
   [W, H] = opt('--size', '1920x1080').split('x').map(Number),
   fps = +opt('--fps', 30),
   PW = W >= H ? 1920 : 1080,
@@ -111,7 +121,7 @@ const out = path.resolve(a[1]),
   one = /\.png$/i.test(out),
   f = Math.round(+opt('--at', 0) * fps) + 1;
 mkdirSync(path.dirname(out), { recursive: true });
-const r = spawnSync(process.execPath, [path.join(tools, 'frames.mjs'), path.join(d, 'index.html'), one ? path.join(d, 'one') : out, '--size', `${W}x${H}`, '--fps', String(fps), '--looks', '4', '--from', String(one ? f : 1), '--to', String(one ? f : Math.round(S.seconds * fps))], { stdio: 'inherit' });
+const r = spawnSync(process.execPath, [path.join(tools, 'frames.mjs'), path.join(d, 'index.html'), one ? path.join(d, 'one') : out, '--size', `${W}x${H}`, '--fps', String(fps), '--looks', '6', '--shutter', '0.25', '--from', String(one ? f : 1), '--to', String(one ? f : Math.round(S.seconds * fps))], { stdio: 'inherit' });
 if (one && !r.status) {
   rmSync(out, { force: true });
   const from = path.join(d, 'one', readdirSync(path.join(d, 'one'))[0]);

@@ -57,8 +57,12 @@ export class Globe {
       // long straight sides are bent over the globe: a point at least every 2 degrees
       const fine = R => R.flatMap((a, i) => {
         if (!i) return [ball(a)];
-        const n = Math.max(1, Math.ceil(Math.max(Math.abs(a[0] - R[i - 1][0]), Math.abs(a[1] - R[i - 1][1])) / 2));
-        return Array.from({ length: n }, (_, k) => ball([R[i - 1][0] + ((a[0] - R[i - 1][0]) * (k + 1)) / n, R[i - 1][1] + ((a[1] - R[i - 1][1]) * (k + 1)) / n]));
+        const [x, y] = R[i - 1],
+          // over the line of the date (from 180 to -180) the short way, not once round the earth
+          dx = ((((a[0] - x + 180) % 360) + 360) % 360) - 180,
+          dy = a[1] - y,
+          n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 2));
+        return Array.from({ length: n }, (_, k) => ball([x + (dx * (k + 1)) / n, y + (dy * (k + 1)) / n]));
       });
       return { names: [q.name, q.NAME, q.name_long, q.ADMIN, q.iso_a2, q.ISO_A2, q.iso_a3, q.ISO_A3, q.id, f.id].filter(Boolean).map(s => String(s).toLowerCase()), parts: P.map(rings => rings.map(fine)) };
     });
