@@ -186,7 +186,7 @@ def child_env(cpu=False, **more):
 
 def module_folders():
     """every folder of the kit whose modules can be imported by name"""
-    found = sorted(glob.glob(ROOT + "/skills/*/scripts")) + sorted(glob.glob(ROOT + "/skills/*/scripts/film"))
+    found = sorted(glob.glob(ROOT + "/skills/*/scripts"))
     return [p.replace("\\", "/") for p in found]
 
 

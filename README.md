@@ -45,7 +45,7 @@ python kit.py find sun through a window     # tools, pages and outside projects 
 | [`story`](skills/story/SKILL.md) | opening, rhythm, words for a narrator, taking apart a film one likes |
 | [`camera`](skills/camera/SKILL.md) | shot sizes, lenses, real cameras and phones, a camera in a hand or on a drone, cuts that do not confuse |
 | [`light`](skills/light/SKILL.md) | sun, sky, lamps and exposure in real units, patterns behind glass, dust in a beam |
-| [`look`](skills/look/SKILL.md) | keeping a film as pure light and developing it later: colours, haze, cinema film, phone, old tape; measuring against photos |
+| [`look`](skills/look/SKILL.md) | keeping a film as pure light and developing it later: colours, haze, ready film looks (.cube), phone, old tape; measuring against photos |
 | [`things`](skills/things/SKILL.md) | thousands of free objects and surfaces, measured materials, screens, things that really fall and swing |
 | [`places`](skills/places/SKILL.md) | rooms, gardens, streets, real American landscapes, historical places |
 | [`nature`](skills/nature/SKILL.md) | rainforest, lawn, leaves, wind, weather |
@@ -74,7 +74,7 @@ The repository is small: text and code. Blender, models, objects and sounds stay
 
 ## Licences
 
-Our code and texts: [MIT](LICENSE). The computed cinema film in `skills/look/scripts/film` is GPL-3.0, because it stands on GPL work. Everything that the setup fetches has its own licence; some of it is **not for commercial films** (marked in `kit.py list` and in the catalogue). **[CREDITS.md](CREDITS.md)** names everybody whose work, numbers or ideas are in here. Please keep naming them.
+Our code and texts: [MIT](LICENSE). Some files hold parts adapted from other MIT projects, one example two small parts under Apache 2.0: [notices](THIRD_PARTY_NOTICES.md). Everything that the setup fetches has its own licence; some of it is **not for commercial films** (marked in `kit.py list` and in the catalogue). **[CREDITS.md](CREDITS.md)** names everybody whose work, numbers or ideas are in here. Please keep naming them.
 
 <a name="names"></a>
 **In the pictures:** food, mugs and tools: NVIDIA SimReady Assets (CC BY 4.0) and [Poly Haven](https://polyhaven.com) (CC0). Lounge and restaurant: Archinteriors by Evermotion, freed by EPFL for Mitsuba (CC BY 4.0), converted and changed. People: MakeHuman/MPFB (CC0), movement: CMU Graphics Lab Motion Capture Database, created with funding from NSF EIA-0196217. Ravine: [Diffusion Studio](https://github.com/diffusionstudio/procedural-webgpu-vegitation) (MIT). Dog: after "Animated Dog, Shiba Inu" by quander (CC BY 4.0), movement: Zhang, Starke, Komura, Saito 2018 (CC BY-NC 4.0).

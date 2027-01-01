@@ -1,6 +1,6 @@
 ---
 name: look
-description: Turns rendered light into pictures that look recorded, and measures them against real photos. Keeps a film as pure light and develops it later in seconds (exposure, haze, light beams, calm walls, camera look), puts it on computed cinema film with grain, or makes it look like a phone, a doorbell camera, a 1990s tape or a 1920s newsreel. Use when a picture is too green, too pretty, too dark, electronic or "like an advertisement", when walls crawl or blink, when air, fog, colour grading, grain or a film look are wanted, when a flashback shall look old, or when "it looks fake" has to become a number.
+description: Turns rendered light into pictures that look recorded, and measures them against real photos. Keeps a film as pure light and develops it later in seconds (exposure, haze, light beams, calm walls, camera look), gives it the colours of a cinema film or another ready look (.cube, LUT), or makes it look like a phone, a doorbell camera, a 1990s tape or a 1920s newsreel. Use when a picture is too green, too pretty, too dark, electronic or "like an advertisement", when walls crawl or blink, when air, fog, colour grading, grain or a film look are wanted, when a flashback shall look old, or when "it looks fake" has to become a number.
 ---
 
 # Look
@@ -30,7 +30,7 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show develop          # th
 | exposure, air, beams, fog, calm walls, slight camera look, film file | `develop` |
 | dull greens in a finished picture or film / in the light / in the materials | `greens` / `develop --greens .7` / `ordinary` |
 | a pretty scene as an everyday grey day | `ordinary` |
-| cinema film: negative, print, projector, grain | `develop --film 250d`, `film choose` |
+| the colours of cinema film or another ready look (.cube, LUT) | `develop --table LOOK.cube`; `colour_table` says what is in a table; [cinema-film.md](references/cinema-film.md) |
 | a phone, action camera, drone, doorbell, dash camera | `small_camera` |
 | a home video of the 1990s, a newsreel of the 1920s, and its sound | `old_camera` |
 | single glittering grains of dust | `motes` (skill `light`) |
@@ -51,8 +51,8 @@ record.film(scene, "FOLDER", frames=[f for k in (8, 4, 2, 1) for f in range(1, 2
 | a room, nothing special | `--calm 4 --camera` |
 | a sunbeam one is meant to see (workshop, attic) | `--beam .6 --room x0,y0,z0,x1,y1,z1 --calm 4 --camera` |
 | a garden or street in the sun | `--greens .7 --calm 4 --camera` |
-| cinema film by day | `--film 250d --greens .9 --calm 4 --camera`; in a room without `--greens` |
-| cinema film, a dark room in the evening | `--film 250d --ev .8 --stock room=.72 --calm 4` |
+| cinema film by day | `--table 250d.cube --coded vlog --greens .9 --calm 4 --camera`; in a room without `--greens` |
+| cinema film, a dark room in the evening | the same with `--ev .8` |
 | a misty field | `--sight 300 --low 1.5 --clumps .5 --size 4` |
 
 `--camera` = corners a quarter stop darker and very fine grain: hardly seen, missed when it is gone.
@@ -80,7 +80,7 @@ record.film(scene, "FOLDER", frames=[f for k in (8, 4, 2, 1) for f in range(1, 2
 | two tries look exactly alike | the setting did not arrive (`row` says EQUAL) | change something that must show |
 | wall patches boil in the moving film, each still is clean | the noise filter guesses anew in every picture | `--calm 4` is cheaper than twice the samples |
 | everything dark, brown, "cinematic" | too little light, grain as a substitute for realism | meter it (`real_light`, skill `light`) |
-| a hand-made "35 mm" grade (S-curve, dark corners, coarse grain) | tried whole and piece by piece: a filter every time | `--film`, where colours change with their brightness |
+| a hand-made "35 mm" grade (S-curve, dark corners, coarse grain) | tried whole and piece by piece: a filter every time | a table of a real film (`--table`), where colours change with their brightness |
 | scratches on a sharp picture | old film is SOFT first | `old_camera` |
 
 **Haze, grain, glow and film are seasoning.** A viewer who notices the haze has seen an effect.
@@ -94,10 +94,10 @@ record.film(scene, "FOLDER", frames=[f for k in (8, 4, 2, 1) for f in range(1, 2
 - [references/after-the-render.md](references/after-the-render.md): air in rooms and landscapes, calm walls, habits for long renders
 - [references/ordinary-not-pretty.md](references/ordinary-not-pretty.md): greens, seven questions for an everyday place, symptom and cure
 - [references/real-photo-numbers.md](references/real-photo-numbers.md): what 52 real photos show, place by place
-- [references/cinema-film.md](references/cinema-film.md): which film, what it changes; [references/old-and-small-cameras.md](references/old-and-small-cameras.md)
+- [references/cinema-film.md](references/cinema-film.md): film colours and other ready looks; [references/old-and-small-cameras.md](references/old-and-small-cameras.md)
 
 ## Licence and sources
 
-**The folder `scripts/film` is GPL-3.0** ([NOTICE.md](scripts/film/NOTICE.md)): own Python after [spektrafilm](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato and [SOLBE](https://github.com/shibten/SOLBE) by shibten. Its film profiles (CC BY-SA 4.0) are fetched, not contained: `python kit.py get film-profiles`, 12 MB. Your films stay yours. Do not write names of film makers into a picture or a title.
+All code here is MIT. Film stocks are not contained: [spektrafilm](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato (GPL-3.0, a program of its own) writes tables that `develop --table` reads. Do not write names of film makers into a picture or a title.
 
 Photo ruler: "江南老家" by [Gary 曹淦](https://github.com/garycaogan/gary-hometown-3d) (MIT, numbers CC BY 4.0). Ordinary days: [Muse Realism Studio](https://github.com/masonmosen/muse-realism-studio) (MIT). Old cameras: [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (code MIT). Small cameras: [night train](https://github.com/lennystepn-hue/night-train) by Lenny Enderle (MIT). Air as a step after the render: "Backyard POV" by RezAIT00 (idea only).

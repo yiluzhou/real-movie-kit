@@ -51,7 +51,7 @@ WISHES = {
     "black picture in the film": "mend one_picture viewings",
     "compare two versions of a film": "two_versions same_film",
     "haze and light beams": "develop",
-    "colours of cinema film": "film",
+    "colours of cinema film": "develop colour_table",
     "home video of the 1990s": "old_camera",
     "greens too strong": "greens",
     "how many samples": "enough",

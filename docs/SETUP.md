@@ -56,7 +56,6 @@ python kit.py test light check                       # two minutes, processor on
 | clothes that fold; new movements (`people`) | `physika`; `env-kimodo`, `kimodo`, `kimodo-weights` | 11 MB; 2.2 GB | |
 | a dog (`animals`) | `shiba`, `dog-motion` | 43 MB, 140 MB when built | the recorded movements are non-commercial |
 | real clips and photos (`footage`) | `colmap`; one photo, places out of photos: `env-torch`, `moge` | 415 MB; 7.8 GB | the weights of MoGe are non-commercial |
-| cinema film look (`look`) | `film-profiles` | 12 MB | |
 | sound (`audio`) | `sfx-kit`, `sonniss` | 56 MB | recorded sounds are fetched one by one |
 | a narrator (`audio`) | `env-voice`, `qwen3-tts-voicedesign`, `qwen3-tts-base`; check of the words: `whisper-turbo` | 15 GB; 1.6 GB | made-up voices only, never a real person's |
 | light patterns behind glass (`light`) | `env-optics` | 1.7 GB | NVIDIA card |

@@ -115,7 +115,7 @@ Nothing is fetched without the user's yes. Nothing is fetched whose licence is u
 
 ## Naming the makers
 
-Whoever's code, numbers or idea went into something stands in `resources/sources.json` and at the top of the file that uses it. Adapted code keeps its licence note. A project without a licence: only its ideas in our own words, never its code or text. GPL code lives in a folder of its own with its licence (so far: `skills/look/scripts/film`).
+Whoever's code, numbers or idea went into something stands in `resources/sources.json` and at the top of the file that uses it. Adapted code keeps its licence note. A project without a licence: only its ideas in our own words, never its code or text. **This repository is MIT:** adapted code may come from MIT, BSD, Apache 2.0, CC0 and the like. GPL code, and our own code written after GPL code, does not come in: name the program in the catalogue and let the kit work with the files it writes, as `develop --table` does.
 
 ## Before a commit
 

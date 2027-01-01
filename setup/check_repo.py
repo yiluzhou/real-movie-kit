@@ -20,7 +20,7 @@ sys.path.insert(0, ROOT)
 import kit
 
 MOST = 300_000                                         # bytes of one file
-LARGER = {"resources/catalog.json": 600_000, "skills/look/scripts/film/LICENSE": 40_000}
+LARGER = {"resources/catalog.json": 600_000}
 RUNS = {"python", "module-python", "torch", "optics", "voice", "blender", "module", "node", "bash", "kimodo"}
 HOME = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+(?!<|NAME|YOU)[A-Za-z]|/home/(?!user|NAME|me/)[a-z]+/|/Users/(?!NAME|you)[a-z]+/")
 

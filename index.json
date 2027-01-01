@@ -447,6 +447,23 @@
   ]
  },
  {
+  "name": "colour_table",
+  "skill": "look",
+  "file": "skills/look/scripts/colour_table.py",
+  "does": "Gives developed light the colours of a ready colour table (.cube): a film stock, a print, a look somebody graded.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_colour_table",
+  "sources": [
+   "v-log",
+   "acescct"
+  ],
+  "for": [
+   "the colours of cinema film or another ready look (.cube, LUT)"
+  ]
+ },
+ {
   "name": "develop",
   "skill": "look",
   "file": "skills/look/scripts/develop.py",
@@ -464,48 +481,12 @@
    "the picture crawls although every still looks clean too few samples for the soft light",
    "exposure, air, beams, fog, calm walls, slight camera look, film file",
    "dull greens in a finished picture or film / in the light / in the materials",
-   "cinema film: negative, print, projector, grain",
+   "the colours of cinema film or another ready look (.cube, LUT)",
    "",
    "a hard line at the horizon a plane as the end of the world",
    "walls crawl although every still is clean too few samples for the soft light",
    "patches crawl over a calm wall too few samples for the soft light"
   ]
- },
- {
-  "name": "film",
-  "skill": "look",
-  "file": "skills/look/scripts/film/film.py",
-  "does": "Puts recorded light on real cinema film, computed from the makers' data sheets, fast enough for whole films in 4K.",
-  "runs": "python",
-  "needs": [
-   "film-profiles"
-  ],
-  "card": "no",
-  "test": "test_film",
-  "sources": [
-   "spektrafilm",
-   "solbe"
-  ],
-  "for": [
-   "cinema film: negative, print, projector, grain"
-  ]
- },
- {
-  "name": "stock",
-  "skill": "look",
-  "file": "skills/look/scripts/film/stock.py",
-  "does": "Computes what a colour film does to light, step by step as in the laboratory; exact and slow, the fast way is `film`.",
-  "runs": "module-python",
-  "needs": [
-   "film-profiles"
-  ],
-  "card": "no",
-  "test": "test_film",
-  "sources": [
-   "spektrafilm",
-   "solbe"
-  ],
-  "for": []
  },
  {
   "name": "greens",

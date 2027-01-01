@@ -52,9 +52,8 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 
 | tool | what it does | runs in | card | needs |
 |---|---|---|---|---|
+| [`colour_table`](skills/look/scripts/colour_table.py) | Gives developed light the colours of a ready colour table (.cube): a film stock, a print, a look somebody graded. | python | no |  |
 | [`develop`](skills/look/scripts/develop.py) | Develops a film that `record` kept as pure light, with air and light beams, calmer walls, exposure and the look of a camera. | python | no |  |
-| [`film`](skills/look/scripts/film/film.py) | Puts recorded light on real cinema film, computed from the makers' data sheets, fast enough for whole films in 4K. | python | no | film-profiles |
-| [`stock`](skills/look/scripts/film/stock.py) | Computes what a colour film does to light, step by step as in the laboratory; exact and slow, the fast way is `film`. | module-python | no | film-profiles |
 | [`greens`](skills/look/scripts/greens.py) | Measures whether the greens of a picture or film are as dull as in real life, and takes colour out of the greens only. | python | no |  |
 | [`old_camera`](skills/look/scripts/old_camera.py) | Turns finished pictures or a clip into a passage "filmed by an old camera", a home video of the 1990s or a newsreel of the 1920s. | python | no |  |
 | [`ordinary`](skills/look/scripts/ordinary.py) | Turns a sunny, rich-coloured scene into an everyday day, with greens as dull as they really are and a grey sky, and draws it before and after. | blender | optional |  |

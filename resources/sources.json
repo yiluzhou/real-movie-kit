@@ -1,34 +1,5 @@
 [
  {
-  "id": "solbe",
-  "kind": "code",
-  "name": "SOLBE 1.0.1",
-  "by": "shibten",
-  "url": "https://github.com/shibten/SOLBE",
-  "licence": "GPL-3.0",
-  "took": "its rebuilding of spektrafilm in Swift: grain read off the data sheets, halo, softness, tables and test numbers",
-  "used_in": [
-   "skills/look/scripts/film/film.py",
-   "skills/look/scripts/film/stock.py",
-   "skills/look/tests/test_film.py"
-  ]
- },
- {
-  "id": "spektrafilm",
-  "kind": "code",
-  "name": "spektrafilm 0.3.3",
-  "by": "Andrea Volpato",
-  "url": "https://github.com/andreavolpato/spektrafilm",
-  "licence": "GPL-3.0 (program); CC BY-SA 4.0 (film profiles)",
-  "took": "the chain from light to negative, print and projector, rebuilt in own Python that stays GPL-3.0; its profiles are fetched, not contained",
-  "used_in": [
-   "skills/look/scripts/film/film.py",
-   "skills/look/scripts/film/stock.py",
-   "skills/look/tests/test_film.py",
-   "skills/look/references/cinema-film.md"
-  ]
- },
- {
   "id": "splat-viewer",
   "kind": "code",
   "name": "splat",
@@ -55,30 +26,6 @@
    "skills/people/scripts/moves.py",
    "skills/people/scripts/soma_to_kit.py",
    "skills/people/scripts/walking_kit.py"
-  ]
- },
- {
-  "id": "colour-science",
-  "kind": "data",
-  "name": "Colour",
-  "by": "Colour Developers",
-  "url": "https://github.com/colour-science/colour",
-  "licence": "BSD-3-Clause",
-  "took": "eye curves, lamps and colour spaces inside the fetched spectral tables",
-  "used_in": [
-   "skills/look/scripts/film/stock.py"
-  ]
- },
- {
-  "id": "hanatos",
-  "kind": "data",
-  "name": "Spectral upsampling data (hanatos2025)",
-  "by": "Hanatos (Johannes Hanika and others)",
-  "url": "https://github.com/hanatos",
-  "licence": "terms for handing on separately not settled: fetched, not contained",
-  "took": "turns three colours into a spectrum for the computed film",
-  "used_in": [
-   "skills/look/scripts/film/stock.py"
   ]
  },
  {
@@ -1415,18 +1362,6 @@
   ]
  },
  {
-  "id": "oklab",
-  "kind": "text",
-  "name": "Oklab, a perceptual colour space",
-  "by": "Björn Ottosson",
-  "url": "https://bottosson.github.io/posts/oklab/",
-  "licence": "article; only its published matrices taken",
-  "took": "pulls colours no screen can show softly into range",
-  "used_in": [
-   "skills/look/scripts/film/stock.py"
-  ]
- },
- {
   "id": "post-dimmensck",
   "name": "Post about Rigel3D",
   "by": "@DimmensCK on X",
@@ -1700,6 +1635,42 @@
   "took": "parts that move with 24 pictures a second in a film of 60 are only seen in motion",
   "used_in": [
    "skills/check/scripts/viewings.py"
+  ]
+ },
+ {
+  "id": "spektrafilm",
+  "name": "spektrafilm",
+  "by": "Andrea Volpato",
+  "url": "https://github.com/andreavolpato/spektrafilm",
+  "licence": "GPL-3.0 (program); CC BY-SA 4.0 (film profiles, tables)",
+  "kind": "text",
+  "took": "Read and named as the program that makes colour tables of real films; none of its code or data is here.",
+  "used_in": [
+   "skills/look/references/cinema-film.md"
+  ]
+ },
+ {
+  "id": "v-log",
+  "name": "V-Log and V-Gamut reference manual",
+  "by": "Panasonic",
+  "url": "https://pro-av.panasonic.net/en/cinema_camera_varicam_eva/support/pdf/VARICAM_V-Log_V-Gamut.pdf",
+  "licence": "specification; only its published formula and numbers taken",
+  "kind": "text",
+  "took": "how light is coded for a colour table",
+  "used_in": [
+   "skills/look/scripts/colour_table.py"
+  ]
+ },
+ {
+  "id": "acescct",
+  "name": "ACEScct specification",
+  "by": "Academy of Motion Picture Arts and Sciences",
+  "url": "https://docs.acescentral.com/encodings/acescct/",
+  "licence": "specification; only its published formula and numbers taken",
+  "kind": "text",
+  "took": "how light is coded for a colour table",
+  "used_in": [
+   "skills/look/scripts/colour_table.py"
   ]
  }
 ]

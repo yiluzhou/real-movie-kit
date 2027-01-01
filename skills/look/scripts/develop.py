@@ -44,13 +44,12 @@ exactly what Blender would have saved.
     --greens .7    takes colour out of the greens only (`greens FILM` says whether they are stronger than in real
                    photos)
 
-  CAMERA, FILM
+  CAMERA, COLOUR TABLE
     --camera                     a slight camera look: corners a quarter stop darker, very fine grain
-    --film 250d                  instead of Blender's look: cinema film with its print, computed from the makers' data
-                                 sheets (`film names`); needs `python kit.py get film-profiles`. With --camera the
-                                 corners are darkened too; the grain is then the film's
-    --stock wide=24.9,grain=1    settings for --film (see `film`): paper, wide, room, tint, colour, grain, halo, soft,
-                                 edge, over
+    --table LOOK.cube            instead of Blender's look: the colours of a ready table, for example of a cinema film
+                                 (references/cinema-film.md). White balance and exposure of the scene stay
+    --coded vlog                 what the table expects: vlog (default), acescct, or display = a finished picture, as
+                                 most free looks do. `colour_table LOOK.cube` says which one fits
 
 Look at a piece at full size, at a beam against a dark wall, and at the edge of a near thing before a far one.
 Measured against Blender's own path-traced fog: 3 % off on average, no noise. What it cannot do: air in mirrors and
@@ -60,8 +59,7 @@ references/after-the-render.md
 """
 
 # Air as a separate step after the render, calming the noise over time: ideas from "Backyard POV" by RezAIT00 (no
-# licence: ideas only). Own code, tested against Blender. The option --film loads film/film.py, which is GPL-3.0
-# (film/NOTICE.md).
+# licence: ideas only). Own code, tested against Blender.
 
 # kit: runs=python card=no test=test_develop from=backyard-pov
 
@@ -506,10 +504,8 @@ def main():
     P.add_argument('--drift', type=L3, default=[.08, .03, .01])
     P.add_argument('--beam', type=float, default=0.0)
     P.add_argument('--room', type=L3)
-    P.add_argument('--film')
-    P.add_argument('--stock', default='',
-        help='settings for --film as name=value,name=value: paper, wide, room, tint, colour, grain, halo, soft, '
-             'edge, over')
+    P.add_argument('--table')
+    P.add_argument('--coded', default='vlog', choices=('vlog', 'acescct', 'display'))
     A = P.parse_args([' ' + q if q[:1] == '-' and q[1:2] in '0123456789.' and len(q) > 1 else q
             for q in sys.argv[1:]])
     set_num_threads(min(A.threads, get_num_threads()))
@@ -555,13 +551,14 @@ def main():
         A.sight = 3.912 / (sig + 1.16e-5)
         air = Air(A, d, J)
         print('--beam %g means --sight %.0f here' % (A.beam, A.sight))
-    stock = None
-    # cinema film instead of Blender's look; the scene's white balance and exposure are read out of its own table
-    if A.film:
-        import film as real
-        kw = {k: (v if k == 'paper' else float(v)) for k, v in (q.split('=') for q in A.stock.split(',') if q)}
-        stock = real.Film(A.film, white=real.white_of(T), ev=A.ev, **kw)
-        print('FILM', stock.say())
+    look_up = None
+    # a ready colour table instead of Blender's look; the scene's white balance and exposure come out of its own table
+    if A.table:
+        import colour_table, small_camera
+        look_up = colour_table.Look(A.table, A.coded)
+        scale = (colour_table.GREY / mid / small_camera.white('auto', d)).astype(np.float32)
+        print('TABLE %s (%s): a grey card becomes %s of 255' % (os.path.basename(A.table), A.coded,
+                look_up.grey().round().astype(int)))
     last = None
     for f in F:
         im, z, m = get(f)
@@ -585,8 +582,11 @@ def main():
             v = np.mgrid[0:h, 0:w].astype(np.float32)
             rr = ((v[1] - w / 2) ** 2 + (v[0] - h / 2) ** 2) / ((w / 2) ** 2 + (h / 2) ** 2)
             im = im * 2 ** (-.25 * rr ** 1.3)[..., None]
-        o = table(im.astype(np.float32), T, A.ev) if not stock else stock(im.astype(np.float32), f)
-        if A.camera and not stock:
+        im = im.astype(np.float32)
+        o = table(im, T, A.ev) if not look_up or A.coded == 'display' else look_up(im * scale)
+        if look_up and A.coded == 'display':
+            o = look_up(o)
+        if A.camera:
             if not grain:
                 for _ in range(8):
                     n = g.standard_normal((h, w, 1), np.float32) * .8 + g.standard_normal((h, w, 3), np.float32) * .35

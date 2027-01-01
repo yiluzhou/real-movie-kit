@@ -21,4 +21,18 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-The computed cinema film (`skills/look/scripts/film`) is under the GNU General Public License 3.0; see `NOTICE.md` in that folder.
+## Data and pictures
+
+These are no code and keep the terms of their makers:
+
+| files | from | terms |
+|---|---|---|
+| `skills/look/data/photo_stats.csv` | [gary-hometown-3d](https://github.com/garycaogan/gary-hometown-3d) by Gary (曹淦) | CC BY 4.0 |
+| `35_01`, `sit`, `stool`, `turn_and_sit` in `skills/people/data/clips` | CMU Graphics Lab Motion Capture Database | free for all uses, the data itself must not be sold; see [ORIGIN.md](skills/people/data/clips/ORIGIN.md) |
+| `skills/camera/data/shakes.npz` | [Camera Shakify](https://github.com/EatTheFuture/camera_shakify), its recordings only | CC0 1.0 |
+| `skills/camera/data/cameras.json`, `skills/things/data/materials.json` | [Physically Based](https://physicallybased.info) | CC0 1.0 |
+| pictures (`.jpg`) | made with this kit; some show objects by others, named in the [README](README.md#names) and in [CREDITS.md](CREDITS.md) | the objects: CC BY 4.0 or CC0 |
+
+## Everything else
+
+All other code and texts in this repository are under the [MIT License](LICENSE). There is no GPL code in it. What the setup fetches (`setup/downloads.json`) is not part of this repository and has its own licences.

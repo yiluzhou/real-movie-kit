@@ -4269,10 +4269,10 @@
   "size": "-",
   "needs": "-",
   "verdict": "use",
-  "why": "Our film module agrees with its numbers to .00002 (measured).",
-  "kit": "rebuilt in look/scripts/film",
+  "why": "Its numbers agree with spektrafilm.",
   "checked": "2026-12-31",
-  "source": "project page"
+  "source": "project page",
+  "kit": "listed"
  },
  {
   "id": "spektrafilm",
@@ -4286,11 +4286,11 @@
   "commercial": "yes",
   "latest": "0.3.3",
   "size": "some MB",
-  "needs": "any",
+  "needs": "Python 3.13",
   "verdict": "use",
   "why": "Every curve comes from a data sheet.",
-  "kit": "rebuilt in look/scripts/film",
-  "checked": "2026-12-31",
+  "kit": "its colour tables are read by develop --table",
+  "checked": "2027-01-01",
   "source": "project page"
  },
  {
