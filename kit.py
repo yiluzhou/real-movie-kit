@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib
 import moviekit as mk
 
 ROOT = mk.ROOT
-ORDER = ["start", "story", "camera", "light", "look", "things", "places", "nature", "people", "animals", "footage", "audio", "edit", "check", "render", "browser", "ai-video"]
+ORDER = ["start", "story", "camera", "light", "look", "things", "places", "nature", "people", "animals", "footage", "audio", "edit", "graphics", "cartoon", "check", "render", "browser", "ai-video", "publish"]
 
 
 # ---- what the kit contains
@@ -143,7 +143,9 @@ def index():
 
 
 SMALL = set("a an the of in on to for with and or is it its that this how do does can i my me our your from by at as be are into out what which who when where there make makes made want need some like look looks should would get use using".split())
-KIN = dict(chair="objects", table="objects", furniture="objects", cup="objects", mug="objects", bottle="objects", food="objects", photos="splats photos walk", fit="late", shots="shot cuts",
+KIN = dict(thumbnail="cover", poster="cover", vertical="upright", shorts="upright cover", reels="upright cover", tiktok="upright cover", karaoke="lights words", slideshow="stills titles",
+           explainer="graphics page", infographic="graphics graph", drawing="reference picture", html="page",
+           chair="objects", table="objects", furniture="objects", cup="objects", mug="objects", bottle="objects", food="objects", photos="splats photos walk", fit="late", shots="shot cuts",
            grade="colour", grading="colour", color="colour", voiceover="voice narrator", narration="voice narrator", speech="voice", tts="voice narrator", sfx="sound", foley="sound", matchmove="camera clip", tracking="camera clip follow", solve="camera clip",
            hdri="sky", grass="lawn", dust="motes dust", pan="camera", dolly="camera", gimbal="handheld", shaky="handheld hand", shake="handheld hand", fabric="cloth", clothes="cloth", fur="hair", mocap="movement", motion="movement", animation="movement",
            upscale="enlarge", upscaling="enlarge", matting="cut", rotoscope="cut", splat="splats", nerf="splats photos", lidar="land scan", caustic="caustics", iphone="phone", android="phone", smartphone="phone", denoise="calm noise", flicker="flicker blink crawl",

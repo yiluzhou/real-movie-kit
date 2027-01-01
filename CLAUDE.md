@@ -1,6 +1,6 @@
 # Real Movie Kit: for the agent that works in this folder
 
-This folder holds skills and tools for films that look as if a real camera had recorded them. Everything goes through one command (Python 3.9 or newer, nothing to install for it):
+This folder holds skills and tools for making films of every kind: films that look as if a real camera had recorded them (the deepest part), explainers and graphics, cartoons and songs, cut footage, upright shorts. Everything goes through one command (Python 3.9 or newer, nothing to install for it):
 
 ```bash
 python kit.py find sun through a window      # tools, pages and outside projects for a wish in plain words
@@ -9,7 +9,7 @@ python kit.py run NAME ...                   # runs it in the right program, scr
 python kit.py doctor                         # what is there, what is missing
 ```
 
-**To make a film:** read `skills/start/SKILL.md` first. It asks the right questions, gives the order of work and says which skill helps at which step. [INDEX.md](INDEX.md) lists every tool.
+**To make a film:** read `skills/start/SKILL.md` first. It finds the kind of film ([list](skills/start/references/kinds-of-film.md)), asks the right questions, gives the order of work and says which skill helps at which step. [INDEX.md](INDEX.md) lists every tool.
 **To set this up on a computer:** follow [docs/SETUP.md](docs/SETUP.md) step by step.
 **To add or change something:** [docs/ADDING.md](docs/ADDING.md).
 

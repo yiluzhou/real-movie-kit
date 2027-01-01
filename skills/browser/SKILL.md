@@ -1,6 +1,6 @@
 ---
 name: browser
-description: Films made with browser graphics (Three.js, WebGL, WebGPU), picture by picture in real 4K, with the motion blur, soft light and exact clock of a film camera, drawn on the processor or on a card. Use when a page, a Three.js scene or a canvas animation shall become a video, when wild nature, water or millions of leaves are too slow in Blender, when a web page has to be opened invisibly and photographed or checked, when a page needs WebGPU but the graphics card belongs to somebody else, when a Three.js picture looks flat, washed out, stripy or "floating", when code from memory does not work with Three.js 0.188, or when the question is Blender or Three.js.
+description: Films made with browser graphics (Three.js, WebGL, WebGPU, canvas, any HTML or SVG page), picture by picture in real 4K, with the motion blur, soft light and exact clock of a film camera, drawn on the processor or on a card. Use when a page, a Three.js scene or a canvas animation shall become a video, when wild nature, water or millions of leaves are too slow in Blender, when a web page has to be opened invisibly and photographed or checked, when a page needs WebGPU but the graphics card belongs to somebody else, when a Three.js picture looks flat, washed out, stripy or "floating", when code from memory does not work with Three.js 0.188, or when the question is Blender or Three.js.
 ---
 
 # Browser
@@ -27,9 +27,11 @@ python "$KIT/kit.py" get node-modules                                      # onc
 | you want | use |
 |---|---|
 | to pack a page and its packages into one file | `build PAGE.js [OUT.js]` |
+| a film of any HTML, SVG or CSS page that offers `window.at(seconds)`, `seekTo` or `film.frame` | `frames PAGE.html OUT.mp4`; without motion blur |
 | a film or single pictures of a Three.js page, real 4K, true motion blur | `frames PAGE.html OUT.mp4` or `OUT_FOLDER` |
 | to open any page invisibly, take a picture, ask it something | `page_look FILE.html OUT.png --js "..."` |
 | the same for a page that needs WebGPU, without the graphics card | `page_look_gpu PAGE.html OUT.png` |
+| the camera for a flat film on a 2D canvas, with motion blur | `studio/flat.js`; example `ice_floats` (skill `graphics`) |
 | the camera for a page with WebGLRenderer, with WebGPURenderer | `studio/picture.js`, `studio/picture_gpu.js` |
 | sun, sky and ground with soft, true shadows | `studio/wander.js` |
 | shadow pictures without a hand-set bias in shaders of your own | copy from [examples/shadow_two_planes.html](examples/shadow_two_planes.html) |

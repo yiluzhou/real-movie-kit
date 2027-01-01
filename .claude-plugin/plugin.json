@@ -1,11 +1,11 @@
 {
   "name": "real-movie",
   "displayName": "Real Movie Kit",
-  "version": "1.2.1",
-  "description": "Skills and tested tools with which Claude makes films that look recorded by a real camera: light in real units, cameras, film look, places, people, animals, real footage, sound, editing, checking, rendering.",
+  "version": "1.3.0",
+  "description": "Skills and tested tools with which Claude makes films of every kind: films that look recorded by a real camera, explainers and graphics, cartoons and songs, cut footage, upright shorts. Light, cameras, look, places, people, animals, sound, editing, covers, checking, rendering.",
   "author": { "name": "yiluzhou", "url": "https://github.com/yiluzhou" },
   "homepage": "https://github.com/yiluzhou/real-movie-kit",
   "repository": "https://github.com/yiluzhou/real-movie-kit",
   "license": "MIT",
-  "keywords": ["film", "video", "blender", "photorealistic", "camera", "lighting", "sound", "vfx", "matchmove", "gaussian-splatting", "rendering"]
+  "keywords": ["film", "video", "blender", "explainer", "motion-graphics", "animation", "shorts", "thumbnail", "photorealistic", "camera", "lighting", "sound", "vfx", "matchmove", "gaussian-splatting", "rendering"]
 }

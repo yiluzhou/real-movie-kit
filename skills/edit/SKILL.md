@@ -1,6 +1,6 @@
 ---
 name: edit
-description: Joins, labels, compares and delivers films with plain programs, no cutting software. Cuts a filmed talk or interview by its words (ums, slips, double takes, long pauses). Checks every cut and the phone size, proves that a new version is still the film that was approved, matches the colours of two cameras, lays two recordings together by sound, removes hum, loops a sound, draws titles that do not tremble and graphs that cannot lie, makes a recap from finished pictures, exports real 4K with right colour labels and loudness. Use for cutting, "take out the ums", "make this interview tighter", titles, captions, numbers, charts, easing, "too fast", "feels like slides", "what changed between these two films", a washed-out or too loud upload, and the last check of a finished file.
+description: Joins, labels, compares and delivers films with plain programs, no cutting software. Makes the whole film out of one readable list (shots, stills, titles, voice, music), wide and upright. Cuts a filmed talk or interview by its words (ums, slips, double takes, long pauses). Checks every cut and the phone size, proves that a new version is still the film that was approved, matches the colours of two cameras, lays two recordings together by sound, removes hum, loops a sound, draws titles that do not tremble and graphs that cannot lie, makes a recap from finished pictures, exports real 4K with right colour labels and loudness. Use for cutting, "take out the ums", "make this interview tighter", titles, captions, numbers, charts, easing, "too fast", "feels like slides", "what changed between these two films", a slideshow, karaoke or lit subtitles, a washed-out or too loud upload, and the last check of a finished file.
 ---
 
 # Edit
@@ -14,7 +14,7 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show cuts          # the m
 ## Order of work
 
 1. Words, voice and music first; the pictures take their length from the sound (skill `story`).
-2. Join the shots small. `cuts PREVIEW.mp4 OUT`: look at every strip, and at the page in phone size.
+2. Join the shots small: `cutlist FILM.txt OUT.mp4 --small`. Then `cuts OUT.mp4 OUT`: look at every strip, and at the page in phone size.
 3. Titles and numbers: [references/titles-numbers-motion.md](references/titles-numbers-motion.md). Shapes of movement out of `eases`, drawn with `titles` or in Blender.
 4. Show the **whole film small, with sound** to your user. Write down what they praise: it is locked. Then the changes, then the long 4K render.
 5. Export and last check: [references/export-and-last-check.md](references/export-and-last-check.md): `cutting look`, `cutting strip`, `same_film APPROVED NEW`, `two_versions`.
@@ -23,6 +23,8 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show cuts          # the m
 
 | you want | use |
 |---|---|
+| a film out of one list: shots, stills, titles, voice, music that steps back, loudness; the same list upright | `cutlist` |
+| words that light up while they are spoken or sung; a file with subtitles | `lit_words` |
 | a filmed talk, interview, explanation cut by its words | `talk_words`, `talk`: [references/filmed-talk.md](references/filmed-talk.md) |
 | every cut as a strip, movement before and after, one picture of each shot as large as on a phone | `cuts` |
 | is the new version still the approved film? seconds gone or new, other shots, other light | `same_film` (first) |
@@ -65,6 +67,7 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show cuts          # the m
 | "it feels like slides" | every move comes to rest before the cut | go into the next scene through an object of this one; cut one move in the middle |
 | "the titles move" | they breathe, float, creep | land them, then hold them dead still |
 | "too busy" | everything moves | take away a third of the movement, keep what leads the eye |
+| pictures get a little darker with every step | ffmpeg converts without `full_chroma_int`: nearly 2 of 255 each time (measured) | `scale=...:flags=lanczos+accurate_rnd+full_chroma_int`, as the tools here do |
 | a slow title trembles | ffmpeg moves in whole pixels | `titles` or Blender |
 | pictures from the wrong place in a joined film | `-ss` on a list of pieces | read the pieces from their beginning, cut with the `trim` filter |
 | colours washed out after upload | colour label missing or wrong range | export line in the page on exporting |
@@ -81,4 +84,4 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show cuts          # the m
 
 ## Sources
 
-[HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen (Apache 2.0): movement across cuts, judging fields. [rea-video](https://github.com/JuneYaooo/rea-video) (Apache 2.0): order of a comparison. [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) by kajisho5 (MIT): colour, sync, hum, loop, strip. [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache 2.0) and [text-to-lottie](https://github.com/diffusionstudio/lottie) (MIT): order of a graph. [guwen-cinema-studio](https://github.com/10291124jcjc-dotcom/guwen-cinema-studio) by DDJCXX (MIT): recap and key points. Filmed talk: [ChatCut agent plugin](https://github.com/ChatCut-Inc/agent-plugin) (Apache 2.0), [Diffusion Studio editor](https://github.com/diffusionstudio/editor) (MPL 2.0), ideas in own words. All code here is own. Outside projects: [resources/edit.md](../../resources/edit.md).
+[HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen (Apache 2.0): movement across cuts, judging fields. [rea-video](https://github.com/JuneYaooo/rea-video) (Apache 2.0): order of a comparison. [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) by kajisho5 (MIT): colour, sync, hum, loop, strip. [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache 2.0) and [text-to-lottie](https://github.com/diffusionstudio/lottie) (MIT): order of a graph. [guwen-cinema-studio](https://github.com/10291124jcjc-dotcom/guwen-cinema-studio) by DDJCXX (MIT): recap and key points. Filmed talk: [ChatCut agent plugin](https://github.com/ChatCut-Inc/agent-plugin) (Apache 2.0), [Diffusion Studio editor](https://github.com/diffusionstudio/editor) (MPL 2.0), ideas in own words. [OpenFilm](https://github.com/openfilm/openfilm) (MIT): one list for agent and person. All code here is own. Outside projects: [resources/edit.md](../../resources/edit.md).

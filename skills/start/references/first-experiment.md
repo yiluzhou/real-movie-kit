@@ -2,7 +2,7 @@
 
 Two wrong explanations in a row cost more than one small test that decides. So before anything is repaired: the experiment that separates the causes. And before a subject gets a film: its riskiest three seconds, small and grey.
 
-The idea of both comes from [film-realism-workflow](https://github.com/mizunoreisuke/film-realism-workflow) by mizunoreisuke (no open licence, so only the idea is used; the cases and tools are ours). **(T)** = happened or was tested in our own films; the rest is craft.
+The idea of both comes from [film-realism-workflow](https://github.com/mizunoreisuke/film-realism-workflow) by mizunoreisuke (the cases and tools are ours). **(T)** = happened or was tested in our own films; the rest is craft.
 
 1 What one sees and the test that tells why - 2 four tests for any case - 3 how round is round enough - 4 three seconds before a subject gets a film
 

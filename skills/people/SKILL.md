@@ -113,6 +113,7 @@ Recorded walks are those of young adults: an old person walks slower, not bent; 
 
 ## Pages
 
+- [references/an-invented-head.md](references/an-invented-head.md): what one maker needed for the close-up of an invented face; read, not built by us.
 [references/movement.md](references/movement.md): recordings worth fetching, new movements with Kimodo, doors, kneeling, leashes, a filmed person's movement · [references/clothes.md](references/clothes.md): clothes and other cloth, what stopped it, fabrics, Blender's own cloth · [data/clips/ORIGIN.md](data/clips/ORIGIN.md): where the movement files come from
 
 ## Sources

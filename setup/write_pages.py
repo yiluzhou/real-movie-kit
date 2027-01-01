@@ -23,6 +23,7 @@ ABOUT = dict(
     footage=("Real footage", "Filmed clips and photos: find the camera, distances, cut out, repair, places out of photos, free archives."),
     audio=("Sound", "Recorded sounds, voices, music, rooms, mixing, checking."),
     edit=("Editing and export", "Cutting, titles, subtitles, colour tags, loudness."),
+    graphics=("Graphics films", "Explaining films, maps, moving words, launch films, living stills: drawn by code."),
     check=("Checking", "Measuring quality, finding faults, comparing with reality."),
     render=("Rendering", "Renderers, noise filters, farms."),
     browser=("Browser graphics", "Three.js and WebGPU for film pictures."),
@@ -79,7 +80,7 @@ def pages(C):
                      "; ".join(q for q in (cell(e.get("size", "")), cell(e.get("needs", "")), cell(e.get("latest", ""))) if q and q != "-"), WORDS[e["verdict"]], cell(e["why"])))
         out[k] = "\n".join(t) + "\n"
     n = {k: sum(e["category"] == k for e in C) for k in out}
-    t = ["# Outside projects by category", "", "%d projects, models, libraries and texts that help to make films look recorded, collected and checked in December 2026 and January 2027. For agents: `python kit.py find WORDS` searches them together with the tools of the kit; the data is in [catalog.json](catalog.json)." % len(C), "", "| category | entries | of them `use` |", "|---|---|---|"]
+    t = ["# Outside projects by category", "", "%d projects, models, libraries and texts that help to make films of every kind, collected and checked in December 2026 and January 2027. For agents: `python kit.py find WORDS` searches them together with the tools of the kit; the data is in [catalog.json](catalog.json)." % len(C), "", "| category | entries | of them `use` |", "|---|---|---|"]
     t += ["| [%s](%s.md) | %d | %d |" % (ABOUT[k][0], k, n[k], sum(e["category"] == k and e["verdict"] == "use" for e in C)) for k in out]
     out["README"] = "\n".join(t) + "\n"
     return out

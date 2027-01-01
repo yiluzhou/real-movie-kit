@@ -1,6 +1,6 @@
 # Real Movie Kit
 
-**Skills and tested tools with which a Claude agent makes films that look as if a real camera had recorded them.** Light in lux, real cameras and lenses, the look of film and of phones, rooms, towns, nature, people, animals, real footage, sound, editing, checking and rendering. Built around Blender, free software and free material.
+**Skills and tested tools with which a Claude agent makes films: of every kind, and above all such that look as if a real camera had recorded them.** Light in lux, real cameras, rooms, towns, nature, people and animals for films that look recorded; explainers, maps and moving words drawn by code; cartoons and songs; real footage, sound, editing, covers, upright versions, checking and rendering. Built around Blender, the browser, free software and free material.
 
 ![Kitchen in low sun, a lounge with guests, a ravine with a waterfall, a restaurant, a mug of tea in late sun, a woman walking her dog](docs/pictures/made_with_the_kit.jpg)
 
@@ -26,6 +26,21 @@ Claude then asks a few questions, shows you a grey model, a small version with s
 ```bash
 python kit.py find sun through a window     # tools, pages and outside projects for a wish in plain words
 ```
+
+## Which kind of film?
+
+| you want | say | it begins with |
+|---|---|---|
+| a film that looks recorded | "ten seconds, an old kitchen in low sun, it should look filmed" | [`start`](skills/start/SKILL.md) |
+| an explainer, a map, a graph, moving words | "explain in one minute why ice floats, for children of ten" | [`graphics`](skills/graphics/SKILL.md), [`story`](skills/story/SKILL.md) |
+| a launch film for a tool or a repository | "30 seconds for my command line tool, real output on the screen" | [`graphics`](skills/graphics/SKILL.md) |
+| a cartoon, a song for children | "a sing-along about a frog who cannot sleep, every verse another place" | [`cartoon`](skills/cartoon/SKILL.md) |
+| your own clips, a talk, photos made into a film | "cut this interview to three minutes, take out the ums" | [`edit`](skills/edit/SKILL.md), [`footage`](skills/footage/SKILL.md) |
+| an upright short, a cover, a description | "make a Short out of it, and three covers to choose from" | [`publish`](skills/publish/SKILL.md) |
+
+[All fifteen kinds](skills/start/references/kinds-of-film.md), with what decides in each.
+
+![One page, drawn by code, as a wide and as an upright film](skills/graphics/references/ice_floats.jpg)
 
 ## What makes the difference
 
@@ -53,13 +68,16 @@ python kit.py find sun through a window     # tools, pages and outside projects 
 | [`animals`](skills/animals/SKILL.md) | a furry dog that moves like a real one, fur for any animal |
 | [`footage`](skills/footage/SKILL.md) | real clips and photos: find the camera, lay things in, rebuild the place, walk through photos or through an invented place |
 | [`audio`](skills/audio/SKILL.md) | recorded sounds, one narrator for a whole film, voices in places, mixing, finding faults without ears |
-| [`edit`](skills/edit/SKILL.md) | cutting, filmed talk cut by its words, titles, graphs, comparing versions, export |
+| [`edit`](skills/edit/SKILL.md) | one readable list that is the film, filmed talk cut by its words, titles, words that light up, graphs, comparing versions, export |
+| [`graphics`](skills/graphics/SKILL.md) | explainers, maps, product films, moving words, living stills, drawn by a page; a check whether the words fit |
+| [`cartoon`](skills/cartoon/SKILL.md) | figures people like, songs for children, singing that sounds like people |
 | [`check`](skills/check/SKILL.md) | what gives a picture away as computed, faults in movement, sound and cuts |
 | [`render`](skills/render/SKILL.md) | long renders that can be stopped, several PCs, time and noise |
 | [`browser`](skills/browser/SKILL.md) | films with Three.js in 4K with real motion blur |
 | [`ai-video`](skills/ai-video/SKILL.md) | when an open video model helps, and how a grey 3D preview steers it |
+| [`publish`](skills/publish/SKILL.md) | covers one can read at the size of a stamp, upright versions, title, description, names, what platforms ask |
 
-Also: **[364 outside projects](resources/README.md)** (software, models, libraries, texts) in the same categories, each looked up on its makers' page: licence, size, what for, and an honest verdict, including the ones to avoid.
+Also: **[370 outside projects](resources/README.md)** (software, models, libraries, texts) in the same categories, each looked up on its makers' page: licence, size, what for, and an honest verdict, including the ones to avoid.
 
 ## What it does not do
 
@@ -79,4 +97,4 @@ Our code and texts: [MIT](LICENSE). Some files hold parts adapted from other MIT
 <a name="names"></a>
 **In the pictures:** food, mugs and tools: NVIDIA SimReady Assets (CC BY 4.0) and [Poly Haven](https://polyhaven.com) (CC0). Lounge and restaurant: Archinteriors by Evermotion, freed by EPFL for Mitsuba (CC BY 4.0), converted and changed. People: MakeHuman/MPFB (CC0), movement: CMU Graphics Lab Motion Capture Database, created with funding from NSF EIA-0196217. Ravine: [Diffusion Studio](https://github.com/diffusionstudio/procedural-webgpu-vegitation) (MIT). Dog: after "Animated Dog, Shiba Inu" by quander (CC BY 4.0), movement: Zhang, Starke, Komura, Saito 2018 (CC BY-NC 4.0).
 
-*Made by Claude (Anthropic) with and for a user who wanted real films. Not an official product of Anthropic.*
+*The name comes from its beginning: films that look like real movies. Made by Claude (Anthropic) with and for a user who wanted them. Not an official product of Anthropic.*

@@ -78,6 +78,7 @@ NVIDIA, 3,285 objects: food and groceries 657, tools and car parts about 700, ki
 
 ## Pages
 
+- [references/after-a-picture.md](references/after-a-picture.md): a thing or figure that shall look like this drawing or photo: camera first, one change, points, going back.
 [surfaces-and-wear](references/surfaces-and-wear.md): wear with a cause, shape, metal and glass, numbers. [screens](references/screens.md): what the small text files for phones, computers and signs say.
 
 ## Sources

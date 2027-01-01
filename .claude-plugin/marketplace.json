@@ -1,14 +1,14 @@
 {
   "name": "real-movie-kit",
   "owner": { "name": "yiluzhou" },
-  "metadata": { "description": "Real Movie Kit: films that look recorded by a real camera, made by Claude agents" },
+  "metadata": { "description": "Real Movie Kit: films of every kind made by Claude agents, from real-looking footage to explainers, cartoons and shorts" },
   "plugins": [
     {
       "name": "real-movie",
       "source": "./",
-      "description": "Skills and tested tools with which Claude makes films that look recorded by a real camera",
+      "description": "Skills and tested tools with which Claude makes films: real-looking, explainers, graphics, cartoons, songs, cut footage, shorts",
       "category": "media",
-      "keywords": ["film", "video", "blender", "photorealistic"]
+      "keywords": ["film", "video", "blender", "photorealistic", "explainer", "animation", "shorts"]
     }
   ]
 }

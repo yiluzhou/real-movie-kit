@@ -1254,7 +1254,7 @@
   "name": "film-realism-workflow",
   "by": "mizunoreisuke",
   "url": "https://github.com/mizunoreisuke/film-realism-workflow",
-  "licence": "none: ideas only",
+  "licence": "MIT (since 2026-12-29; what we took before were ideas only)",
   "took": "one experiment before the repair, three risky seconds first, straight pieces in round outlines",
   "used_in": [
    "skills/start/references/first-experiment.md",
@@ -1747,6 +1747,72 @@
   "took": "the list through which eight of the editing projects were found",
   "used_in": [
    "skills/edit/references/filmed-talk.md"
+  ]
+ },
+ {
+  "id": "explainer-video",
+  "kind": "text",
+  "name": "explainer-video",
+  "by": "doorlessai",
+  "url": "https://github.com/doorlessai/explainer-video",
+  "licence": "MIT",
+  "took": "a thing that does something instead of a card, the boxes of all words tested in both shapes, families of looks, covers judged at 168 pixels",
+  "used_in": [
+   "skills/graphics/scripts/words_fit.mjs",
+   "skills/graphics/references/looks.md",
+   "skills/publish/scripts/cover.py"
+  ]
+ },
+ {
+  "id": "ai-video-workflow",
+  "kind": "text",
+  "name": "AI-Video-Workflow",
+  "by": "mizunoreisuke",
+  "url": "https://github.com/mizunoreisuke/AI-Video-Workflow",
+  "licence": "MIT",
+  "took": "order of work for a living still: words, still, empty place, layers, person, sound",
+  "used_in": [
+   "skills/graphics/references/living-still.md"
+  ]
+ },
+ {
+  "id": "openfilm",
+  "kind": "text",
+  "name": "OpenFilm",
+  "by": "the OpenFilm project",
+  "url": "https://github.com/openfilm/openfilm",
+  "licence": "MIT",
+  "took": "one readable list for agent and person, files stay untouched, sounds move with their shot, a page that only knows its second",
+  "used_in": [
+   "skills/edit/scripts/cutlist.py",
+   "skills/graphics/SKILL.md"
+  ]
+ },
+ {
+  "id": "reference-score",
+  "kind": "text",
+  "name": "reference-score",
+  "by": "ぱせりいぬ (paseriINU)",
+  "url": "https://github.com/paseriINU/reference-score",
+  "licence": "MIT",
+  "took": "points by places with the lower of shape and colour, camera first, best version kept, signals to stop; recipe for an invented head",
+  "used_in": [
+   "skills/look/scripts/like_picture.py",
+   "skills/things/references/after-a-picture.md",
+   "skills/people/references/an-invented-head.md"
+  ]
+ },
+ {
+  "id": "jackmudr-figures",
+  "kind": "text",
+  "name": "Article on building figures after a picture",
+  "by": "@Jackmudr on X",
+  "url": "https://x.com/Jackmudr/status/2138899130051346638",
+  "licence": "post, ideas only",
+  "took": "pointed to reference-score, GNM and GLR; check that every picture is really a new one",
+  "used_in": [
+   "skills/look/scripts/like_picture.py",
+   "skills/things/references/after-a-picture.md"
   ]
  }
 ]

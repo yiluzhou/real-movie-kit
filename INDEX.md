@@ -55,6 +55,7 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 | [`colour_table`](skills/look/scripts/colour_table.py) | Gives developed light the colours of a ready colour table (.cube): a film stock, a print, a look somebody graded. | python | no |  |
 | [`develop`](skills/look/scripts/develop.py) | Develops a film that `record` kept as pure light, with air and light beams, calmer walls, exposure and the look of a camera. | python | no |  |
 | [`greens`](skills/look/scripts/greens.py) | Measures whether the greens of a picture or film are as dull as in real life, and takes colour out of the greens only. | python | no |  |
+| [`like_picture`](skills/look/scripts/like_picture.py) | Says how like a reference picture or drawing a model looks, in points for shape and colour of every place, and keeps the best version. | python | no |  |
 | [`old_camera`](skills/look/scripts/old_camera.py) | Turns finished pictures or a clip into a passage "filmed by an old camera", a home video of the 1990s or a newsreel of the 1920s. | python | no |  |
 | [`ordinary`](skills/look/scripts/ordinary.py) | Turns a sunny, rich-coloured scene into an everyday day, with greens as dull as they really are and a grey sky, and draws it before and after. | blender | optional |  |
 | [`record`](skills/look/scripts/record.py) | Renders a film inside Blender as pure light instead of finished pictures, with all that `develop` needs to finish it later in seconds. | module | optional |  |
@@ -175,7 +176,7 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 | [`find_sound`](skills/audio/scripts/find_sound.py) | Finds real recordings that may be used (CC0 and CC BY, mostly from freesound.org) through the open search of Openverse. | python | no |  |
 | [`listen_page`](skills/audio/scripts/listen_page.py) | Makes one page on which the user hears sounds by tapping and marks what does not fit: for an agent that cannot listen, the only real ears are theirs. | python | no |  |
 | [`mixlib`](skills/audio/scripts/mixlib.py) | The mixing desk: lays recordings on the seconds of a film, puts them into one place, and writes a finished soundtrack. | module-python | no |  |
-| [`my_sounds`](skills/audio/scripts/my_sounds.py) | Finds a recording on your own shelf with everyday words and gives the right piece of it ready for a film: cut, faded, cleaned below, as loud as wanted, fit for a phone, with the moment that has to meet the picture. | python | no |  |
+| [`my_sounds`](skills/audio/scripts/my_sounds.py) | Finds a recorded sound (a door, steps, rain) on your own shelf and gives the right piece of it ready for a film: cut, faded, cleaned below, as loud as wanted, fit for a phone, with the moment that has to meet the picture. | python | no |  |
 | [`narrate`](skills/audio/scripts/narrate.py) | Records the narration of a whole film with ONE narrator (Qwen3-TTS): every line goes on from the same reference recording. | voice | yes | qwen3-tts-voicedesign |
 | [`narrate_audition`](skills/audio/scripts/narrate_audition.py) | Lets several invented narrators speak the same sentences, so that the user can choose a voice (Qwen3-TTS VoiceDesign). | voice | yes | qwen3-tts-voicedesign |
 | [`owners`](skills/audio/scripts/owners.py) | Checks that every sound has an owner and an end: finds what the ear calls "there is always something grinding". | python | no |  |
@@ -196,16 +197,24 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 
 | tool | what it does | runs in | card | needs |
 |---|---|---|---|---|
+| [`cutlist`](skills/edit/scripts/cutlist.py) | Makes a film out of one list in plain text: shots, stills, titles, voice, music and sounds, each with its seconds. | python | no |  |
 | [`cuts`](skills/edit/scripts/cuts.py) | Looks at every cut of a finished film or a preview, and at the whole film as small as on a phone. | python | no |  |
 | [`cutting`](skills/edit/scripts/cutting.py) | Repairs and measures filmed clips and finished films, from the colours of two cameras to hum, loops and loudness. | python | no |  |
 | [`eases`](skills/edit/scripts/eases.py) | Says how a movement starts, travels and stops, with shapes for hands, titles, slow cameras and shoved things, for Blender keys and ffmpeg. | module-python | no |  |
 | [`graph`](skills/edit/scripts/graph.py) | Draws graphs that grow and cannot lie, because line, dot, bar, mark and number all come from the same value. | python | no |  |
+| [`lit_words`](skills/edit/scripts/lit_words.py) | Writes spoken or sung words under a film and lights each one up while it is heard: sing-along songs, upright films, clips without sound. | python | no |  |
 | [`recap`](skills/edit/scripts/recap.py) | Makes a recap and a card with the key points for the end of a film out of pictures that already exist, without rendering anything. | python | no |  |
 | [`same_film`](skills/edit/scripts/same_film.py) | Answers whether a new version is still the film that was approved, and names every place where the two differ. | python | no |  |
 | [`talk`](skills/edit/scripts/talk.py) | Cuts a filmed talk, interview or explanation by its words: strike them out in a text file, picture and sound follow. | python | no |  |
 | [`talk_words`](skills/edit/scripts/talk_words.py) | Writes down every word of a filmed talk with the moment at which it is spoken: the first step of `talk`, which cuts the clip by its words. | voice | no | whisper-turbo |
 | [`titles`](skills/edit/scripts/titles.py) | Draws words, lines and rings into a picture, exact to a fraction of a pixel, so that nothing shimmers when it glides. | module-python | no |  |
 | [`two_versions`](skills/edit/scripts/two_versions.py) | Lists every difference between two versions of the same film of equal length, in the picture and in the sound. | python | no |  |
+
+## graphics  (`skills/graphics`)
+
+| tool | what it does | runs in | card | needs |
+|---|---|---|---|---|
+| [`words_fit`](skills/graphics/scripts/words_fit.mjs) | Finds words in a graphics page that are cut off, lie over each other, are too small for a phone or stand too short to be read. | node | no | node-modules |
 
 ## check  (`skills/check`)
 
@@ -239,6 +248,12 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 | tool | what it does | runs in | card | needs |
 |---|---|---|---|---|
 | [`build`](skills/browser/scripts/build.mjs) | Packs a page script and everything it imports (Three.js) into one file that runs without internet. | node | no | node-modules |
-| [`frames`](skills/browser/scripts/frames.mjs) | Films a Three.js page picture by picture in real 4K, with the motion blur and the open lens of a camera. | node | optional | node-modules |
+| [`frames`](skills/browser/scripts/frames.mjs) | Films a page picture by picture in real 4K: Three.js with the motion blur and the open lens of a camera, or any HTML page. | node | optional | node-modules |
 | [`page_look`](skills/browser/scripts/page_look.mjs) | Opens an HTML page in an invisible browser, waits until it is ready and takes a picture of it; can also ask the page something. | node | optional | node-modules |
 | [`page_look_gpu`](skills/browser/scripts/page_look_gpu.mjs) | Opens a page that needs WebGPU and lets the processor do the work of the graphics card; stops if it would get a real one. | node | no | node-modules |
+
+## publish  (`skills/publish`)
+
+| tool | what it does | runs in | card | needs |
+|---|---|---|---|---|
+| [`cover`](skills/publish/scripts/cover.py) | Makes the cover (thumbnail) of a film: puts a title on a still and says whether it can be read at the size of a stamp. | python | no |  |

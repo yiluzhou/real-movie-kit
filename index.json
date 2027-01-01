@@ -274,6 +274,7 @@
   "for": [
    "faults of framing and continuity in a whole film, without rendering",
    "everything works, nothing is felt always eye level, always medium size",
+   "somebody missing after a cut, a covered face, a jumping bag",
    "covered faces, jump cuts, people or things that vanish",
    "camera too fast, blurred background",
    "\"I got lost\" the next shot began somewhere else without a hint",
@@ -294,7 +295,8 @@
   ],
   "for": [
    "faults of framing and continuity in a whole film, without rendering",
-   "somebody is gone for five seconds, a bag jumps at a cut the shot was made or corrected alone"
+   "somebody is gone for five seconds, a bag jumps at a cut the shot was made or corrected alone",
+   "somebody missing after a cut, a covered face, a jumping bag"
   ]
  },
  {
@@ -513,6 +515,24 @@
   ]
  },
  {
+  "name": "like_picture",
+  "skill": "look",
+  "file": "skills/look/scripts/like_picture.py",
+  "does": "Says how like a reference picture or drawing a model looks, in points for shape and colour of every place, and keeps the best version.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "reference-score",
+   "jackmudr-figures"
+  ],
+  "for": [
+   "to build after a picture: points for every place, the best version kept",
+   "points for each region"
+  ]
+ },
+ {
   "name": "old_camera",
   "skill": "look",
   "file": "skills/look/scripts/old_camera.py",
@@ -604,7 +624,8 @@
    "\"the colours are wrong\" skin, grass and sky beside a photo greens a third too strong; lamp light and daylight mixed without intention",
    "to know what is wrong in numbers; how dark and blue a shadow is",
    "burnt out % nearly black % middle brightness colour strength, middle %",
-   "7 what gives it away? Correct the list, then look at one 4K picture, pieces at full size, beside a real photo"
+   "7 what gives it away? Correct the list, then look at one 4K picture, pieces at full size, beside a real photo",
+   "yes only its lines \"floats\", \"double\", \"size\", \"light\": the rest would take the style away"
   ]
  },
  {
@@ -768,6 +789,7 @@
   ],
   "for": [
    "a filmed gorge, a set to walk through, skies, screens",
+   "a phone, a laboratory screen, a terminal in a filmed-looking scene",
    "a phone, a laboratory computer, a terminal, a lit sign",
    "a screen looks painted on too bright or too dark for the room, no reflections"
   ]
@@ -806,6 +828,7 @@
    "astra-3d-studio"
   ],
   "for": [
+   "things that fall, swing, roll by themselves",
    "door that somebody pulls shut",
    "a lamp on a cord, a gate, a lid, a bell",
    "a lid floats down is missing: it does not know where its weight pulls",
@@ -971,6 +994,7 @@
    "openstreetmap"
   ],
   "for": [
+   "a place that really exists, as a relief",
    "true sun for a real place and date",
    "a real mountain, valley, horizon",
    "a real valley, mountain, town from the air in the USA",
@@ -1514,10 +1538,12 @@
   ],
   "for": [
    "people at middle distance, walking, sitting, working",
+   "people of every age with recorded movement, clothes",
    "a person of any age and build, dressed, with a skeleton",
    "people who walk, sit, talk, drink, carry",
    "6 surfaces and things with a past: scanned first, by hand only what is missing",
-   "dressed people with recorded movement, a dog, fur"
+   "dressed people with recorded movement, a dog, fur",
+   "song for children, cartoon cartoon"
   ]
  },
  {
@@ -1718,11 +1744,14 @@
    "a still photo that lives for five seconds",
    "the camera of a photo or video frame",
    "a calm shot of some seconds, and something 3D shall stand in it",
+   "a photo of your own",
    "a place that exists and can be visited",
    "a place that exists, and only the impossible thing is 3D",
    "a photo as a place; photos or a slow walk as a set",
    "faces, hands, talking people close up not from code",
-   "real clips and photos: camera, sizes, sun out of the picture; laying things in; free footage"
+   "real clips and photos: camera, sizes, sun out of the picture; laying things in; free footage",
+   "really filmed: clips, a walk, a journey, an event",
+   "real film with something impossible in it"
   ]
  },
  {
@@ -1777,7 +1806,8 @@
    "a still photo that lives for five seconds",
    "the camera of a photo or video frame",
    "one photo: the camera shall move in it, or one wants distances",
-   "up, ground and metres for a solved clip, without reading pixels by hand"
+   "up, ground and metres for a solved clip, without reading pixels by hand",
+   "a photo of your own"
   ]
  },
  {
@@ -2014,7 +2044,7 @@
   "name": "my_sounds",
   "skill": "audio",
   "file": "skills/audio/scripts/my_sounds.py",
-  "does": "Finds a recording on your own shelf with everyday words and gives the right piece of it ready for a film: cut, faded, cleaned below, as loud as wanted, fit for a phone, with the moment that has to meet the picture.",
+  "does": "Finds a recorded sound (a door, steps, rain) on your own shelf and gives the right piece of it ready for a film: cut, faded, cleaned below, as loud as wanted, fit for a phone, with the moment that has to meet the picture.",
   "runs": "python",
   "needs": [],
   "card": "no",
@@ -2151,7 +2181,8 @@
    "sfx-kit"
   ],
   "for": [
-   "pops, ticks, chimes, pages for titles and drawings"
+   "pops, ticks, chimes, pages for titles and drawings",
+   "small sounds for titles, lines, numbers"
   ]
  },
  {
@@ -2291,6 +2322,26 @@
   ]
  },
  {
+  "name": "cutlist",
+  "skill": "edit",
+  "file": "skills/edit/scripts/cutlist.py",
+  "does": "Makes a film out of one list in plain text: shots, stills, titles, voice, music and sounds, each with its seconds.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_cutlist",
+  "sources": [
+   "openfilm"
+  ],
+  "for": [
+   "joining, sound, upright version",
+   "a film out of one list: shots, stills, titles, voice, music that steps back, loudness; the same list upright",
+   "the same list with --size 1080x1920; look x,y in every shot says what stays in the picture",
+   "a finished wide film",
+   "slides or photos as a film"
+  ]
+ },
+ {
   "name": "cuts",
   "skill": "edit",
   "file": "skills/edit/scripts/cuts.py",
@@ -2348,7 +2399,8 @@
    "cmu-mocap"
   ],
   "for": [
-   "how a movement starts, travels and stops; starting times that are not a machine's"
+   "how a movement starts, travels and stops; starting times that are not a machine's",
+   "how things come, go and land"
   ]
  },
  {
@@ -2365,7 +2417,23 @@
    "text-to-lottie"
   ],
   "for": [
-   "a graph that grows, over a film or on a plain ground"
+   "a graph that grows, over a film or on a plain ground",
+   "one graph that grows and cannot lie"
+  ]
+ },
+ {
+  "name": "lit_words",
+  "skill": "edit",
+  "file": "skills/edit/scripts/lit_words.py",
+  "does": "Writes spoken or sung words under a film and lights each one up while it is heard: sing-along songs, upright films, clips without sound.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_lit_words",
+  "sources": [],
+  "for": [
+   "sung words that light up, thin and half see-through",
+   "words that light up while they are spoken or sung; a file with subtitles"
   ]
  },
  {
@@ -2435,6 +2503,7 @@
    "whisper"
   ],
   "for": [
+   "sung words that light up, thin and half see-through",
    "a filmed talk, interview, explanation cut by its words"
   ]
  },
@@ -2468,6 +2537,26 @@
   "for": [
    "is the new version still the film that was approved?",
    "every picture and the sound of two films of equal length: single bad pictures, small words, 45 ms late"
+  ]
+ },
+ {
+  "name": "words_fit",
+  "skill": "graphics",
+  "file": "skills/graphics/scripts/words_fit.mjs",
+  "does": "Finds words in a graphics page that are cut off, lie over each other, are too small for a phone or stand too short to be read.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "no",
+  "test": "test_words_fit",
+  "sources": [
+   "explainer-video"
+  ],
+  "for": [
+   "to know whether the words fit, in both shapes",
+   "a label lies on its drawing",
+   "words on the picture as few as possible"
   ]
  },
  {
@@ -2536,6 +2625,7 @@
    "backyard-pov"
   ],
   "for": [
+   "flicker, a lamp missing in one picture",
    "can I make that one picture out of its neighbours?",
    "one picture black in a shot in which nothing moves on the card, a thing that came to rest (seen several times, cause not proven)",
    "one thing black, unlit or missing in ONE picture let a thing that comes to rest creep on invisibly",
@@ -2615,7 +2705,8 @@
    "a round thing has corners at its outline",
    "\"flat\", \"like an advertisement\", \"like 3D\" can you point to where the light comes from? no main light, sky too strong, no light from below",
    "7 what gives it away? Correct the list, then look at one 4K picture, pieces at full size, beside a real photo",
-   "a round thing with corners"
+   "a round thing with corners",
+   "yes only its lines \"floats\", \"double\", \"size\", \"light\": the rest would take the style away"
   ]
  },
  {
@@ -2633,6 +2724,7 @@
   ],
   "for": [
    "fingers melt, a thing passes through a hand, a cup fills by itself",
+   "one frame of a dance looks wrong",
    "does something blink, jump, stand dead, or sound without a cause?",
    "something blinks, a part moves in jerks, a bang without a cause, a sudden movement without a sound ",
    "camera too fast, blurred background shots_check (column speed, lines about blur)",
@@ -2740,6 +2832,7 @@
   "test": "test_picture_gate",
   "sources": [],
   "for": [
+   "flicker, a lamp missing in one picture",
    "is something black, missing or doubled for ONE picture?",
    "single faulty pictures in a film found, and drawn again",
    "to know whether two cards, versions or settings give the same picture",
@@ -2792,7 +2885,7 @@
   "name": "frames",
   "skill": "browser",
   "file": "skills/browser/scripts/frames.mjs",
-  "does": "Films a Three.js page picture by picture in real 4K, with the motion blur and the open lens of a camera.",
+  "does": "Films a page picture by picture in real 4K: Three.js with the motion blur and the open lens of a camera, or any HTML page.",
   "runs": "node",
   "needs": [
    "node-modules"
@@ -2804,7 +2897,11 @@
    "teddyaisi"
   ],
   "for": [
-   "a film or single pictures of a Three.js page, real 4K, true motion blur"
+   "a film of any HTML, SVG or CSS page that offers window.at(seconds), seekTo or film.frame",
+   "a film or single pictures of a Three.js page, real 4K, true motion blur",
+   "a flat film on a canvas, with motion blur",
+   "any HTML, SVG or CSS page as a film in 4K",
+   "a picture differs from run to run Math.random(), Date, a library with its own clock"
   ]
  },
  {
@@ -2843,5 +2940,19 @@
    "the same for a page that needs WebGPU, without the graphics card",
    "a page with WebGPU takes the graphics card by itself the browser gives it the strongest adapter"
   ]
+ },
+ {
+  "name": "cover",
+  "skill": "publish",
+  "file": "skills/publish/scripts/cover.py",
+  "does": "Makes the cover (thumbnail) of a film: puts a title on a still and says whether it can be read at the size of a stamp.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "explainer-video"
+  ],
+  "for": []
  }
 ]

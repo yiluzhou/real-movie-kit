@@ -26,6 +26,7 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show develop          # th
 |---|---|
 | to know what is wrong in numbers; how dark and blue a shadow is | `ruler` |
 | to compare several tries in one sheet | `row` |
+| to build after a picture: points for every place, the best version kept | `like_picture`; page [after-a-picture.md](../things/references/after-a-picture.md) |
 | to keep a film as light, with distance, camera and what the sun sees | `record` (module in Blender) |
 | exposure, air, beams, fog, calm walls, slight camera look, film file | `develop` |
 | dull greens in a finished picture or film / in the light / in the materials | `greens` / `develop --greens .7` / `ordinary` |

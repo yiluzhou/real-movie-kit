@@ -1,4 +1,4 @@
-"""Finds a recording on your own shelf with everyday words and gives the right piece of it ready for a film: cut, faded,
+"""Finds a recorded sound (a door, steps, rain) on your own shelf and gives the right piece of it ready for a film: cut, faded,
 cleaned below, as loud as wanted, fit for a phone, with the moment that has to meet the picture.
 
 The shelf is a folder with recordings and a table, sounds.json, one entry for each: what it is, where its parts begin,

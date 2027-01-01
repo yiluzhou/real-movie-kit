@@ -1,9 +1,11 @@
 ---
 name: start
-description: Makes a film that looks as if a real camera had recorded it, from the first wish to the finished film. Open this skill first whenever somebody wants real-looking footage ("like a real movie", "photoreal", "not like 3D") of a place, thing, vehicle, room, landscape, person or animal, when a render looks fake, like plastic, like a game or an advertisement and nobody can say why, when a wish has to be turned into a plan, or when the question is what is possible, how long it takes and what it costs. Gives the questions to ask, the order of work, the points at which the user decides, and says which other skill and tool helps at which step. Shows the set as a grey model with a person in it, as a walkable page in the browser, and lets the user choose between versions by tapping.
+description: From the first wish to the finished film, for every kind of video. Open this skill first when somebody wants a film, clip or video made: one that looks as if a real camera had recorded it ("like a real movie", "photoreal"), an explainer, science or product film, a cartoon or a song, a vertical short, or a cut of their own footage. Says which kind needs which skill, which questions to ask, the order of work, when the user decides, what is possible, how long it takes. Also when a render looks fake, like plastic, like a game, and nobody can say why. Shows a set as a grey model with a person in it and as a page to walk through, and lets the user choose between versions by tapping.
 ---
 
 # Start here
+
+**Which kind of film is it?** Explainer, graphics, product film, cartoon, song, filmed talk, living picture, upright short: [references/kinds-of-film.md](references/kinds-of-film.md) names the skill to read and what decides there. Brief, order of work and habits on this page (sections 2, 3, 6) serve all of them. The rest is about the hardest kind, the film that looks recorded.
 
 A film looks filmed when three things are true: **the light has real numbers and one place it comes from, somebody could stand where the camera stands, and everything in the picture has a past.** None of them costs rendering time. So most of the work happens before the first good picture, in steps of minutes, and the user sees every one of them.
 
@@ -97,11 +99,14 @@ python "$KIT/kit.py" run takes page choose.html "The kitchen" "Light=morning" a.
 | `people`, `animals` | dressed people with recorded movement, a dog, fur |
 | `footage` | real clips and photos: camera, sizes, sun out of the picture; laying things in; free footage |
 | `audio` | recorded sounds, a narrator, sound in a place, mixing, finding faults |
-| `edit` | cutting, titles, graphs, comparing versions, export |
+| `edit` | one list that is the film, cutting, titles, graphs, comparing versions, export |
+| `graphics` | explainers, maps, moving words, launch films, living stills |
+| `cartoon` | figures, songs for children, words that light up |
 | `check` | what gives it away, faults in movement and cuts, fresh eyes |
 | `render` | samples, noise, several PCs, stopping and going on |
 | `browser` | films with Three.js; when it beats Blender |
 | `ai-video` | when a video model helps, steered by a grey preview |
+| `publish` | cover, upright version, title, description, names, what platforms ask |
 | page [films-made-by-agents.md](references/films-made-by-agents.md) | real examples with time, cost and how they were organised |
 
 ## 6. Working habits that paid off
@@ -126,6 +131,7 @@ python "$KIT/kit.py" run takes page choose.html "The kitchen" "Light=morning" a.
 
 ## Pages
 
+- [references/kinds-of-film.md](references/kinds-of-film.md): fifteen kinds of film, what to read for each, what is different from a film that looks recorded.
 - [references/first-experiment.md](references/first-experiment.md): one test that tells the cause, for 16 things one sees; how round is round enough; three seconds to test before a subject gets a film.
 - [references/living-shot.md](references/living-shot.md): from a good still to ten seconds that live, with sound; the small things that gave it away.
 - [references/films-made-by-agents.md](references/films-made-by-agents.md): real examples with time and cost.
