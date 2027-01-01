@@ -21,9 +21,13 @@
 - Faces: brows, lids and mouth change in .2 to .3 s and then stay for .5 s or longer; the brows lead by one picture (read: reference-score). Lids bring the skin around them along.
 - A swing takes 2 x pi x root(length / 9.8) seconds, hair and skirts too: .2 m = .9 s. Faster looks like paper, slower like under water.
 
-## Singing mouths
+## Drawn figures (canvas, SVG)
 
-Six to eight shapes are enough: closed (m, b, p), a, e, i, o, u, teeth on lip (f, v), a little open. From the times of the syllables; the shape is there .04 to .08 s BEFORE the sound. Long notes keep the mouth open and let it move slightly. Between the lines it closes, otherwise the whole song looks like one word. Cheeks and lids sing too.
+One function draws the figure with everything that can change as a word: `hero(x, y, size, {eyes, mouth, look, turn})`; every scene calls the same one. The places that hold things (hand, mouth, foot) come out of that function as well, otherwise the cup stays behind when the figure leans. Draw one sheet with all faces and poses before the first scene (after motion-skills by iart.ai, MIT).
+
+## Speaking and singing mouths
+
+`mouths WORDS.json SOUND.wav OUT.json --look FACE.mp4`: nine shapes, six are enough. Look at the drawn face with the sound first, then `mouths.drive` sets the keys in Blender. The shape is there .04 to .08 s BEFORE the sound. Long notes keep the mouth open and let it move slightly. Between the lines it closes, otherwise the whole song looks like one word. Cheeks and lids sing too.
 
 ## Hands and things
 

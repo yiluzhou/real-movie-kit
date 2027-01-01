@@ -40,6 +40,8 @@ python kit.py find sun through a window     # tools, pages and outside projects 
 
 [All fifteen kinds](skills/start/references/kinds-of-film.md), with what decides in each.
 
+![The same figure in clay and in cartoon colours](skills/cartoon/references/handmade.jpg)
+
 ![One page, drawn by code, as a wide and as an upright film](skills/graphics/references/ice_floats.jpg)
 
 ## What makes the difference
@@ -69,15 +71,15 @@ python kit.py find sun through a window     # tools, pages and outside projects 
 | [`footage`](skills/footage/SKILL.md) | real clips and photos: find the camera, lay things in, rebuild the place, walk through photos or through an invented place |
 | [`audio`](skills/audio/SKILL.md) | recorded sounds, one narrator for a whole film, voices in places, mixing, finding faults without ears |
 | [`edit`](skills/edit/SKILL.md) | one readable list that is the film, filmed talk cut by its words, titles, words that light up, graphs, comparing versions, export |
-| [`graphics`](skills/graphics/SKILL.md) | explainers, maps, product films, moving words, living stills, drawn by a page; a check whether the words fit |
-| [`cartoon`](skills/cartoon/SKILL.md) | figures people like, songs for children, singing that sounds like people |
+| [`graphics`](skills/graphics/SKILL.md) | explainers, moving maps, filmed demos of web programs, product films, moving words, living stills, drawn by a page; a check whether the words fit |
+| [`cartoon`](skills/cartoon/SKILL.md) | figures people like, mouths that fit the words, clay and cartoon looks, songs for children |
 | [`check`](skills/check/SKILL.md) | what gives a picture away as computed, faults in movement, sound and cuts |
 | [`render`](skills/render/SKILL.md) | long renders that can be stopped, several PCs, time and noise |
 | [`browser`](skills/browser/SKILL.md) | films with Three.js in 4K with real motion blur |
 | [`ai-video`](skills/ai-video/SKILL.md) | when an open video model helps, and how a grey 3D preview steers it |
 | [`publish`](skills/publish/SKILL.md) | covers one can read at the size of a stamp, upright versions, title, description, names, what platforms ask |
 
-Also: **[370 outside projects](resources/README.md)** (software, models, libraries, texts) in the same categories, each looked up on its makers' page: licence, size, what for, and an honest verdict, including the ones to avoid.
+Also: **[435 outside projects](resources/README.md)** (software, models, libraries, texts) in the same categories, each looked up on its makers' page: licence, size, what for, and an honest verdict, including the ones to avoid.
 
 ## What it does not do
 

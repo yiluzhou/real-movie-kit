@@ -34,6 +34,9 @@ python "$KIT/kit.py" get node-modules                                         # 
 | a flat film on a canvas, with motion blur | `studio/flat.js` and `frames` (skill `browser`) |
 | any HTML, SVG or CSS page as a film in 4K | `frames`; the page offers `window.at(seconds)` |
 | to know whether the words fit, in both shapes | `words_fit` |
+| a map that moves: globe to one land, ways that grow, lands that take colour | `map_film` |
+| a program in the browser: gliding cursor, real clicks and typing, going near | `screen_demo` |
+| clay, flat cartoon colours with an outline, in Blender | `handmade` (skill `cartoon`) |
 | one graph that grows and cannot lie | `graph` (skill `edit`) |
 | how things come, go and land | page [titles-numbers-motion.md](../edit/references/titles-numbers-motion.md), `eases` |
 | a phone, a laboratory screen, a terminal in a filmed-looking scene | `screens` (skill `things`) |
@@ -62,7 +65,7 @@ python "$KIT/kit.py" get node-modules                                         # 
 | growth, collapse | things one can count that pile up or fall; or one line, with its end marked |
 | very large, very small | something from the kitchen beside it, then equal steps in proportion |
 | where the money, the water, the time goes | one amount that is divided, the pieces stay as large as they are |
-| a place on earth, a route | from the whole to the spot in one move; only one route lights up at a time |
+| a place on earth, a route | `map_film`: from the whole to the spot in one move; only one route lights up at a time |
 | what is inside | the thing works once, then it opens (page on taking apart in `titles-numbers-motion.md`) |
 | a program, a command | the real screen, large, one action, the cursor arrives before the click |
 | chance, risk | a hundred dots, each one a person; some change |

@@ -172,6 +172,7 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 
 | tool | what it does | runs in | card | needs |
 |---|---|---|---|---|
+| [`beats`](skills/audio/scripts/beats.py) | Finds the beat of a piece of music: tempo, every beat, the strong moments, and where the cuts of a film could lie. | python | no |  |
 | [`carve`](skills/audio/scripts/carve.py) | Clears the way for a voice in the music under it: while somebody speaks, only those tones of the music step back that cover the voice. | python | no |  |
 | [`find_sound`](skills/audio/scripts/find_sound.py) | Finds real recordings that may be used (CC0 and CC BY, mostly from freesound.org) through the open search of Openverse. | python | no |  |
 | [`listen_page`](skills/audio/scripts/listen_page.py) | Makes one page on which the user hears sounds by tapping and marks what does not fit: for an agent that cannot listen, the only real ears are theirs. | python | no |  |
@@ -214,7 +215,16 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 
 | tool | what it does | runs in | card | needs |
 |---|---|---|---|---|
+| [`map_film`](skills/graphics/scripts/map_film.mjs) | Makes a map that moves: from the whole globe to one place, lands that take colour, ways that grow, names at their place. | node | no | node-modules |
+| [`screen_demo`](skills/graphics/scripts/screen_demo.mjs) | Films how a web page or program in the browser is used: a cursor that glides, real clicks, real typing, the camera goes near. | node | no | node-modules |
 | [`words_fit`](skills/graphics/scripts/words_fit.mjs) | Finds words in a graphics page that are cut off, lie over each other, are too small for a phone or stand too short to be read. | node | no | node-modules |
+
+## cartoon  (`skills/cartoon`)
+
+| tool | what it does | runs in | card | needs |
+|---|---|---|---|---|
+| [`handmade`](skills/cartoon/scripts/handmade.py) | Lets a Blender scene look and move as if made by hand: claymation with finger marks, flat cartoon colours with an outline, stop-motion on twos. | module | no |  |
+| [`mouths`](skills/cartoon/scripts/mouths.py) | Gives a figure the mouth shapes for what it says or sings, picture by picture, out of the words, their times and the sound. | module | no |  |
 
 ## check  (`skills/check`)
 

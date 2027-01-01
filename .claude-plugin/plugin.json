@@ -1,7 +1,7 @@
 {
   "name": "real-movie",
   "displayName": "Real Movie Kit",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Skills and tested tools with which Claude makes films of every kind: films that look recorded by a real camera, explainers and graphics, cartoons and songs, cut footage, upright shorts. Light, cameras, look, places, people, animals, sound, editing, covers, checking, rendering.",
   "author": { "name": "yiluzhou", "url": "https://github.com/yiluzhou" },
   "homepage": "https://github.com/yiluzhou/real-movie-kit",

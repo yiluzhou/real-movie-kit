@@ -26,6 +26,7 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show cuts          # the m
 | a film out of one list: shots, stills, titles, voice, music that steps back, loudness; the same list upright | `cutlist` |
 | words that light up while they are spoken or sung; a file with subtitles | `lit_words` |
 | a filmed talk, interview, explanation cut by its words | `talk_words`, `talk`: [references/filmed-talk.md](references/filmed-talk.md) |
+| cuts on the beat of a song | `beats` (skill `audio`); page [cutting-to-music.md](references/cutting-to-music.md) |
 | every cut as a strip, movement before and after, one picture of each shot as large as on a phone | `cuts` |
 | is the new version still the approved film? seconds gone or new, other shots, other light | `same_film` (first) |
 | every picture and the sound of two films of equal length: single bad pictures, small words, 45 ms late | `two_versions` (then) |

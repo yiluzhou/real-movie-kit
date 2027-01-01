@@ -26,6 +26,9 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show lit_words          # 
 
 | you want | use |
 |---|---|
+| mouth shapes for speech or singing, picture by picture, also as keys in Blender | `mouths` |
+| clay with finger marks, cartoon colours with an outline, poses on twos | `handmade`; page [handmade-looks.md](references/handmade-looks.md) |
+| cuts and steps on the beat | `beats` (skill `audio`) |
 | sung words that light up, thin and half see-through | `lit_words` (skill `edit`); times from the score, or from `talk_words` |
 | people of every age with recorded movement, clothes | skill `people` |
 | fur, a dog that moves like one | skill `animals` |
@@ -59,6 +62,7 @@ This skill has no ready singing figures: bodies come from `people` and `animals`
 ## Pages
 
 - [references/songs.md](references/songs.md): singing that sounds like people, feeling, breath, mixing, words to the beat.
+- [references/handmade-looks.md](references/handmade-looks.md): clay, paper, flat colours: what makes them look made by hand.
 - [references/characters.md](references/characters.md): figures people like, eyes, hands, movement, tests.
 
 ## Sources

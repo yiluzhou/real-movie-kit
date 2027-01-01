@@ -24,6 +24,7 @@ ABOUT = dict(
     audio=("Sound", "Recorded sounds, voices, music, rooms, mixing, checking."),
     edit=("Editing and export", "Cutting, titles, subtitles, colour tags, loudness."),
     graphics=("Graphics films", "Explaining films, maps, moving words, launch films, living stills: drawn by code."),
+    publish=("Publishing", "Upright versions, covers, what comes after the film."),
     check=("Checking", "Measuring quality, finding faults, comparing with reality."),
     render=("Rendering", "Renderers, noise filters, farms."),
     browser=("Browser graphics", "Three.js and WebGPU for film pictures."),

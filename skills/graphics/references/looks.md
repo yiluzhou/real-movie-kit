@@ -38,7 +38,7 @@ The first picture already moves and holds the thing itself; no "welcome", no log
 3. The result as a thing one would want to have.
 4. Name, one line, address, 2.5 s dead still.
 
-Out of a repository: read its README and its start commands, run them, film the true output (`screens terminal`, skill `things`). Nothing on the screen that the program does not really print. Numbers only with where they were measured.
+Out of a repository: read its README and its start commands, run them, film the true output (`screen_demo` for web pages; `screens terminal`, skill `things`, for the command line). Nothing on the screen that the program does not really print. Numbers only with where they were measured.
 
 ## Three ways to draw them
 

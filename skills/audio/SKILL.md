@@ -30,6 +30,7 @@ You cannot hear. The tools measure when, how loud and how long; **what it sounds
 | a sound you have: cut, faded, as loud as asked, with the moment it hits; an even sound of any length | `my_sounds` |
 | 7,500 recordings by professionals, free for films | `sonniss` (first use: show the licence) |
 | Freesound and others, CC0 and CC BY | `find_sound` |
+| the tempo and every beat of a song; where cuts could lie | `beats` |
 | single files out of a large zip on the net | `zip_from_afar` |
 | to know what is in a file: moments, noise, hum, emptiness, a picture | `sound_card` |
 | to know whether somebody speaks in it, and what | `spoken` |

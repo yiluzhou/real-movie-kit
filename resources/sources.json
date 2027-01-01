@@ -1814,5 +1814,103 @@
    "skills/look/scripts/like_picture.py",
    "skills/things/references/after-a-picture.md"
   ]
+ },
+ {
+  "kind": "text",
+  "id": "ellis-beats",
+  "name": "Beat Tracking by Dynamic Programming",
+  "by": "Daniel P. W. Ellis, 2007",
+  "url": "https://doi.org/10.1080/09298210701653344",
+  "licence": "paper, method only",
+  "took": "the most even row of beats by looking back for the best one before",
+  "used_in": [
+   "skills/audio/scripts/beats.py"
+  ]
+ },
+ {
+  "kind": "text",
+  "id": "rhubarb-lip-sync",
+  "name": "Rhubarb Lip Sync",
+  "by": "Daniel S. Wolf",
+  "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+  "licence": "MIT",
+  "took": "the nine mouth shapes of cartoons and what each is for",
+  "used_in": [
+   "skills/cartoon/scripts/mouths.py"
+  ]
+ },
+ {
+  "kind": "text",
+  "id": "blender-claymation-skill",
+  "name": "blender-claymation-skill",
+  "by": "angrypenguinpng",
+  "url": "https://github.com/angrypenguinpng/blender-claymation-skill",
+  "licence": "MIT",
+  "took": "size of finger marks, trembling of held poses, light of a small set",
+  "used_in": [
+   "skills/cartoon/scripts/handmade.py",
+   "skills/cartoon/references/handmade-looks.md"
+  ]
+ },
+ {
+  "kind": "text",
+  "id": "claymation",
+  "name": "claymation",
+  "by": "fournarin",
+  "url": "https://github.com/fournarin/claymation",
+  "licence": "MIT",
+  "took": "poses instead of motion, effects out of things that are exchanged",
+  "used_in": [
+   "skills/cartoon/scripts/handmade.py",
+   "skills/cartoon/references/handmade-looks.md"
+  ]
+ },
+ {
+  "kind": "text",
+  "id": "mapcast",
+  "name": "mapcast",
+  "by": "21prnv",
+  "url": "https://github.com/21prnv/mapcast",
+  "licence": "MIT",
+  "took": "a map film out of one list, flights between lands, the note whose borders are shown",
+  "used_in": [
+   "skills/graphics/scripts/map_film.mjs"
+  ]
+ },
+ {
+  "kind": "text",
+  "id": "demo-recorders",
+  "name": "Argo and Openscreen",
+  "by": "Shreyas Karnik; the Openscreen projects",
+  "url": "https://github.com/shreyaskarnik/argo",
+  "licence": "MIT",
+  "took": "a demo out of a script, gliding cursor, going near",
+  "used_in": [
+   "skills/graphics/scripts/screen_demo.mjs"
+  ]
+ },
+ {
+  "kind": "text",
+  "id": "animate-craft",
+  "name": "animate (craft.md)",
+  "by": "cth9191",
+  "url": "https://github.com/cth9191/animate",
+  "licence": "MIT",
+  "took": "rules for music and turns: silence before the payoff, tempo that falls on whole pictures, the end is the start changed",
+  "used_in": [
+   "skills/edit/references/cutting-to-music.md"
+  ]
+ },
+ {
+  "kind": "text",
+  "id": "motion-skills",
+  "name": "motion-skills",
+  "by": "iart.ai",
+  "url": "https://github.com/iart-ai/motion-skills",
+  "licence": "MIT",
+  "took": "a drawn figure as one function, places where things are held, designing it alone first",
+  "used_in": [
+   "skills/cartoon/references/characters.md"
+  ]
  }
 ]

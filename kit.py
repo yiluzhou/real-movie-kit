@@ -143,7 +143,7 @@ def index():
 
 
 SMALL = set("a an the of in on to for with and or is it its that this how do does can i my me our your from by at as be are into out what which who when where there make makes made want need some like look looks should would get use using".split())
-KIN = dict(thumbnail="cover", poster="cover", vertical="upright", shorts="upright cover", reels="upright cover", tiktok="upright cover", karaoke="lights words", slideshow="stills titles",
+KIN = dict(claymation="clay handmade", stopmotion="stop-motion handmade", stop="stop-motion", lipsync="mouth", lip="mouth", beat="beats", thumbnail="cover", poster="cover", vertical="upright", shorts="upright cover", reels="upright cover", tiktok="upright cover", karaoke="lights words", slideshow="stills titles",
            explainer="graphics page", infographic="graphics graph", drawing="reference picture", html="page",
            chair="objects", table="objects", furniture="objects", cup="objects", mug="objects", bottle="objects", food="objects", photos="splats photos walk", fit="late", shots="shot cuts",
            grade="colour", grading="colour", color="colour", voiceover="voice narrator", narration="voice narrator", speech="voice", tts="voice narrator", sfx="sound", foley="sound", matchmove="camera clip", tracking="camera clip follow", solve="camera clip",

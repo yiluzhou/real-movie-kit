@@ -34,6 +34,7 @@ python "$KIT/kit.py" get node-modules                                      # onc
 | the camera for a flat film on a 2D canvas, with motion blur | `studio/flat.js`; example `ice_floats` (skill `graphics`) |
 | the camera for a page with WebGLRenderer, with WebGPURenderer | `studio/picture.js`, `studio/picture_gpu.js` |
 | sun, sky and ground with soft, true shadows | `studio/wander.js` |
+| the earth, lands, routes, a camera that flies | `studio/globe.js`; ready film: `map_film` (skill `graphics`) |
 | shadow pictures without a hand-set bias in shaders of your own | copy from [examples/shadow_two_planes.html](examples/shadow_two_planes.html) |
 | a filmed gorge, a set to walk through, skies, screens | `ravine_film` (skill `nature`), `walk` (`start`), `sky` (`light`), `screens` (`things`) |
 

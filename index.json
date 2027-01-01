@@ -1979,6 +1979,24 @@
   ]
  },
  {
+  "name": "beats",
+  "skill": "audio",
+  "file": "skills/audio/scripts/beats.py",
+  "does": "Finds the beat of a piece of music: tempo, every beat, the strong moments, and where the cuts of a film could lie.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "ellis-beats"
+  ],
+  "for": [
+   "the tempo and every beat of a song; where cuts could lie",
+   "cuts and steps on the beat",
+   "cuts on the beat of a song"
+  ]
+ },
+ {
   "name": "carve",
   "skill": "audio",
   "file": "skills/audio/scripts/carve.py",
@@ -2540,6 +2558,45 @@
   ]
  },
  {
+  "name": "map_film",
+  "skill": "graphics",
+  "file": "skills/graphics/scripts/map_film.mjs",
+  "does": "Makes a map that moves: from the whole globe to one place, lands that take colour, ways that grow, names at their place.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "no",
+  "test": "test_map_film",
+  "sources": [
+   "mapcast"
+  ],
+  "for": [
+   "the earth, lands, routes, a camera that flies",
+   "a map that moves: globe to one land, ways that grow, lands that take colour",
+   "a place on earth, a route"
+  ]
+ },
+ {
+  "name": "screen_demo",
+  "skill": "graphics",
+  "file": "skills/graphics/scripts/screen_demo.mjs",
+  "does": "Films how a web page or program in the browser is used: a cursor that glides, real clicks, real typing, the camera goes near.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "no",
+  "test": "test_screen_demo",
+  "sources": [
+   "playwright",
+   "demo-recorders"
+  ],
+  "for": [
+   "a program in the browser: gliding cursor, real clicks and typing, going near"
+  ]
+ },
+ {
   "name": "words_fit",
   "skill": "graphics",
   "file": "skills/graphics/scripts/words_fit.mjs",
@@ -2557,6 +2614,40 @@
    "to know whether the words fit, in both shapes",
    "a label lies on its drawing",
    "words on the picture as few as possible"
+  ]
+ },
+ {
+  "name": "handmade",
+  "skill": "cartoon",
+  "file": "skills/cartoon/scripts/handmade.py",
+  "does": "Lets a Blender scene look and move as if made by hand: claymation with finger marks, flat cartoon colours with an outline, stop-motion on twos.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_handmade",
+  "sources": [
+   "blender-claymation-skill",
+   "claymation"
+  ],
+  "for": [
+   "clay with finger marks, cartoon colours with an outline, poses on twos",
+   "clay, flat cartoon colours with an outline, in Blender"
+  ]
+ },
+ {
+  "name": "mouths",
+  "skill": "cartoon",
+  "file": "skills/cartoon/scripts/mouths.py",
+  "does": "Gives a figure the mouth shapes for what it says or sings, picture by picture, out of the words, their times and the sound.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_mouths",
+  "sources": [
+   "rhubarb-lip-sync"
+  ],
+  "for": [
+   "mouth shapes for speech or singing, picture by picture, also as keys in Blender"
   ]
  },
  {
