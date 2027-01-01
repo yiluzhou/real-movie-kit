@@ -1,0 +1,1646 @@
+{
+ "about": "Everything big that the kit uses and does not contain. kit.py get NAME fetches it from its makers; versions, addresses and checksums are those that were tested.",
+ "checked": "2027-01-01",
+ "items": [
+  {
+   "id": "env-base",
+   "name": "Python environment \"base\"",
+   "kind": "env",
+   "what": "numpy, scipy, OpenCV, OpenEXR, numba, sound libraries and an ffmpeg program: runs most tools of the kit, no graphics card",
+   "licence": "BSD, MIT, Apache 2.0, LGPL (ffmpeg build: GPL)",
+   "size": "920 MB",
+   "python": "3.13",
+   "also": [
+    "3.12",
+    "3.13"
+   ],
+   "packages": [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "opencv-python-headless==5.1.0.95",
+    "pillow==13.0.0",
+    "OpenEXR==3.5.5",
+    "numba==0.68.1",
+    "soundfile==0.14.0",
+    "librosa==1.1.0",
+    "pyloudnorm==0.2.0",
+    "scikit-image==0.26.0",
+    "imageio-ffmpeg==0.8.2"
+   ],
+   "skills": [
+    "start",
+    "story",
+    "camera",
+    "light",
+    "look",
+    "things",
+    "places",
+    "nature",
+    "people",
+    "animals",
+    "footage",
+    "audio",
+    "edit",
+    "check",
+    "render",
+    "browser"
+   ]
+  },
+  {
+   "id": "blender",
+   "name": "Blender 4.5 LTS",
+   "what": "the 3D program that builds and draws the scenes; all tools were tested with 4.5.18. Portable: nothing is installed, an existing Blender stays untouched",
+   "licence": "GPL (the program); your pictures are yours",
+   "size": "370 MB",
+   "folder": "bin/blender",
+   "program": [
+    "bin/blender/blender.exe",
+    "bin/blender/blender"
+   ],
+   "check": "license",
+   "page": "https://www.blender.org/download/lts/4-5/",
+   "files": {
+    "windows": [
+     {
+      "url": "https://download.blender.org/release/Blender4.5/blender-4.5.18-windows-x64.zip",
+      "sha256": "a30713554b8fe83e92114d7792a75cbc5204333b6edd886852c82195572a6c34",
+      "strip": 1
+     }
+    ],
+    "linux": [
+     {
+      "url": "https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz",
+      "sha256": "1109ac2261edee8d1074283ddefc6f150a7590e1d6c73ac00144ce64cc81ffad",
+      "strip": 1
+     }
+    ]
+   },
+   "note": "On a Mac: install the .dmg from the page by hand, then: python kit.py use blender /Applications/Blender.app/Contents/MacOS/Blender",
+   "skills": [
+    "start",
+    "camera",
+    "light",
+    "look",
+    "things",
+    "places",
+    "people",
+    "animals",
+    "footage",
+    "check",
+    "render"
+   ]
+  },
+  {
+   "id": "node",
+   "name": "Node.js",
+   "what": "runs the browser tools (skies, screens, Three.js films)",
+   "licence": "MIT",
+   "size": "30 to 90 MB",
+   "kind": "by-hand",
+   "program": [
+    "bin/node/node.exe",
+    "bin/node/bin/node"
+   ],
+   "steps": "Install Node 22 or newer from https://nodejs.org (or with winget, brew, apt), then open a new shell.",
+   "page": "https://nodejs.org",
+   "skills": [
+    "browser",
+    "light",
+    "things",
+    "nature"
+   ]
+  },
+  {
+   "id": "shiba",
+   "name": "Animated Dog, Shiba Inu (model by quander)",
+   "what": "a dog with a good body and skeleton (33,384 faces, five movements of its own); build_shiba.py gives it real fur, eyes and its true size",
+   "licence": "CC BY 4.0: name the maker, say that it was changed",
+   "size": "10 MB",
+   "files": [
+    {
+     "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/d77892b9b88fbd7967754d6f022fe8fe2bec15a9/glbs/000-088/9abfce885a834399b2c3ccaed51cd474.glb",
+     "sha256": "964e627aacc18b0fc7c6429e8ccc0f8bd90b8ded4f2f636803340c95b585953b",
+     "as": "shiba.glb"
+    }
+   ],
+   "check": "shiba.glb",
+   "page": "https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474",
+   "after": [
+    "blender"
+   ],
+   "then": [
+    [
+     "blender",
+     "-b",
+     "--factory-startup",
+     "-P",
+     "{kit}/skills/animals/scripts/build_shiba.py"
+    ]
+   ],
+   "skills": [
+    "animals"
+   ],
+   "name_them": "Dog: \"Animated Dog, Shiba Inu\" by quander (sketchfab.com), CC BY 4.0, changed.",
+   "note": "Comes without an account out of the Objaverse collection, which holds the file as its maker published it on Sketchfab. The last step builds the furred dog (half a minute to a minute, processor, 140 MB in the folder made/shiba of the store)."
+  },
+  {
+   "id": "shiba-sketchfab",
+   "name": "The same dog from its maker's own page",
+   "kind": "by-hand",
+   "what": "the other way to shiba.glb, in case the Objaverse address no longer answers",
+   "licence": "CC BY 4.0: name the maker, say that it was changed",
+   "size": "10 MB",
+   "folder": "shiba",
+   "check": "shiba.glb",
+   "page": "https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474",
+   "skills": [
+    "animals"
+   ],
+   "steps": "A person has to do this, because Sketchfab wants a free account:\n1. Open https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474 and log in (or sign up).\n2. Look at the licence on the page: it was CC BY 4.0 on 2026-12-29.\n3. \"Download 3D Model\", choose the format glTF Binary (.glb), original size.\n4. Put the file into the folder \"shiba\" of the store under the name shiba.glb   (python kit.py where store   prints the store).\n5. python kit.py run build_shiba\nThe kit was tested with the file of the entry \"shiba\"; if the maker has changed the model since, run   python kit.py test test_dog",
+   "name_them": "Dog: \"Animated Dog, Shiba Inu\" by quander (sketchfab.com), CC BY 4.0, changed."
+  },
+  {
+   "id": "dog-motion",
+   "name": "Recorded movements of a real dog",
+   "what": "51 recordings, 41 minutes, 60 pictures a second, one dog: walk, trot, canter, gallop, sitting, lying, sniffing, jumping up",
+   "licence": "CC BY-NC 4.0: only for films without money; name the makers",
+   "size": "33 MB",
+   "files": [
+    {
+     "url": "https://starke-consult.de/AI4Animation/SIGGRAPH_2018/MotionCapture.zip",
+     "sha256": "0ecd909b673cfca5e20c3f568376dcf27d7da3bd153957c2b034d95af366132a",
+     "unpack": false
+    }
+   ],
+   "check": "MotionCapture.zip",
+   "page": "https://github.com/sebastianstarke/AI4Animation",
+   "skills": [
+    "animals"
+   ],
+   "name_them": "Dog movements: H. Zhang, S. Starke, T. Komura, J. Saito, \"Mode-Adaptive Neural Networks for Quadruped Motion Control\" (SIGGRAPH 2018), CC BY-NC 4.0, changed.",
+   "note": "Only the recordings are used. The program published with them (AI4Animation) is for research only: do not copy code from it. Without this file the dog still has the five movements of its model (dog.act)."
+  },
+  {
+   "id": "env-voice",
+   "name": "Python environment \"voice\"",
+   "kind": "env",
+   "what": "Qwen3-TTS (a narrator made out of words), PyTorch and transformers: records a narration, compares voices, writes down what is spoken",
+   "licence": "Apache 2.0 (qwen-tts, transformers, accelerate), BSD (PyTorch, scipy, numpy), MIT, ISC; on Windows and Linux with NVIDIA's CUDA libraries (own licence)",
+   "size": "6.2 GB",
+   "python": "3.12",
+   "also": [
+    "3.12"
+   ],
+   "options": [
+    "--find-links",
+    "https://download.pytorch.org/whl/cu128/torch/",
+    "--find-links",
+    "https://download.pytorch.org/whl/cu128/torchaudio/"
+   ],
+   "packages": [
+    "torch==2.7.1",
+    "torchaudio==2.7.1",
+    "qwen-tts==0.1.1",
+    "transformers==4.57.3",
+    "accelerate==1.12.0",
+    "tokenizers==0.22.2",
+    "huggingface-hub==0.36.2",
+    "safetensors==0.8.0",
+    "onnxruntime==1.32.0",
+    "gradio==6.17.3",
+    "sox==1.5.0",
+    "einops==0.8.2",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "numba==0.68.1",
+    "librosa==1.0.1",
+    "soundfile==0.14.0",
+    "pillow==12.3.0"
+   ],
+   "page": "https://github.com/QwenLM/Qwen3-TTS",
+   "skills": [
+    "audio"
+   ],
+   "note": "These are the versions that were tested on Windows with Python 3.12. Recording needs an NVIDIA card with 8 GB; comparing voices and writing down words run on the processor. Qwen3-TTS prints a warning that SoX is missing: it is not needed"
+  },
+  {
+   "id": "qwen3-tts-voicedesign",
+   "name": "Qwen3-TTS 1.7B VoiceDesign",
+   "what": "makes a narrator's voice out of a description in words and speaks with directions (calm, curious, slower ...); for narrate and narrate_audition",
+   "licence": "Apache 2.0 (code and weights)",
+   "size": "4.5 GB",
+   "check": "speech_tokenizer/model.safetensors",
+   "files": [
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/config.json",
+     "sha256": "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0",
+     "as": "config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/generation_config.json",
+     "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+     "as": "generation_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/preprocessor_config.json",
+     "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+     "as": "preprocessor_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/tokenizer_config.json",
+     "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+     "as": "tokenizer_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/vocab.json",
+     "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+     "as": "vocab.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/merges.txt",
+     "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+     "as": "merges.txt",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/speech_tokenizer/config.json",
+     "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+     "as": "speech_tokenizer/config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/speech_tokenizer/configuration.json",
+     "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+     "as": "speech_tokenizer/configuration.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/speech_tokenizer/preprocessor_config.json",
+     "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+     "as": "speech_tokenizer/preprocessor_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/speech_tokenizer/model.safetensors",
+     "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+     "as": "speech_tokenizer/model.safetensors",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/resolve/5ecdb67327fd37bb2e042aab12ff7391903235d3/model.safetensors",
+     "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+     "as": "model.safetensors",
+     "unpack": false
+    }
+   ],
+   "after": [
+    "env-voice"
+   ],
+   "page": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+   "skills": [
+    "audio"
+   ]
+  },
+  {
+   "id": "qwen3-tts-base",
+   "name": "Qwen3-TTS 1.7B Base",
+   "what": "goes on speaking like a given recording, and measures whether two recordings are the same person (same_voice)",
+   "licence": "Apache 2.0 (code and weights)",
+   "size": "4.5 GB",
+   "check": "speech_tokenizer/model.safetensors",
+   "files": [
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/config.json",
+     "sha256": "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9",
+     "as": "config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/generation_config.json",
+     "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+     "as": "generation_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/preprocessor_config.json",
+     "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+     "as": "preprocessor_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/tokenizer_config.json",
+     "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+     "as": "tokenizer_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/vocab.json",
+     "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+     "as": "vocab.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/merges.txt",
+     "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+     "as": "merges.txt",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/speech_tokenizer/config.json",
+     "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+     "as": "speech_tokenizer/config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/speech_tokenizer/configuration.json",
+     "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+     "as": "speech_tokenizer/configuration.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/speech_tokenizer/preprocessor_config.json",
+     "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+     "as": "speech_tokenizer/preprocessor_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/speech_tokenizer/model.safetensors",
+     "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+     "as": "speech_tokenizer/model.safetensors",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/resolve/fd4b254389122332181a7c3db7f27e918eec64e3/model.safetensors",
+     "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+     "as": "model.safetensors",
+     "unpack": false
+    }
+   ],
+   "after": [
+    "env-voice"
+   ],
+   "page": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "skills": [
+    "audio"
+   ],
+   "note": "Copies the voice of a recording. Only with voices that were invented, or with the written consent of the person"
+  },
+  {
+   "id": "whisper-turbo",
+   "name": "Whisper large v3 turbo",
+   "what": "writes down the words that are spoken in a recording (spoken)",
+   "licence": "MIT (code and weights)",
+   "size": "1.6 GB",
+   "check": "model.safetensors",
+   "files": [
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/config.json",
+     "sha256": "c5b526b3e3cd64cd8940dabb45e8ba726629e22d8ed389c29b552f9140daf04a",
+     "as": "config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/generation_config.json",
+     "sha256": "cce11bfe3aaa6ae9e072ea2637caaec8795e68d9b67e655a5af16ee509681a4c",
+     "as": "generation_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/preprocessor_config.json",
+     "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+     "as": "preprocessor_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/normalizer.json",
+     "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+     "as": "normalizer.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/added_tokens.json",
+     "sha256": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0",
+     "as": "added_tokens.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/special_tokens_map.json",
+     "sha256": "baea4ea09372eb4fca86b4e4346139fd73cb807d5087e9de0948e971739c3e74",
+     "as": "special_tokens_map.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/tokenizer_config.json",
+     "sha256": "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389",
+     "as": "tokenizer_config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/tokenizer.json",
+     "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+     "as": "tokenizer.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/vocab.json",
+     "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387",
+     "as": "vocab.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/merges.txt",
+     "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6",
+     "as": "merges.txt",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/model.safetensors",
+     "sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+     "as": "model.safetensors",
+     "unpack": false
+    }
+   ],
+   "after": [
+    "env-voice"
+   ],
+   "page": "https://huggingface.co/openai/whisper-large-v3-turbo",
+   "skills": [
+    "audio"
+   ]
+  },
+  {
+   "id": "sfx-kit",
+   "name": "SFX Kit 1.0.0 by Wyzowl",
+   "what": "320 calculated short sounds (pops, ticks, pages, chimes, writing), each with the moment that has to meet the picture",
+   "licence": "CC0",
+   "size": "55 MB",
+   "check": "sounds.json",
+   "files": [
+    {
+     "url": "https://github.com/wyzowl/sfx-kit/releases/download/v1.0.0/sfx-kit-1.0.0.zip",
+     "sha256": "a6c5c665dd95b25c4b155160a118723386f5487094790f32d1aaee367018bf10",
+     "strip": 1
+    }
+   ],
+   "page": "https://github.com/wyzowl/sfx-kit",
+   "skills": [
+    "audio"
+   ],
+   "note": "For titles, labels and drawings. Not for films that shall look filmed: none of it is recorded. The checksum is GitHub's; the 327 files were compared with the release's commit 71815349"
+  },
+  {
+   "id": "sonniss",
+   "name": "Sonniss #GameAudioGDC bundles",
+   "kind": "by-hand",
+   "what": "7,500 real recordings by professionals, 2015 to 2026; the tool sonniss makes a list of the names on this computer (1 MB) and fetches single files out of 214 GB (0.1 to 50 MB each)",
+   "licence": "own, 2.0 of 2026-08-27: films yes, no name needed; files are never handed on, no AI training",
+   "size": "1 MB",
+   "check": "list.json.gz",
+   "steps": "1. python kit.py run sonniss index                    shows the licence; show it to the user and ask\n2. python kit.py run sonniss index --accepted 2.0     after the yes: makes the list, 15 s\n3. python kit.py run sonniss find door wood           then look, and get after a yes to the single files",
+   "page": "https://gdc.sonniss.com/",
+   "skills": [
+    "audio"
+   ]
+  },
+  {
+   "id": "mmaudio",
+   "name": "MMAudio (code)",
+   "what": "watches a silent clip and makes the sound that belongs to it (sound_for): for ideas and simple beds",
+   "licence": "MIT (code)",
+   "size": "1 MB",
+   "git": "https://github.com/hkchengrex/MMAudio",
+   "commit": "974010a026c731054592d8f777218bd9d85a6c24",
+   "only": [
+    "/LICENSE",
+    "/README.md",
+    "/pyproject.toml",
+    "/mmaudio/"
+   ],
+   "check": "mmaudio/eval_utils.py",
+   "after": [
+    "env-torch",
+    "mmaudio-weights",
+    "mmaudio-clip"
+   ],
+   "skills": [
+    "audio"
+   ],
+   "name_them": "Some sounds were made with MMAudio (Cheng et al., CVPR 2025)",
+   "note": "Also needs mmaudio-clip, a model by Apple for research only. For a film take recordings: my_sounds, sonniss, find_sound"
+  },
+  {
+   "id": "mmaudio-weights",
+   "name": "MMAudio (trained files)",
+   "what": "model large_44k_v2, sound decoder, Synchformer, and NVIDIA's BigVGAN v2 that turns its output into sound",
+   "licence": "CC BY-NC 4.0 (MMAudio), MIT (BigVGAN)",
+   "size": "6.8 GB",
+   "check": "weights/mmaudio_large_44k_v2.pth",
+   "files": [
+    {
+     "url": "https://huggingface.co/hkchengrex/MMAudio/resolve/eb13a1a98fdbec91753775c57b074ccdfc60587c/ext_weights/v1-44.pth",
+     "sha256": "ab6cc15dc31947675f75c950c41f4dcfd0d6d1817555ac871f809ec388e4651a",
+     "as": "ext_weights/v1-44.pth",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/hkchengrex/MMAudio/resolve/eb13a1a98fdbec91753775c57b074ccdfc60587c/ext_weights/synchformer_state_dict.pth",
+     "sha256": "8aff082f2df5c3bc52759db0c865c7ee772ae6400b860d1b7e90413f2defb67c",
+     "as": "ext_weights/synchformer_state_dict.pth",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x/resolve/95a9d1dcb12906c03edd938d77b9333d6ded7dfb/config.json",
+     "sha256": "65b7f487bfaf15256056a75f6667ef5f640214c981922a111927873705ea4ddb",
+     "as": "bigvgan/config.json",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x/resolve/95a9d1dcb12906c03edd938d77b9333d6ded7dfb/bigvgan_generator.pt",
+     "sha256": "d9fe7ec6bd0b44ed9d66973d5012d8181c1570b01e5c72df51973e241dccd357",
+     "as": "bigvgan/bigvgan_generator.pt",
+     "unpack": false
+    },
+    {
+     "url": "https://huggingface.co/hkchengrex/MMAudio/resolve/eb13a1a98fdbec91753775c57b074ccdfc60587c/weights/mmaudio_large_44k_v2.pth",
+     "sha256": "a6bf693424fbd4ce0244fff8c412347714d5ac586e28dbeffadfa0f2b647af74",
+     "as": "weights/mmaudio_large_44k_v2.pth",
+     "unpack": false
+    }
+   ],
+   "page": "https://huggingface.co/hkchengrex/MMAudio",
+   "skills": [
+    "audio"
+   ],
+   "name_them": "Some sounds were made with MMAudio (Cheng et al., CVPR 2025)",
+   "note": "Non-commercial use only"
+  },
+  {
+   "id": "mmaudio-clip",
+   "name": "DFN5B-CLIP ViT-H-14-384 by Apple",
+   "kind": "by-hand",
+   "what": "the part of MMAudio that understands the pictures and the words",
+   "licence": "Apple Machine Learning Research Model licence: research purposes ONLY",
+   "size": "3.9 GB",
+   "check": "open_clip_pytorch_model.bin",
+   "steps": "1. Read the licence with the user: https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-384/blob/main/LICENSE\n   It allows this model \"exclusively for Research Purposes\" (read on 2027-01-01). The soundtrack of a film is not research: without research stop here and take recordings.\n2. If it fits: download these two files into the folder mmaudio-clip of the store (python kit.py where store):\n   https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-384/resolve/01b771ed0d1395ca5ffdd279897d665ebe00dfd2/open_clip_config.json\n   sha256 e043bd1129b97d3afc77eef2e8bfda940af588dabf2cbaacc21e956345402f67\n   https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-384/resolve/01b771ed0d1395ca5ffdd279897d665ebe00dfd2/open_clip_pytorch_model.bin\n   sha256 c07a17b547d461c60a3cce5062b26bf8545b13de602c4c59d8490361eb716033",
+   "page": "https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-384",
+   "skills": [
+    "audio"
+   ]
+  },
+  {
+   "id": "node-modules",
+   "name": "Node packages: Three.js 0.188.0, Playwright core 1.66.1, esbuild 0.28.2",
+   "what": "3D graphics in the browser, the control of an invisible Chrome, and the packer for pages: every browser tool of the kit needs them",
+   "licence": "MIT (Three.js, esbuild), Apache 2.0 (Playwright)",
+   "size": "45 MB",
+   "check": "node_modules/three/build/three.module.js",
+   "then": [
+    [
+     "node",
+     "-e",
+     "const fs=require('fs'),[,to,from]=process.argv;fs.mkdirSync(to,{recursive:true});for(const f of ['package.json','package-lock.json'])fs.copyFileSync(from+'/'+f,to+'/'+f)",
+     "{folder}",
+     "{kit}/skills/browser/data/node"
+    ],
+    [
+     "npm",
+     "ci",
+     "--ignore-scripts",
+     "--no-audit",
+     "--no-fund"
+    ]
+   ],
+   "after": [
+    "node"
+   ],
+   "page": "https://www.npmjs.com/package/three",
+   "skills": [
+    "browser",
+    "start",
+    "light",
+    "nature",
+    "things",
+    "footage"
+   ],
+   "note": "npm checks every package against the checksums in skills/browser/data/node/package-lock.json. No browser is downloaded: Chrome, Edge or Chromium of this computer is used (python kit.py use chrome PATH if it is not found). No install scripts are run."
+  },
+  {
+   "id": "env-torch",
+   "name": "Python environment \"torch\"",
+   "kind": "env",
+   "what": "PyTorch 2.7.1 (CUDA 12.8) and what goes with it: places out of photos, distances in one photo, sound for a silent clip",
+   "licence": "BSD-3 (torch), MIT, Apache 2.0, BSD; the CUDA libraries inside torch under NVIDIA's own terms; ffmpeg inside av LGPL",
+   "size": "6.3 GB",
+   "python": "3.12",
+   "also": [
+    "3.12"
+   ],
+   "options": [
+    "--find-links",
+    "https://download.pytorch.org/whl/cu128/torch/",
+    "--find-links",
+    "https://download.pytorch.org/whl/cu128/torchvision/",
+    "--find-links",
+    "https://download.pytorch.org/whl/cu128/torchaudio/"
+   ],
+   "packages": [
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "torchaudio==2.7.1",
+    "numpy==2.0.2",
+    "scipy==1.18.1",
+    "numba==0.68.1",
+    "opencv-python-headless==5.1.0.95",
+    "OpenEXR==3.5.5",
+    "pillow==13.0.0",
+    "soundfile==0.14.0",
+    "librosa==0.11.0",
+    "huggingface-hub==2.8.0",
+    "utils3d-moge @ git+https://github.com/EasternJournalist/utils3d-moge.git@62f09d58509485564e24d5d9f6aac9ee9ebc0c37",
+    "flex-gemm @ git+https://github.com/JeffreyXiang/FlexGEMM.git@b2fadb29d41846c7981ade6801ffc689fae119cf",
+    "triton-windows==3.7.1.post27; sys_platform == 'win32'",
+    "av==19.1.0",
+    "einops==0.8.2",
+    "omegaconf==2.3.1",
+    "open-clip-torch==4.3.0",
+    "timm==1.0.32",
+    "torchdiffeq==0.2.5",
+    "colorlog==6.12.0",
+    "tqdm==4.70.2",
+    "requests==2.34.2"
+   ],
+   "skills": [
+    "footage",
+    "audio"
+   ],
+   "note": "About 3.5 GB to fetch, 6.3 GB on disk. Needs git (two of the packages come straight from GitHub). On Windows and Linux the link lists give torch with CUDA 12.8, on a Mac the plain one comes. Without an NVIDIA card: leave the options out, splats still works. triton-windows must stay at 3.7.1.post27: 3.9 breaks the fine detail of MoGe-3 (\"Cannot bitcast pointer\"). Tested on Windows 11 as an environment that was put together step by step; the list itself was resolved for Windows, Linux and macOS on 2027-01-01, but not installed from scratch."
+  },
+  {
+   "id": "colmap",
+   "name": "COLMAP 4.2.1",
+   "what": "finds where the camera stood in every picture of a walk or in a set of photos, and the shape of the place",
+   "licence": "BSD-3-Clause; the SiftGPU inside it only for education, research and non-profit work",
+   "size": "415 MB",
+   "program": [
+    "colmap/bin/colmap.exe",
+    "colmap/*/bin/colmap.exe",
+    "colmap/bin/colmap",
+    "colmap/*/bin/colmap"
+   ],
+   "page": "https://github.com/colmap/colmap/releases/tag/4.2.1",
+   "files": {
+    "windows": [
+     {
+      "url": "https://github.com/colmap/colmap/releases/download/4.2.1/colmap-x64-windows-cuda.zip",
+      "sha256": "e9c5cbd84c2ea986d2e970a2473fc2d2e6b34a2cdcf5d3df2765c319a63af881"
+     }
+    ],
+    "macos": [
+     {
+      "url": "https://github.com/colmap/colmap/releases/download/4.2.1/colmap-arm64-macos.zip",
+      "sha256": "1fe9d65bddd61e0598f3087641cb14c4d4d4c74529e9f58911e8a5238a140a04"
+     }
+    ]
+   },
+   "skills": [
+    "footage"
+   ],
+   "note": "Windows 415 MB (580 MB unpacked), Mac 83 MB. The makers' own files; the checksums are those that GitHub gives. Tested: the Windows file, with an NVIDIA card and on the processor alone; the Mac file is not tested. Without an NVIDIA card the makers' file colmap-x64-windows-nocuda.zip (128 MB, sha256 c493d88cb4a43f21afba42cb55bf786e5434a0420e73db0ba1454c5d8b3686ae) should do for everything but `scan dense`: unpack it, then python kit.py use colmap PATH/bin/colmap.exe. Linux: install colmap with the package manager or conda (4.x: older versions have no global_mapper), it is then found by itself. If the film earns money, read the terms of SiftGPU first."
+  },
+  {
+   "id": "moge",
+   "name": "MoGe-3",
+   "what": "one photo becomes distances in metres, the lens, the floor and the height of the camera (Microsoft Research)",
+   "licence": "code MIT, a part Apache 2.0 (DINOv2); trained file CC BY-NC-SA 4.0: only for films that earn nothing",
+   "size": "1.5 GB",
+   "git": "https://github.com/microsoft/MoGe.git",
+   "commit": "7ff472ddecc2f05fa2efc5396337b3e0de5f7247",
+   "only": [
+    "moge/",
+    "LICENSE",
+    "README.md"
+   ],
+   "check": "moge-3-vitl.pt",
+   "files": [
+    {
+     "url": "https://huggingface.co/microsoft/moge-3-vitl/resolve/cad1078e31a8f138e2d36af43f456832294eb814/model.pt",
+     "as": "moge-3-vitl.pt",
+     "sha256": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925"
+    }
+   ],
+   "after": [
+    "env-torch"
+   ],
+   "skills": [
+    "footage"
+   ],
+   "name_them": "Depth from photographs: MoGe-3, Microsoft Research (CC BY-NC-SA 4.0)",
+   "note": "Needs an NVIDIA card (3 GB of its memory). Copies of the same file elsewhere still say MIT; the makers' page has said CC BY-NC-SA 4.0 since 2026-12-11, and that counts."
+  },
+  {
+   "id": "blender-anything",
+   "name": "blender-anything",
+   "what": "marks set by hand and 3D scans (LiDAR, photogrammetry) become a place in true size, with an error for every point (TiElixir)",
+   "licence": "MIT",
+   "size": "3 MB",
+   "git": "https://github.com/TiElixir/blender-anything.git",
+   "commit": "04adc9f1490c1af231711d3dea0bd6f707900f00",
+   "only": [
+    "skills/",
+    "examples/courtyard/",
+    "LICENSE",
+    "README.md"
+   ],
+   "check": "skills/blender-anything/scripts/solve_scene.py",
+   "skills": [
+    "footage"
+   ],
+   "note": "Plain scripts for the basic environment; frames.py also wants ffmpeg and ffprobe on the search path. Its Blender part is written for Blender 5.x; the kit uses only the measuring part, page marks-and-scans.md of the skill footage."
+  },
+  {
+   "id": "cloud-atlas",
+   "name": "Cloud Atlas",
+   "what": "draws 360 degree skies with real clouds for any height of the sun (Michalogene)",
+   "licence": "MIT; the skies it exports are CC0",
+   "size": "130 MB with its packages",
+   "git": "https://github.com/Michalogene/cloud-atlas.git",
+   "commit": "e0efbc899cf996c4cdf45708d9039d5cec9cf498",
+   "check": "dist/index.html",
+   "then": [
+    [
+     "npm",
+     "ci",
+     "--no-fund",
+     "--no-audit"
+    ],
+    [
+     "npm",
+     "run",
+     "build"
+    ]
+   ],
+   "after": [
+    "node-modules"
+   ],
+   "skills": [
+    "light"
+   ]
+  },
+  {
+   "id": "env-optics",
+   "name": "Python environment \"optics\"",
+   "kind": "env",
+   "what": "Mitsuba 3, LuxCore, CadQuery, Optiland: light behind glass, prisms, exact parts, real lenses",
+   "licence": "BSD-3-Clause, Apache 2.0, MIT",
+   "size": "1.7 GB",
+   "python": "3.12",
+   "also": [
+    "3.12",
+    "3.11"
+   ],
+   "packages": [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pillow==13.0.0",
+    "drjit==1.6.0",
+    "mitsuba==3.10.0",
+    "pyluxcore==2.11.2",
+    "cadquery==2.8.0",
+    "optiland==0.7.1"
+   ],
+   "skills": [
+    "light",
+    "things",
+    "camera"
+   ]
+  },
+  {
+   "id": "ies-lamps",
+   "name": "IES profiles of 19 lamps (Pixar)",
+   "what": "measured light shapes of real lamps for real_light.ies()",
+   "licence": "Public Domain Mark 1.0",
+   "size": "0.3 MB",
+   "files": [
+    {
+     "url": "https://assets.renderman.pixar.com/resources/ies_profiles/9035_ies_profiles_v21.zip",
+     "sha256": "58ccffa916c663431b9d591ed845f7c8240543e7df1d1e6c30a2afab98c61a21",
+     "strip": 3
+    }
+   ],
+   "page": "https://renderman.pixar.com/ies-profiles",
+   "skills": [
+    "light"
+   ],
+   "check": "Area.rma/AreaLight.ies"
+  },
+  {
+   "id": "film-profiles",
+   "name": "Film and paper profiles of spektrafilm",
+   "what": "what 28 cinema films, photo films, slides and papers do to light (sensitivity, dyes, curves out of the makers' data sheets), with the spectral tables: for develop --film and film",
+   "licence": "profiles CC BY-SA 4.0 (Andrea Volpato); tables: see THIRD_PARTY_NOTICES.md, fetch them, do not hand them on",
+   "size": "12 MB",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/fujifilm_c200.json",
+     "sha256": "30db07d88090aadc62e03d18c2c51f67a20a1673390c69f99933b7ed5406d2c8",
+     "as": "data/profiles/fujifilm_c200.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/fujifilm_crystal_archive_typeii.json",
+     "sha256": "0db98e5b8e2ed5248696e62bc39b7f21459a8812d64049b1275d7be995af873b",
+     "as": "data/profiles/fujifilm_crystal_archive_typeii.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/fujifilm_pro_400h.json",
+     "sha256": "da1be731ab79fb5535c43042494fa7298c942179abb68270b928aa012c629b31",
+     "as": "data/profiles/fujifilm_pro_400h.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/fujifilm_provia_100f.json",
+     "sha256": "f061f7aa55e3fefe1c89ee2edb8555a2d44fe8167d02f663c787067d131137b6",
+     "as": "data/profiles/fujifilm_provia_100f.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/fujifilm_velvia_100.json",
+     "sha256": "af696fa9662e0483cb9428d2939675044f2016fc3fad760b50a20a0a586fc04b",
+     "as": "data/profiles/fujifilm_velvia_100.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/fujifilm_xtra_400.json",
+     "sha256": "5f2a3642c7c8db5e750d7366c34b47d24b89ad78d2abe41da4b5282fd4286e58",
+     "as": "data/profiles/fujifilm_xtra_400.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_2383.json",
+     "sha256": "eb7fdfa3b75a909bf5c400802f7401160c8017ed1ac3e8e0d1c8448d56fbe184",
+     "as": "data/profiles/kodak_2383.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_2393.json",
+     "sha256": "b564aece5e9fe43a5c7878d661a8c260c9f73a647a55899596c78487c79678dc",
+     "as": "data/profiles/kodak_2393.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_ektachrome_100.json",
+     "sha256": "ef194fd80c60a1ac42bbbf1df458b4d047fc07bc17eebce674bb3bcba2ccf62a",
+     "as": "data/profiles/kodak_ektachrome_100.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_ektacolor_edge.json",
+     "sha256": "5db23694d478c35cc0f96d42f94da79e552b2f8eb0853767449a24ac0f0f890e",
+     "as": "data/profiles/kodak_ektacolor_edge.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_ektar_100.json",
+     "sha256": "60acbd46c75005771569eafb97f534a4495e9d4e1e9c1e419b90cea2676ec7cf",
+     "as": "data/profiles/kodak_ektar_100.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_endura_premier.json",
+     "sha256": "fd37807d61eb730cda54e85d36640e35a0f8da58666bfc6aa83db888b2e364c2",
+     "as": "data/profiles/kodak_endura_premier.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_gold_200.json",
+     "sha256": "aa8a0c1c7851fface3752f968cdf6c6d74a26fc9756a4460d3155d2382506b7c",
+     "as": "data/profiles/kodak_gold_200.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_kodachrome_64.json",
+     "sha256": "f88ede487219cf75090ed6663af6923c595707b3c48819f2ccf27122130e921d",
+     "as": "data/profiles/kodak_kodachrome_64.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_portra_160.json",
+     "sha256": "1bc9b65a6940f3a4381e8d14d0ac43594aff9495051992ce4d7408e761549992",
+     "as": "data/profiles/kodak_portra_160.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_portra_400.json",
+     "sha256": "b5cdc73dbec8f462f488bca70bedf23fd13ce79969c0457e8ac2a2565d92bf5d",
+     "as": "data/profiles/kodak_portra_400.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_portra_800.json",
+     "sha256": "5b0c6e861c6273a2ecdf552525e80738037918e650a0dc206e095acfd02f8b43",
+     "as": "data/profiles/kodak_portra_800.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_portra_800_push1.json",
+     "sha256": "dac9cbcd2442442d9dee90bd2d6a28dcc4b996635dcac0b44ac8ecd32c4b3a4f",
+     "as": "data/profiles/kodak_portra_800_push1.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_portra_800_push2.json",
+     "sha256": "5ee01e4a00c157721738314313a43b46fcd5dae62ed3a7e4730f9054b66f6282",
+     "as": "data/profiles/kodak_portra_800_push2.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_portra_endura.json",
+     "sha256": "e3bb6069e02d088d8080d38ce28035816038f62786e2aff9176bf4aeeb4820a0",
+     "as": "data/profiles/kodak_portra_endura.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_supra_endura.json",
+     "sha256": "3a0928013effbb33e81acd01db426937faa3a12021a267c54b4d96e916286bd6",
+     "as": "data/profiles/kodak_supra_endura.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_ultra_endura.json",
+     "sha256": "319fa2514e9a6809fd09ce587c4f714effc035e7f9ebaeb3b55d9bc1b52c2a72",
+     "as": "data/profiles/kodak_ultra_endura.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_ultramax_400.json",
+     "sha256": "248b78bdcc4fdbe864e30f193f900059ecd98cbdb276c88ad8f6f5b520137901",
+     "as": "data/profiles/kodak_ultramax_400.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_verita_200d.json",
+     "sha256": "5d71a3f544721a71cfa0b0671ce1b5eda6dc1e6a09273810793d4bc821b272fc",
+     "as": "data/profiles/kodak_verita_200d.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_vision3_200t.json",
+     "sha256": "4a28f049fd6bad67be98efdb058b413c6b3c022e2932b357b346d902c4c393c8",
+     "as": "data/profiles/kodak_vision3_200t.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_vision3_250d.json",
+     "sha256": "9ab85c8627c0533beb925b747e441e93beabe9e98c2429695b0a53866b56fcc7",
+     "as": "data/profiles/kodak_vision3_250d.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_vision3_500t.json",
+     "sha256": "d7beca68bf16db88dbb7373fd13a6a1150a57a911a54bb0309a760a6f9883329",
+     "as": "data/profiles/kodak_vision3_500t.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/profiles/kodak_vision3_50d.json",
+     "sha256": "fd426abc9de911682080db222020978dee4e8df7ca939bfcd5c9d0f6df249fa1",
+     "as": "data/profiles/kodak_vision3_50d.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/filters/neutral_print_filters.json",
+     "sha256": "8bbf8d8db76aecdc9e94bc0b1e31f3329553eeda56d210ab36294fa5e4bf3b13",
+     "as": "data/neutral_print_filters.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/andreavolpato/spektrafilm/500bc429b7e93450ef228305c319dc03d8e185d1/src/spektrafilm/data/license/SPEKTRAFILM_LICENSE.txt",
+     "sha256": "76d629501783ae52e8d63aee1e054c1e1a9713b9fe7d36fb306e25b1d14b24e9",
+     "as": "data/SPEKTRAFILM_LICENSE.txt"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/shibten/SOLBE/b31b50751315f80ea27cdf6d2e20b26a7535521b/ios/Packages/SpektrafilmCore/Sources/SpektrafilmCore/Resources/spectral_tables.json",
+     "sha256": "0dc63668c410f4e3a63b2c7a3e29a3ef0e3e7431bcdf830c56f808f097545b61",
+     "as": "data/spectral_tables.json"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/shibten/SOLBE/b31b50751315f80ea27cdf6d2e20b26a7535521b/ios/Packages/SpektrafilmCore/Sources/SpektrafilmCore/Resources/hanatos2025_spectra.bin",
+     "sha256": "ed1c8e207f87f14502e9de538d787bcedc9fcf317d0a951490e813bc3819f24c",
+     "as": "data/hanatos2025_spectra.bin"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/shibten/SOLBE/b31b50751315f80ea27cdf6d2e20b26a7535521b/THIRD_PARTY_NOTICES.md",
+     "sha256": "fbce681faf27cece16a201b9a5d467163240eebded7b07f84a0390e2ee87ef4a",
+     "as": "data/THIRD_PARTY_NOTICES.md"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/shibten/SOLBE/b31b50751315f80ea27cdf6d2e20b26a7535521b/ios/Packages/SpektrafilmCore/Tests/SpektrafilmCoreTests/Fixtures/baselines.json",
+     "sha256": "1a4b3489fa42ff8681dd55ff3057a9beb9eff76ab3f88d7e1e8e1acfd7bb7d64",
+     "as": "test_data/baselines.json"
+    }
+   ],
+   "check": "data/spectral_tables.json",
+   "page": "https://github.com/andreavolpato/spektrafilm",
+   "skills": [
+    "look"
+   ],
+   "name_them": "Not required in a film; a friendly line: Film colours: spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm",
+   "note": "Films made with it are yours. 34 single files from spektrafilm 0.3.3 and SOLBE 1.0.1 (shibten). The program code that reads them (skills/look/scripts/film) is GPL-3.0. Do not write the names of film makers into a picture or a title."
+  },
+  {
+   "id": "ravine",
+   "name": "Ravine by Diffusion Studio",
+   "what": "a rainforest gorge with a waterfall, grown by rules, as a browser program (Rust, WebGPU): filmed by ravine_film, its plants and rocks in Blender by ravine_to_blender",
+   "licence": "MIT",
+   "size": "22 MB",
+   "git": "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+   "commit": "0aa45e9ddb3008472da2518be7f75d680aa9022c",
+   "check": "src/lib.rs",
+   "after": [
+    "cargo"
+   ],
+   "name_them": "Ravine by Diffusion Studio Inc. (MIT), https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+   "page": "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+   "skills": [
+    "nature"
+   ],
+   "note": "Has to be built once, with Rust: python kit.py run ravine_build page (for the browser film, 3 minutes) and python kit.py run ravine_build export (for Blender, 1 minute)."
+  },
+  {
+   "id": "cargo",
+   "name": "Rust (cargo, rustup)",
+   "what": "builds the rainforest program",
+   "licence": "MIT or Apache 2.0",
+   "size": "about 1 GB",
+   "kind": "by-hand",
+   "program": [
+    "bin/cargo/bin/cargo.exe",
+    "bin/cargo/bin/cargo"
+   ],
+   "steps": "Install Rust for this user from https://rustup.rs (on Windows it also wants the C++ build tools of Visual Studio), open a new shell, then: rustup target add wasm32-unknown-unknown",
+   "page": "https://rustup.rs",
+   "skills": [
+    "nature"
+   ]
+  },
+  {
+   "id": "nanolize",
+   "name": "NVIDIA's nano-code2video film kit",
+   "what": "Blender code for films made by agents. Used from it: recorded movement onto people, trees and plants, sky, surfaces, a trembling camera",
+   "licence": "Apache 2.0 (code); movement recordings and bodies inside: CMU (free for every use), MakeHuman (CC0)",
+   "size": "16 MB",
+   "git": "https://github.com/NVlabs/nanolize",
+   "commit": "b922c40d157a5a8aa7e4f6f7a6244cc983e04ba3",
+   "only": [
+    "nano-code2video/harness/kit/",
+    "nano-code2video/harness/tools/library_fetch.py",
+    "nano-code2video/harness/THIRD_PARTY_LICENSES.md",
+    "LICENSE"
+   ],
+   "check": "nano-code2video/harness/kit/people/mocap.py",
+   "page": "https://github.com/NVlabs/nanolize",
+   "skills": [
+    "camera",
+    "light",
+    "nature",
+    "people",
+    "places",
+    "start",
+    "things"
+   ],
+   "note": "Only the kit folder is fetched, unchanged; nothing of it runs by itself."
+  },
+  {
+   "id": "mpfb",
+   "name": "MPFB 2.0.18 (MakeHuman for Blender)",
+   "what": "makes human bodies of every age and build, with a skeleton. people.py drives it without a window; your own Blender and its settings stay untouched",
+   "licence": "GPL-3.0 (the program); its makers claim nothing of what is made with it",
+   "size": "80 MB",
+   "git": "https://github.com/makehumancommunity/mpfb2",
+   "commit": "30c159e4632ce72a6c0c6ec9650987cf432608cc",
+   "only": [
+    "src/mpfb/",
+    "LICENSE.md",
+    "LICENSE.CODE.md",
+    "LICENSE.ASSETS.md"
+   ],
+   "check": "src/mpfb/blender_manifest.toml",
+   "page": "https://static.makehumancommunity.org/mpfb.html",
+   "after": [
+    "makehuman-assets"
+   ],
+   "skills": [
+    "people"
+   ],
+   "note": "Fetched as source of version 2.0.18 and loaded from the store. Its settings and logs go to the folder made/mpfb of the store."
+  },
+  {
+   "id": "makehuman-assets",
+   "name": "MakeHuman system assets",
+   "what": "12 suits, 2 hats, 6 pairs of shoes, 10 heads of hair, 23 skins, eyes and eyebrows for people.py",
+   "licence": "CC0",
+   "size": "281 MB",
+   "files": [
+    {
+     "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+     "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+    }
+   ],
+   "check": "clothes/male_casualsuit01",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "after": [
+    "env-base"
+   ],
+   "then": [
+    [
+     "python",
+     "{kit}/skills/people/scripts/clean_logos.py"
+    ]
+   ],
+   "skills": [
+    "people"
+   ],
+   "note": "The last step paints the MakeHuman signs out of the shirts (the untouched pictures stay beside them). Two pairs of shoes show signs of real makers; people.py refuses them."
+  },
+  {
+   "id": "makehuman-skins",
+   "name": "MakeHuman skins 01 and 02",
+   "what": "36 more skins for people.py (skin=...): freckles, beards, sun tan, tattoos, make-up; not needed, all ages and three looks are in the system assets",
+   "licence": "CC0",
+   "size": "180 MB",
+   "folder": "makehuman-assets",
+   "files": [
+    {
+     "url": "https://files.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip",
+     "sha256": "7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9"
+    },
+    {
+     "url": "https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip",
+     "sha256": "1613f1ef3afca53094511d26620ed7cf1d2dedc29ed3d384d60bdebe250698ae"
+    }
+   ],
+   "check": "skins/toigo_light_skin_female_freckles",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "skills": [
+    "people"
+   ],
+   "note": "Goes into the same folder as makehuman-assets."
+  },
+  {
+   "id": "cmu-clips",
+   "name": "CMU movement library: index and four whole recordings",
+   "what": "the list of all 2,435 recordings by number and action, and the whole recordings of walking (35_01) and sitting down (14_32, 14_31, 13_01), of which the needed parts are already in this kit",
+   "licence": "free for every use; may be passed on, not sold as data",
+   "size": "6 MB",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/cmu-mocap-index-text.txt",
+     "sha256": "b611669b7e8e4cb653cbda3b47ebc42c4151d019e4d28f2ed3e052e4e240ffbd"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/035/35_01.bvh",
+     "sha256": "91d947f840845d00054dd331cb7e5c6a0195ee56406dc43273dbdc26467bc066"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/014/14_32.bvh",
+     "sha256": "74ef74041dcde17d3ad622dc6be3a8701057e63e21ffc0367488501d168ad064"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/014/14_31.bvh",
+     "sha256": "e8a3d8b5f4b1d9f71173e33b778b43c007e3d9fd21ebad1d15a089cd9b1ab38f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/013/13_01.bvh",
+     "sha256": "f9e1fa1da61569a14ca8ecd7bd7782e02a55e6189351148e958c9b75ab89889f"
+    }
+   ],
+   "check": "cmu-mocap-index-text.txt",
+   "page": "https://github.com/una-dinosauria/cmu-mocap",
+   "skills": [
+    "people"
+   ],
+   "name_them": "Motion data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.",
+   "note": "Not needed for the movements that come with the kit. A further recording, for example 13_23 (sweeping): data/013/13_23.bvh of the same repository into this folder, 0.3 to 4 MB each."
+  },
+  {
+   "id": "physika",
+   "name": "Physika 0.4.2, only its cloth library",
+   "what": "computes how clothes, flags, curtains and tablecloths fall: real fabrics in real units, contact that lets nothing through",
+   "licence": "MIT or Apache 2.0 (the cloth library). The Blender add-on in the same archive is GPL-3.0; it is not unpacked and not used",
+   "size": "11 MB (Linux 15)",
+   "files": {
+    "windows": [
+     {
+      "url": "https://github.com/voyager-so/physika/releases/download/v0.4.2/physika-0.4.2-windows-x64.zip",
+      "sha256": "d41f599f63c0c40d551b2f98abb2cc542e73b32cdc3936185f72eea3920b9876",
+      "only": [
+       "physika_cloth.py",
+       "physika_fabrics.py",
+       "bin/LICENSE",
+       "bin/NOTICE",
+       "bin/windows-x64/physika_cloth-"
+      ]
+     }
+    ],
+    "linux": [
+     {
+      "url": "https://github.com/voyager-so/physika/releases/download/v0.4.2/physika-0.4.2-linux-x64.zip",
+      "sha256": "897cfdbadcf4a80bea8a6f69cc602d02e43bd5bd844189d1efe0d50b08e2015f",
+      "only": [
+       "physika_cloth.py",
+       "physika_fabrics.py",
+       "bin/LICENSE",
+       "bin/NOTICE",
+       "bin/linux-x64/libphysika_cloth-"
+      ]
+     }
+    ],
+    "macos": [
+     {
+      "url": "https://github.com/voyager-so/physika/releases/download/v0.4.2/physika-0.4.2-macos-arm64.zip",
+      "sha256": "410fd8c1b3d1c0b15547ba9df183e2cf89afa7e8abb704fbd1e02aea54cca7fb",
+      "only": [
+       "physika_cloth.py",
+       "physika_fabrics.py",
+       "bin/LICENSE",
+       "bin/NOTICE",
+       "bin/macos-arm64/libphysika_cloth-"
+      ]
+     }
+    ]
+   },
+   "check": "physika_cloth.py",
+   "page": "https://github.com/voyager-so/physika",
+   "skills": [
+    "people"
+   ],
+   "note": "Tested on Windows with an RTX 3090 and on the processor. The Linux and macOS archives are named from the release list of the same version, not tried; macOS has no NVIDIA card, so clothes take minutes a picture there."
+  },
+  {
+   "id": "env-kimodo",
+   "name": "Python environment \"kimodo\"",
+   "kind": "env",
+   "what": "PyTorch and what Kimodo needs, for movements and kimodo_notext. Runs on the processor; nothing of Llama or transformers",
+   "licence": "BSD-3, MIT, Apache 2.0",
+   "size": "about 1 GB",
+   "python": "3.11",
+   "packages": [
+    "torch==2.7.1",
+    "numpy==2.3.5",
+    "scipy==1.17.0",
+    "hydra-core==1.3.2",
+    "omegaconf==2.3.1",
+    "pydantic==2.12.5",
+    "einops==0.8.2",
+    "safetensors==0.7.0",
+    "huggingface-hub==0.36.0",
+    "tqdm==4.67.1",
+    "bvhio==1.5.4",
+    "pillow==12.1.0"
+   ],
+   "skills": [
+    "people"
+   ],
+   "note": "These versions ran together here with Python 3.11, in an environment made for something else (PyTorch with CUDA 12.8, pyglm 2.8.5); this exact list was not installed from scratch. On Windows this PyTorch works on the processor only: 1 minute for 6 s of movement. With an NVIDIA card, in this environment: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128 (about 4 GB more, 10 times faster)."
+  },
+  {
+   "id": "kimodo",
+   "name": "Kimodo (NVIDIA), the program",
+   "what": "makes human movements that no library has, from a path on the floor and a few key poses; here used without its text part",
+   "licence": "Apache 2.0 (code); the trained file has its own licence, see kimodo-weights",
+   "size": "2 MB",
+   "git": "https://github.com/nv-tlabs/kimodo",
+   "commit": "e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954",
+   "only": [
+    "kimodo/",
+    "!kimodo/assets/demo/",
+    "!kimodo/assets/skeletons/g1skel34/",
+    "LICENSE",
+    "ATTRIBUTIONS.MD"
+   ],
+   "check": "kimodo/model/load_model.py",
+   "page": "https://research.nvidia.com/labs/sil/projects/kimodo/",
+   "after": [
+    "env-kimodo",
+    "kimodo-weights"
+   ],
+   "skills": [
+    "people"
+   ],
+   "note": "Its own way of taking sentences needs Meta's Llama 3 (an approved account, 16 GB). The kit goes round that by giving no words, which Kimodo foresees: poses and a path say what shall happen."
+  },
+  {
+   "id": "kimodo-weights",
+   "name": "Kimodo-SOMA-RP-v1.2, the trained file",
+   "what": "what Kimodo has learnt from 700 hours of recorded movement",
+   "licence": "NVIDIA Open Model License",
+   "size": "1.13 GB",
+   "files": [
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/model.safetensors",
+     "sha256": "fdcef624140a12c0a4840192ce0b75cafb4e73228a893da3864b4a990d3e919e",
+     "as": "Kimodo-SOMA-RP-v1.2/model.safetensors"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/config.yaml",
+     "sha256": "82f1e9f44d0df517d8ebde03d2e9396fd0bf372360714757901c1d97a2626599",
+     "as": "Kimodo-SOMA-RP-v1.2/config.yaml"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/LICENSE",
+     "sha256": "11ccdcb47db87ac30b63765b5e5154403026c4fbb52c19919d99d912ec454e19",
+     "as": "Kimodo-SOMA-RP-v1.2/LICENSE"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/README.md",
+     "sha256": "59bea6e02b9c6d25472f75312ee45831594856fe02108ae4a59f9a681ba13405",
+     "as": "Kimodo-SOMA-RP-v1.2/README.md"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/body/mean.npy",
+     "sha256": "d42f35f8bb7ef52fdec66ae29c5cf590bd038f4f1aabd2d560d1d0f78663ed6f",
+     "as": "Kimodo-SOMA-RP-v1.2/stats/motion/body/mean.npy"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/body/std.npy",
+     "sha256": "965bbad497726ef4e6c46b519827e2cbcb29f974214b25718d20a725b82279ed",
+     "as": "Kimodo-SOMA-RP-v1.2/stats/motion/body/std.npy"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/global_root/mean.npy",
+     "sha256": "6c110980f9a0386e57a8c186f8eac7f55dc05bade92f44c4b391450ada598da1",
+     "as": "Kimodo-SOMA-RP-v1.2/stats/motion/global_root/mean.npy"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/global_root/std.npy",
+     "sha256": "fb15aeed7143f5f0754611f0acf5fa5f55d1f6492a49c23e490fc62f7bf11fb0",
+     "as": "Kimodo-SOMA-RP-v1.2/stats/motion/global_root/std.npy"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/local_root/mean.npy",
+     "sha256": "4c36e8e33d6d51e6c8206ac796a52b7b3a4da7f0dc49ebdbb4f130178e3e9d31",
+     "as": "Kimodo-SOMA-RP-v1.2/stats/motion/local_root/mean.npy"
+    },
+    {
+     "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2/resolve/0e3c89024d896064b6851201373f7834784a386b/stats/motion/local_root/std.npy",
+     "sha256": "5f57b41f51ced7832cffa81702f6e04d8694e16475c184baec6c8be0e98c8dba",
+     "as": "Kimodo-SOMA-RP-v1.2/stats/motion/local_root/std.npy"
+    }
+   ],
+   "check": "Kimodo-SOMA-RP-v1.2/model.safetensors",
+   "page": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2",
+   "skills": [
+    "people"
+   ],
+   "note": "No account needed. The licence in plain words: free, worldwide, also for films that earn money; NVIDIA claims nothing of the movements made with it. In return: keep to NVIDIA's rules for trustworthy AI, do not switch off protections inside the model, do not sue over it. Who passes the FILE on must add the licence and the line \"Licensed by NVIDIA Corporation under the NVIDIA Open Model License\". A film needs no credit line; \"some movements made with Kimodo (NVIDIA)\" is good manners. Using it means accepting that licence: the user decides."
+  },
+  {
+   "id": "surfaces-rooms",
+   "name": "Ten photographed surfaces for floors, glass and dirt",
+   "what": "four wooden floors, a veneer, finger marks, smears, scratches, lint: what floor, pane and dirt draw from",
+   "licence": "CC0 (Poly Haven, ambientCG)",
+   "size": "290 MB",
+   "folder": "objects",
+   "check": "pbr/acg_surfaceimperfections013/color.jpg",
+   "after": [
+    "env-base",
+    "blender",
+    "nanolize"
+   ],
+   "then": [
+    [
+     "python",
+     "{kit}/skills/things/scripts/library.py",
+     "get",
+     "ph:wood_floor res=4k",
+     "ph:red_oak_veneer res=4k",
+     "ph:laminate_floor_03 res=4k",
+     "ph:wood_floor_worn res=4k",
+     "ph:oak_veneer_01 res=2k",
+     "acg:Fingerprints009 res=2k",
+     "acg:Fingerprints006 res=2k",
+     "acg:Smear003 res=2k",
+     "acg:Scratches003 res=2k",
+     "acg:SurfaceImperfections013 res=2k"
+    ]
+   ],
+   "page": "https://polyhaven.com/license",
+   "skills": [
+    "places"
+   ],
+   "note": "From polyhaven.com and ambientcg.com through library.py, into the object library; the converting takes about 5 minutes on the processor. Is your library somewhere else (kit.py use objects PATH)? Then also: kit.py use surfaces-rooms PATH"
+  },
+  {
+   "id": "surfaces-garden",
+   "name": "Leaf sheets, soil, concrete and a sky for gardens",
+   "what": "three scanned leaf sheets, two surfaces and one sky: what leaves, lawn, stains and sky_for_sun use",
+   "licence": "CC0 (Poly Haven, ambientCG)",
+   "size": "190 MB",
+   "folder": "objects",
+   "check": "atlas/acg_leafset027/cards.json",
+   "after": [
+    "env-base",
+    "blender",
+    "nanolize"
+   ],
+   "then": [
+    [
+     "python",
+     "{kit}/skills/things/scripts/library.py",
+     "get",
+     "ph:farm_soil res=2k",
+     "ph:concrete_floor_03 res=2k",
+     "ph:kloofendal_48d_partly_cloudy_puresky res=4k",
+     "acg:LeafSet010 res=4k",
+     "acg:LeafSet024 res=4k",
+     "acg:LeafSet027 res=2k"
+    ]
+   ],
+   "page": "https://ambientcg.com",
+   "skills": [
+    "places",
+    "light"
+   ],
+   "note": "Same way as surfaces-rooms."
+  },
+  {
+   "id": "room-lounge",
+   "name": "Furnished room AI57_009 (Evermotion, freed by EPFL for Mitsuba)",
+   "what": "a furnished lounge with a bar: brick, leather, wooden floor, 9 stools, sofas, 40 lamps, trees and a city photo behind the windows; late afternoon",
+   "licence": "CC BY 4.0",
+   "size": "1.85 GB, 4.5 GB when built",
+   "folder": "rooms/AI57_009",
+   "files": [
+    {
+     "url": "https://files.mitsuba-renderer.org/evermotion/AI57_009.zip",
+     "strip": 1
+    }
+   ],
+   "check": "meshes.packed",
+   "after": [
+    "env-base",
+    "blender"
+   ],
+   "then": [
+    [
+     "python",
+     "{kit}/skills/places/scripts/room_unpack.py",
+     "AI57_009"
+    ],
+    [
+     "python",
+     "{kit}/skills/places/scripts/room_clean.py",
+     "AI57_009"
+    ],
+    [
+     "blender",
+     "-b",
+     "--factory-startup",
+     "-P",
+     "{kit}/skills/places/scripts/room.py",
+     "--",
+     "build",
+     "AI57_009"
+    ]
+   ],
+   "name_them": "Based on Archinteriors Vol. 57 by Evermotion (https://evermotion.org), used under license. Converted to Mitsuba 3 by Arthur Herbette and Wenzel Jakob (Realistic Graphics Lab, EPFL). Licensed under CC BY 4.0. Changed for this film.",
+   "page": "https://mitsuba.readthedocs.io/en/latest/src/gallery.html",
+   "skills": [
+    "places"
+   ],
+   "note": "After the download three steps follow by themselves (2 minutes, processor): unpack, take out real names and faces, build the .blend. The zip carries no published sha256 (server's ETag 58946ce02ffc605232e85af4f8663bb6-28, 2026-12-23); room_unpack compares the two large files inside with the checksums that were tested."
+  },
+  {
+   "id": "room-restaurant",
+   "name": "Furnished room AI57_010 (Evermotion, freed by EPFL for Mitsuba)",
+   "what": "a furnished, sunny restaurant: green tiles, wooden ceiling, long and round tables, bar with five stools",
+   "licence": "CC BY 4.0",
+   "size": "1.13 GB, 2.5 GB when built",
+   "folder": "rooms/AI57_010",
+   "files": [
+    {
+     "url": "https://files.mitsuba-renderer.org/evermotion/AI57_010.zip",
+     "strip": 1
+    }
+   ],
+   "check": "meshes.packed",
+   "after": [
+    "env-base",
+    "blender"
+   ],
+   "then": [
+    [
+     "python",
+     "{kit}/skills/places/scripts/room_unpack.py",
+     "AI57_010"
+    ],
+    [
+     "python",
+     "{kit}/skills/places/scripts/room_clean.py",
+     "AI57_010"
+    ],
+    [
+     "blender",
+     "-b",
+     "--factory-startup",
+     "-P",
+     "{kit}/skills/places/scripts/room.py",
+     "--",
+     "build",
+     "AI57_010"
+    ]
+   ],
+   "name_them": "Based on Archinteriors Vol. 57 by Evermotion (https://evermotion.org), used under license. Converted to Mitsuba 3 by Arthur Herbette and Wenzel Jakob (Realistic Graphics Lab, EPFL). Licensed under CC BY 4.0. Changed for this film.",
+   "page": "https://mitsuba.readthedocs.io/en/latest/src/gallery.html",
+   "skills": [
+    "places"
+   ],
+   "note": "After the download three steps follow by themselves (2 minutes, processor): unpack, take out real names and faces, build the .blend. The zip carries no published sha256 (server's ETag dd75f7bcb786776ab5c0940cbd6e8753-17, 2026-12-23); room_unpack compares the two large files inside with the checksums that were tested."
+  },
+  {
+   "id": "citykit",
+   "name": "Cinematic City Blender, changed for this kit",
+   "what": "American street and roof things, cars, people, brick houses, trees and 240 surfaces as Blender code: the base of the city tools (from citykit import city)",
+   "licence": "MIT",
+   "size": "3 MB, then 240 MB of computed surfaces",
+   "git": "https://github.com/Prithvi-Web/cinematic-city-blender",
+   "commit": "e507bb439a4e7f8b549265dad5738ed6b8b5b3d0",
+   "only": [
+    "/LICENSE",
+    "/source/lib/",
+    "/source/assets/",
+    "/examples/village/assets/",
+    "/examples/village/lib/",
+    "/examples/village/fx/"
+   ],
+   "patches": [
+    "setup/patches/citykit.patch"
+   ],
+   "then": [
+    [
+     "python",
+     "citykit/lib/textures.py"
+    ]
+   ],
+   "after": [
+    "env-base"
+   ],
+   "check": "citykit/textures/wood.png",
+   "page": "https://github.com/Prithvi-Web/cinematic-city-blender",
+   "skills": [
+    "places"
+   ],
+   "note": "Only the folders used are fetched; a patch of 73 KB makes them one package that runs in Blender 4.5 on Windows too. Then 15 surfaces are computed on the processor (8 minutes). Films made with it need no mention."
+  },
+  {
+   "id": "gary-hometown-3d",
+   "name": "Jiangnan hometown by Gary",
+   "what": "sound of a hand-held film: rooms, reflections, two microphones, in plain numpy; used from it: audio/space.py and audio/toolbox.py",
+   "licence": "MIT (code); its scenes and texts CC BY 4.0",
+   "size": "100 KB",
+   "git": "https://github.com/garycaogan/gary-hometown-3d",
+   "commit": "e1b3d5e8ecb94491c1fa7c07f2a5a66474d68ec6",
+   "only": [
+    "/LICENSE",
+    "/audio/"
+   ],
+   "check": "audio/space.py",
+   "page": "https://github.com/garycaogan/gary-hometown-3d",
+   "skills": [
+    "places"
+   ],
+   "note": "Comments and names in it are Chinese. For the example lounge_sound."
+  },
+  {
+   "id": "headless-cinema",
+   "name": "Headless Cinema",
+   "what": "the workshop behind a 15 second first-person film. Used from it: grime_lib (dust and smudges on scanned things), one wind for trees and sound, a queue for the graphics card, surfaces that cut each other, sound placed in space",
+   "licence": "MIT",
+   "size": "0.3 MB",
+   "git": "https://github.com/Zgh332358/headless-cinema",
+   "commit": "d86bf058957cf9bbe079b6ec09be71283674f525",
+   "only": [
+    "/core/",
+    "/tools/",
+    "/audio/",
+    "/post/",
+    "/render/",
+    "/config.json",
+    "/requirements.txt",
+    "/LICENSE"
+   ],
+   "patches": [
+    "setup/patches/headless-cinema.patch"
+   ],
+   "check": "tools/grime_lib.py",
+   "page": "https://github.com/Zgh332358/headless-cinema",
+   "skills": [
+    "start",
+    "check",
+    "render"
+   ],
+   "note": "Only its code is fetched, not the pictures and recordings of its demo. The patch adds a wait for free memory on the card, a report that is not lost in a pipe, and IPv4 first."
+  },
+  {
+   "id": "motion-physics",
+   "name": "physics.py by Seif Hashish",
+   "what": "how real things move, solved from the equations: falling, rattling, springs of a car, waves in a cup, a rod that bends; every answer is a function of the second",
+   "licence": "MIT",
+   "size": "12 KB",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill/8a9567133fc1b9b507c1a771c4ec3b582586f814/blender/physics.py",
+     "sha256": "9133ccd25ea2de27bf56182bdd91546ba9a7ebfd16a00378310a16f69d841723"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill/8a9567133fc1b9b507c1a771c4ec3b582586f814/LICENSE",
+     "sha256": "e0c936c7f5fe9676413a7f2eb56b44c7127725e4273baeb5429cf4e258e241df"
+    }
+   ],
+   "check": "physics.py",
+   "page": "https://github.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+   "skills": [
+    "things"
+   ],
+   "note": "Plain Python, no Blender needed: sys.path.append(moviekit.store('motion-physics')); import physics"
+  }
+ ]
+}

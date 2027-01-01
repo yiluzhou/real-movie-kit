@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>screens</title>
+    <style>
+      /* Screens for our films. Nothing here runs by a clock: window.at(t) puts everything where it belongs at second t, so every picture can be made again. Look and springs learned from cult-ui (MIT, https://github.com/nolly-studio/cult-ui); own code, no real brand. */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+        font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .screen {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        display: none;
+      }
+      /* phone */
+      #messages {
+        background: #fbfbf9;
+        color: #1b1c1a;
+      }
+      #messages .top {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 112px;
+        background: rgba(251, 251, 249, 0.96);
+        border-bottom: 1px solid #e6e6e1;
+        z-index: 5;
+      }
+      #messages .bar {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 26px 0;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      #messages .bat {
+        width: 26px;
+        height: 12px;
+        border: 1.5px solid #1b1c1a;
+        border-radius: 4px;
+        position: relative;
+        margin-top: 5px;
+        padding: 1.5px;
+      }
+      #messages .bat i {
+        display: block;
+        height: 100%;
+        background: #1b1c1a;
+        border-radius: 1.5px;
+      }
+      #messages .who {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 16px 20px 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      #messages .who b {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #c8b27a;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+      }
+      #messages .list {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 112px;
+        bottom: 78px;
+      }
+      #messages .m {
+        position: absolute;
+        max-width: 74%;
+        padding: 10px 15px 11px;
+        border-radius: 20px;
+        font-size: 17.5px;
+        line-height: 1.32;
+        white-space: pre-wrap;
+        transform-origin: 0 100%;
+      }
+      #messages .m.you {
+        left: 0;
+        background: #ebebe5;
+        border-bottom-left-radius: 6px;
+      }
+      #messages .m.me {
+        right: 0;
+        background: #2f6650;
+        color: #fff;
+        border-bottom-right-radius: 6px;
+        transform-origin: 100% 100%;
+      }
+      #messages .m.time {
+        left: 0;
+        right: 0;
+        max-width: none;
+        text-align: center;
+        font-size: 12.5px;
+        color: #8b8c86;
+        padding: 6px;
+      }
+      #messages .dots {
+        display: flex;
+        gap: 5px;
+        padding: 16px 16px;
+      }
+      #messages .dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #8b8c86;
+      }
+      #messages .box {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 78px;
+        background: #fbfbf9;
+        border-top: 1px solid #e6e6e1;
+      }
+      #messages .box div {
+        margin: 13px 16px;
+        height: 42px;
+        border: 1px solid #d4d4cd;
+        border-radius: 21px;
+        padding: 9px 17px;
+        font-size: 17px;
+        color: #1b1c1a;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      #messages .box span {
+        color: #9a9b95;
+      }
+      /* laboratory */
+      #viewer {
+        background: #1d1f21;
+        color: #e4e5e3;
+        font-size: 15px;
+      }
+      #viewer header {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 46px;
+        background: #2a2d30;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding: 0 20px;
+        color: #c9cbc8;
+      }
+      #viewer header b {
+        color: #fff;
+        font-weight: 600;
+      }
+      #viewer .pic {
+        position: absolute;
+        left: 0;
+        top: 46px;
+        bottom: 34px;
+        right: 372px;
+        background: #0b0c0c;
+        overflow: hidden;
+      }
+      #viewer .pic canvas,
+      #viewer .pic img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #viewer .scale {
+        position: absolute;
+        right: 26px;
+        bottom: 22px;
+        text-align: center;
+        font-size: 16px;
+        color: #fff;
+      }
+      #viewer .scale i {
+        display: block;
+        height: 4px;
+        background: #fff;
+        margin-top: 5px;
+      }
+      #viewer aside {
+        position: absolute;
+        right: 0;
+        top: 46px;
+        bottom: 34px;
+        width: 372px;
+        background: #24272a;
+        border-left: 1px solid #111;
+        padding: 20px 22px;
+      }
+      #viewer h3 {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #9da19d;
+      }
+      #viewer .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 0;
+        border-bottom: 1px solid #34383b;
+      }
+      #viewer .row b {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      #viewer footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34px;
+        background: #2a2d30;
+        padding: 7px 20px;
+        font-size: 13px;
+        color: #a7aaa6;
+      }
+      #plot {
+        width: 100%;
+        height: 230px;
+        margin-top: 22px;
+        display: block;
+      }
+      #viewer .run {
+        height: 6px;
+        background: #3a3f42;
+        border-radius: 3px;
+        margin-top: 18px;
+        overflow: hidden;
+      }
+      #viewer .run i {
+        display: block;
+        height: 100%;
+        background: #86b56b;
+      }
+      #mouse {
+        position: absolute;
+        width: 26px;
+        z-index: 9;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+      }
+      #click {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        z-index: 8;
+      }
+      /* terminal, sign */
+      #terminal {
+        background: #101312;
+        color: #c9d6c8;
+        font:
+          20px/1.5 Consolas,
+          monospace;
+        padding: 26px 30px;
+        white-space: pre-wrap;
+      }
+      #terminal .in {
+        color: #fff;
+      }
+      #terminal .cur {
+        display: inline-block;
+        width: 0.58em;
+        height: 1.15em;
+        background: #c9d6c8;
+        vertical-align: text-bottom;
+      }
+      #sign {
+        background: #070706;
+      }
+      #sign canvas {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen" id="messages">
+      <div class="top">
+        <div class="bar">
+          <span id="clock"></span><span class="bat"><i id="charge"></i></span>
+        </div>
+        <div class="who"><b id="ini"></b><span id="name"></span></div>
+      </div>
+      <div class="list" id="list"></div>
+      <div class="box"><div id="input"></div></div>
+    </div>
+    <div class="screen" id="viewer">
+      <header>
+        <b id="app"></b><span>File</span><span>Measure</span><span>View</span><span id="file" style="margin-left: auto"></span>
+      </header>
+      <div class="pic" id="pic">
+        <div class="scale"><span id="slabel"></span><i id="sbar"></i></div>
+      </div>
+      <aside>
+        <h3 id="ptitle"></h3>
+        <div id="rows"></div>
+        <svg id="plot" viewBox="0 0 328 230"></svg>
+        <div class="run"><i id="run"></i></div>
+      </aside>
+      <footer id="foot"></footer>
+      <svg id="mouse" viewBox="0 0 24 30">
+        <path d="M2 1v22l5.5-5 3.6 8.6 4-1.7-3.6-8.3H19z" fill="#fff" stroke="#111" stroke-width="1.4" />
+      </svg>
+      <div id="click"></div>
+    </div>
+    <div class="screen" id="terminal"></div>
+    <div class="screen" id="sign"><canvas id="led"></canvas></div>
+    <script>
+      const $ = i => document.getElementById(i),
+        cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
+        ease = u => {
+          u = cl(u);
+          return u * u * (3 - 2 * u);
+        };
+      // a spring that is let go at 0 and comes to rest at 1 (stiffness k, damping c, mass m), as a formula of the time
+      function spring(t, k = 420, c = 34, m = 1) {
+        if (t <= 0) return 0;
+        const w = Math.sqrt(k / m),
+          z = c / (2 * Math.sqrt(k * m));
+        if (z < 0.999) {
+          const d = w * Math.sqrt(1 - z * z);
+          return 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + ((z * w) / d) * Math.sin(d * t));
+        }
+        if (z < 1.001) return 1 - Math.exp(-w * t) * (1 + w * t);
+        const s = w * Math.sqrt(z * z - 1),
+          a = -z * w + s,
+          b = -z * w - s;
+        return 1 - (b * Math.exp(a * t) - a * Math.exp(b * t)) / (b - a);
+      }
+      // a hand on a keyboard: nobody types evenly; from a seed, so always the same
+      function typed(s, t, speed = 6.5, seed = 3) {
+        let n = 0,
+          u = 0,
+          r = seed;
+        for (const ch of s) {
+          r = (r * 1103515245 + 12345) % 2147483648;
+          const q = r / 2147483648;
+          u += ((0.55 + 0.9 * q) / speed) * (ch === ' ' ? 0.8 : /[.,!?\n]/.test(ch) ? 2.4 : 1);
+          if (u > t) break;
+          n++;
+        }
+        return s.slice(0, n);
+      }
+      const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+      let I = {},
+        put;
+      const make = {
+        messages() {
+          $('name').textContent = I.name || 'Anna';
+          $('ini').textContent = (I.name || 'A')[0];
+          $('charge').style.width = (I.charge ?? 62) + '%';
+          const L = $('list');
+          L.innerHTML = '';
+          const H = L.clientHeight,
+            M = [];
+          for (const m of I.list) {
+            if (m.who === 'you' && m.typing !== 0) {
+              const d = document.createElement('div');
+              d.className = 'm you dots';
+              d.innerHTML = '<i></i><i></i><i></i>';
+              L.append(d);
+              M.push({ t: m.t - (m.typing ?? 1.6), end: m.t, d, h: d.offsetHeight + 6, dots: 1 });
+            }
+            const d = document.createElement('div');
+            d.className = 'm ' + m.who;
+            d.textContent = m.text;
+            L.append(d);
+            M.push({ t: m.t, end: 1e9, d, h: d.offsetHeight + 6 });
+          }
+          return t => {
+            const s = (I.seconds ?? 0) + t,
+              mi = Math.floor(s / 60) + (I.minute ?? 12);
+            $('clock').textContent =
+              (((I.hour ?? 4) + Math.floor(mi / 60) - 1) % 12) + 1 + ':' + String(mi % 60).padStart(2, '0');
+            let y = H - 10;
+            for (let i = M.length - 1; i >= 0; i--) {
+              const m = M[i],
+                old = m.t <= -5,
+                a = old ? 1 : spring(t - m.t, 420, 40),
+                z = m.end < 1e8 ? 1 - cl((t - m.end) / 0.1) : 1,
+                up = m.dots
+                  ? t < m.end
+                    ? a
+                    : 0
+                  : M[i - 1] && M[i - 1].dots && M[i - 1].end === m.t
+                    ? Math.max(a, (M[i - 1].h / m.h) * (t >= m.t ? 1 : 0))
+                    : a;
+              y -= m.h * up;
+              const v = m.dots ? (t >= m.t && t < m.end ? 1 : 0) : t >= m.t || old ? 1 : 0;
+              m.d.style.display = v ? '' : 'none';
+              if (v) {
+                const p = old ? 1 : spring(t - m.t, 520, 30);
+                m.d.style.top = y + 'px';
+                m.d.style.transform = 'scale(' + (0.82 + 0.18 * p) + ')';
+                m.d.style.opacity = old ? 1 : cl((t - m.t) / 0.09);
+                if (m.dots)
+                  [...m.d.children].forEach((e, j) => {
+                    e.style.opacity = 0.35 + 0.65 * Math.max(0, Math.sin(2 * Math.PI * ((t - m.t) / 1.15 - j * 0.16)));
+                  });
+              }
+            }
+            let txt = '';
+            for (const w of I.write || []) if (t >= w.t && t < (w.sent ?? 1e9)) txt = typed(w.text, t - w.t, w.speed || 7);
+            $('input').innerHTML = txt
+              ? esc(txt) +
+                '<i style="display:inline-block;width:2px;height:20px;background:#2f6650;vertical-align:-4px;margin-left:1px"></i>'
+              : '<span>Message</span>';
+          };
+        },
+        viewer() {
+          for (const [i, k] of [
+            ['app', 'app'],
+            ['file', 'file'],
+            ['ptitle', 'title'],
+            ['foot', 'status'],
+            ['slabel', 'scale'],
+          ])
+            $(i).textContent = I[k] || '';
+          $('sbar').style.width = (I.scale_px || 160) + 'px';
+          const P = $('pic');
+          P.querySelectorAll('img,canvas').forEach(e => e.remove());
+          if (I.picture) {
+            const im = new Image();
+            im.src = I.picture;
+            P.prepend(im);
+          }
+          $('rows').innerHTML = (I.rows || [])
+            .map(r => '<div class="row"><span>' + esc(r.label) + '</span><b></b></div>')
+            .join('');
+          const B = [...$('rows').querySelectorAll('b')],
+            D = I.plot;
+          let line, dot;
+          if (D) {
+            const X = x => 38 + ((x - D.x[0]) / (D.x[1] - D.x[0])) * 276,
+              Y = y => 196 - ((y - D.y[0]) / (D.y[1] - D.y[0])) * 176;
+            let s =
+              '<path d="M38 14V196H316" stroke="#6f7471" fill="none" stroke-width="1.5"/><text x="177" y="224" fill="#9da19d" font-size="13" text-anchor="middle">' +
+              esc(D.xlabel || '') +
+              '</text>';
+            for (const v of D.yticks || [])
+              s += '<text x="31" y="' + (Y(v) + 4.5) + '" fill="#9da19d" font-size="13" text-anchor="end">' + v + '</text>';
+            s +=
+              '<path id="pl" fill="none" stroke="#e3b64c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle id="pd" r="5" fill="#fff"/>';
+            $('plot').innerHTML = s;
+            line = $('pl');
+            dot = $('pd');
+            D.P = D.points.map(([a, b]) => [X(a), Y(b)]);
+          }
+          $('plot').style.display = D ? '' : 'none';
+          return t => {
+            (I.rows || []).forEach((r, i) => {
+              const u = ease((t - (r.t ?? 0)) / (r.for ?? 1.2));
+              B[i].textContent =
+                t < (r.t ?? 0)
+                  ? '–'
+                  : (r.from ?? 0) + (r.value - (r.from ?? 0)) * u < 0
+                    ? '0'
+                    : ((r.from ?? 0) + (r.value - (r.from ?? 0)) * u).toFixed(r.digits ?? 1) + (r.unit ? ' ' + r.unit : '');
+            });
+            if (D) {
+              const u = ease((t - (D.t ?? 0)) / (D.for ?? 4)) * (D.P.length - 1),
+                k = Math.floor(u),
+                a = D.P[k],
+                b = D.P[Math.min(k + 1, D.P.length - 1)],
+                q = [a[0] + (b[0] - a[0]) * (u - k), a[1] + (b[1] - a[1]) * (u - k)];
+              line.setAttribute('d', 'M' + [...D.P.slice(0, k + 1), q].map(p => p.map(v => v.toFixed(2)).join(' ')).join('L'));
+              dot.setAttribute('cx', q[0]);
+              dot.setAttribute('cy', q[1]);
+            }
+            const r = I.run;
+            $('run').style.width = 100 * (r ? cl((t - r[0]) / (r[1] - r[0])) : 1) + '%';
+            const W = I.mouse || [],
+              m = $('mouse'),
+              c = $('click');
+            m.style.display = W.length ? '' : 'none';
+            c.style.display = 'none';
+            if (W.length) {
+              let p = [W[0].x, W[0].y];
+              for (let i = 1; i < W.length; i++) {
+                const a = W[i - 1],
+                  b = W[i],
+                  d = Math.hypot(b.x - a.x, b.y - a.y),
+                  go = b.for ?? Math.max(0.25, 0.16 + 0.13 * Math.log2(1 + d / 30)),
+                  s = b.t - go;
+                if (t >= b.t) p = [b.x, b.y];
+                else if (t > s) {
+                  const u = (t - s) / go,
+                    e = u * u * u * (10 - 15 * u + 6 * u * u);
+                  p = [
+                    a.x + (b.x - a.x) * e + (Math.sin(Math.PI * u) * d * 0.04 * (b.y - a.y)) / (d || 1),
+                    a.y + (b.y - a.y) * e - (Math.sin(Math.PI * u) * d * 0.04 * (b.x - a.x)) / (d || 1),
+                  ];
+                }
+                if (b.click && t >= b.t + 0.08 && t < b.t + 0.4) {
+                  const u = (t - b.t - 0.08) / 0.32,
+                    R = 8 + 20 * ease(u);
+                  c.style.display = '';
+                  c.style.width = c.style.height = 2 * R + 'px';
+                  c.style.left = b.x - R + 'px';
+                  c.style.top = b.y - R + 'px';
+                  c.style.opacity = 1 - u;
+                }
+              }
+              m.style.left = p[0] + 'px';
+              m.style.top = p[1] + 'px';
+            }
+          };
+        },
+        terminal() {
+          const E = $('terminal');
+          if (I.size) E.style.fontSize = I.size + 'px';
+          return t => {
+            let h = '',
+              cur = true;
+            for (const l of I.lines) {
+              if (t < l.t) break;
+              const s = l.type ? typed(l.text, t - l.t, l.speed || 8, l.seed || 5) : l.text;
+              h +=
+                (h ? '\n' : '') +
+                '<span class="' +
+                (l.type ? 'in' : '') +
+                '">' +
+                (l.type ? esc(I.prompt || '> ') : '') +
+                esc(s) +
+                '</span>';
+            }
+            E.innerHTML = h + '<span class="cur" style="opacity:' + ((t * 1.06) % 1 < 0.55 ? 1 : 0) + '"></span>';
+          };
+        },
+        sign() {
+          const c = $('led'),
+            g = c.getContext('2d'),
+            rows = I.rows || 7,
+            cols = I.cols || 72,
+            S = Math.floor(Math.min((innerWidth * devicePixelRatio) / cols, (innerHeight * devicePixelRatio) / rows));
+          c.width = S * cols;
+          c.height = S * rows;
+          c.style.width = c.width / devicePixelRatio + 'px';
+          c.style.height = c.height / devicePixelRatio + 'px';
+          c.style.position = 'absolute';
+          c.style.left = (innerWidth - c.width / devicePixelRatio) / 2 + 'px';
+          c.style.top = (innerHeight - c.height / devicePixelRatio) / 2 + 'px';
+          const col = I.color || [255, 150, 20],
+            B = [];
+          for (const ch of (I.text || '').toUpperCase()) {
+            const f = FONT[ch] || FONT['?'];
+            for (const q of f) B.push(q);
+            B.push(0);
+          }
+          return t => {
+            g.fillStyle = '#070706';
+            g.fillRect(0, 0, c.width, c.height);
+            const len = B.length - 1,
+              step = I.speed ? Math.floor(t * I.speed) : null,
+              x0 = step === null ? Math.floor((cols - len) / 2) : cols - (step % (len + cols)),
+              up = Math.floor((rows - 7) / 2);
+            for (let x = 0; x < cols; x++)
+              for (let y = 0; y < rows; y++) {
+                const b = B[x - x0],
+                  on = b !== undefined && y >= up && y < up + 7 && (b >> (y - up)) & 1,
+                  cx = (x + 0.5) * S,
+                  cy = (y + 0.5) * S;
+                if (on) {
+                  const q = g.createRadialGradient(cx, cy, 0, cx, cy, S * 0.5);
+                  q.addColorStop(0, 'rgb(' + col.map(v => Math.min(255, v + 70)).join() + ')');
+                  q.addColorStop(0.55, 'rgb(' + col.join() + ')');
+                  q.addColorStop(1, 'rgba(' + col.join() + ',0)');
+                  g.fillStyle = q;
+                } else g.fillStyle = 'rgb(' + col.map(v => Math.round(v * 0.075) + 4).join() + ')';
+                g.beginPath();
+                g.arc(cx, cy, S * (on ? 0.5 : 0.33), 0, 7);
+                g.fill();
+              }
+          };
+        },
+      };
+      // 5 x 7 lights: every number is a column, lowest bit = top light
+      const FONT = {
+        ' ': [0, 0, 0],
+        '!': [95],
+        "'": [3],
+        ',': [80, 48],
+        '-': [8, 8, 8, 8],
+        '.': [96, 96],
+        '/': [32, 16, 8, 4, 2],
+        ':': [54, 54],
+        '?': [2, 1, 81, 9, 6],
+        0: [62, 81, 73, 69, 62],
+        1: [66, 127, 64],
+        2: [66, 97, 81, 73, 70],
+        3: [33, 65, 69, 75, 49],
+        4: [24, 20, 18, 127, 16],
+        5: [39, 69, 69, 69, 57],
+        6: [60, 74, 73, 73, 48],
+        7: [1, 113, 9, 5, 3],
+        8: [54, 73, 73, 73, 54],
+        9: [6, 73, 73, 41, 30],
+        A: [126, 17, 17, 17, 126],
+        B: [127, 73, 73, 73, 54],
+        C: [62, 65, 65, 65, 34],
+        D: [127, 65, 65, 34, 28],
+        E: [127, 73, 73, 73, 65],
+        F: [127, 9, 9, 9, 1],
+        G: [62, 65, 73, 73, 122],
+        H: [127, 8, 8, 8, 127],
+        I: [65, 127, 65],
+        J: [32, 64, 65, 63, 1],
+        K: [127, 8, 20, 34, 65],
+        L: [127, 64, 64, 64, 64],
+        M: [127, 2, 12, 2, 127],
+        N: [127, 4, 8, 16, 127],
+        O: [62, 65, 65, 65, 62],
+        P: [127, 9, 9, 9, 6],
+        Q: [62, 65, 81, 33, 94],
+        R: [127, 9, 25, 41, 70],
+        S: [70, 73, 73, 73, 49],
+        T: [1, 1, 127, 1, 1],
+        U: [63, 64, 64, 64, 63],
+        V: [31, 32, 64, 32, 31],
+        W: [63, 64, 56, 64, 63],
+        X: [99, 20, 8, 20, 99],
+        Y: [7, 8, 112, 8, 7],
+        Z: [97, 81, 73, 69, 67],
+      };
+      window.set = i => {
+        I = i;
+        document.querySelectorAll('.screen').forEach(e => {
+          e.style.display = e.id === I.kind ? 'block' : 'none';
+        });
+        if (I.zoom) document.body.style.zoom = I.zoom;
+        put = make[I.kind]();
+        put(0);
+      };
+      window.at = t => {
+        put(t);
+        return true;
+      };
+      window.spring = spring;
+      window.typed = typed;
+    </script>
+  </body>
+</html>

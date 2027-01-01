@@ -1,0 +1,1038 @@
+diff --git a/source/assets/__init__.py b/citykit/assets/__init__.py
+similarity index 100%
+rename from source/assets/__init__.py
+rename to citykit/assets/__init__.py
+diff --git a/source/assets/backdrop.py b/citykit/assets/building.py
+similarity index 94%
+rename from source/assets/backdrop.py
+rename to citykit/assets/building.py
+index e2069e3..18d80f7 100644
+--- a/source/assets/backdrop.py
++++ b/citykit/assets/building.py
+@@ -1,16 +1,7 @@
+-"""BACKDROP: dark curtain-wall towers, STEP masonry tower and its neighbours, the far BACK block, buildings up the avenue,
+-the tan building left of MID, and (offscreen) cheap massing that only casts shadows and shows up in reflections.
+-
+-    build()              everything, in collection 'backdrop'
+-    offscreen(coll)      massing outside the frame (west side, behind the camera, far east)
+-
+-How it works: every wall is one unique mesh with real window holes cut in it (so brick UVs run on continuously), and each hole gets an
+-instanced window unit (reveal, sill, sashes, blind behind glass, sometimes an AC box). Units are queued in a Kit and flushed as
+-geometry-nodes instances. Wall frame: local x along the wall, z up, +y INTO the building (outside is -y); see SOUTH/EAST/WEST.
+-"""
++"""Buildings (citykit: the general half of the film's backdrop.py): walls with real window holes, instanced window units, shop fronts, cornices, parapets,
++fire escapes, roof clutter. Wall frame: local x along the wall, z up, +y INTO the building. Used by city.building()."""
+ import bpy
+-from lib.core import *
++from citykit.lib.core import *
+ 
+-NAME = 'backdrop'
+ KIT_VARIANTS = 14
+ P_LIT = .022
+@@ -38,5 +29,5 @@ class Kit:
+         for key, meshes in self.src.items():
+             if self.mats[key]:
+-                instances('bd_' + key, meshes, np.array(self.mats[key]), coll, self.which[key])
++                o = instances('bd_' + key, meshes, np.array(self.mats[key]), coll, self.which[key]); o.matrix_world = Matrix(BASE.tolist())
+ 
+ 
+@@ -180,5 +171,5 @@ def shop_unit(w, h, frame='metal_dark', seed='s', door=False):
+                 g = 'bd_shop' if r.random() < .75 else 'glass_window'
+                 _pane(b, x0 + .035, x1 - .035, zb, zt, .2, 0, r, .003, 'bd_blind', g)
+-                _pane(b, x0 + .035, x1 - .035, zt + .09, h - .1, .2, 0, r, .003, 'bd_blind', r.choice(['glass_window', 'bd_lit', 'bd_blind']))
++                _pane(b, x0 + .035, x1 - .035, zt + .09, h - .1, .2, 0, r, .003, 'bd_blind', r.choice(['glass_window', 'bd_shop', 'bd_blind_dark']))
+             j = r.integers(0, n); x0, x1 = xs[j], xs[j + 1]                       # door leaf, recessed look
+             b.box((x0 + .04, .06, 0), (x1 - .04, .13, 2.25), frame, .01); b.quad((x0 + .14, .055, .25), (x1 - .14, .055, .25), (x1 - .14, .055, 2.12), (x0 + .14, .055, 2.12), 'glass_window')
+@@ -240,4 +231,5 @@ def tar_seams(b, x0, x1, y0, y1, z, r, mat_='roof_tar', pitch=1.0):
+ # ================================================================ roof props through the shared kit
+ _MISSING = set()
++BASE = np.eye(4)                                  # citykit: where the building stands, set by city.building()
+ 
+ 
+@@ -245,6 +237,6 @@ def prop(coll, kind, M, seed=0, **kw):
+     """kit_roof prop; a missing/broken kit must never stop the backdrop from building."""
+     try:
+-        from assets import kit_roof as K
+-        return K.put(kind, coll, M, seed, **kw)
++        from citykit.assets import kit_roof as K
++        return K.put(kind, coll, BASE @ M, seed, **kw)
+     except Exception as e:
+         if kind not in _MISSING: _MISSING.add(kind); print(f'[backdrop] prop {kind}: {type(e).__name__}: {str(e)[:60]}')
+@@ -279,43 +271,4 @@ def bulkhead(b, x0, x1, y0, y1, z, h, mat_, coping='metal_galv_dirty'):
+ 
+ 
+-# ================================================================ text
+-_FONT = None
+-
+-
+-def _font():
+-    """Heaviest grotesque already on this Mac, else Blender's built-in font."""
+-    global _FONT
+-    if _FONT is None:
+-        _FONT = False
+-        for p in ('/System/Library/Fonts/Supplemental/Arial Black.ttf', '/System/Library/Fonts/Supplemental/Impact.ttf'):
+-            try: _FONT = bpy.data.fonts.load(p, check_existing=True); break
+-            except Exception: pass
+-    return _FONT or None
+-
+-
+-def text(coll, s, M, size, mat_, extrude=.03, width=None, align='CENTER'):
+-    """Sign lettering: text lies in the local XZ plane facing -Y, centred on M's origin. width: squeeze/stretch to this many metres."""
+-    cu = bpy.data.curves.new('txt', 'FONT'); cu.body = s; cu.size = size; cu.extrude = extrude; cu.align_x = align; cu.align_y = 'CENTER'; cu.resolution_u = 3
+-    f = _font()
+-    if f: cu.font = f
+-    tmp = bpy.data.objects.new('txt', cu); me = bpy.data.meshes.new_from_object(tmp); bpy.data.objects.remove(tmp); bpy.data.curves.remove(cu)
+-    me.name = 'bd_txt_' + s[:12]; me.materials.clear(); me.materials.append(mat(mat_))
+-    me.attributes.new('rnd', 'FLOAT', 'FACE')
+-    if not me.uv_layers: me.uv_layers.new(name='UVMap')
+-    sx = 1.
+-    if width and len(me.vertices):
+-        co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); x = co[::3]; sx = width / max(x.max() - x.min(), .01)
+-    return place(me, np.asarray(M) @ R(90, 'x') @ S(sx, 1, 1), coll)
+-
+-
+-def sign_box(b, M, W, H, face, d=.35, frame='metal_dark', stand=None):
+-    """Box sign: origin = centre of its front face. stand = distance back to the wall for brackets."""
+-    b.box((-W / 2, 0, -H / 2), (W / 2, d, H / 2), frame, .02, M)
+-    b.box((-W / 2 + .07, -.02, -H / 2 + .07), (W / 2 - .07, 0, H / 2 - .07), face, 0, M)
+-    if stand:
+-        for x in (-W * .35, W * .35):
+-            for z in (-H * .35, H * .35): b.beam((M @ [x, d, z, 1])[:3], (M @ [x, d + stand, z, 1])[:3], .08, .08, frame)
+-
+-
+ def fire_escape(b, M, x, zs, w=3.0, d=1.05):
+     """Iron balconies at floor levels zs joined by stairs, in front of wall frame M."""
+@@ -336,6 +289,5 @@ def fire_escape(b, M, x, zs, w=3.0, d=1.05):
+     b.stamp(m, M, False)
+ 
+-
+-# ================================================================ DARK1 / DARK2
++_FILM = r'''the part that builds the film's own street; left out of the kit, kept as text
+ def _cells_fin(bay, fl):
+     """DARK1 cell: spandrel, transom, two panes with a thin middle mullion, one deep pale fin on its left edge. Origin = cell's lower left."""
+@@ -786,2 +738,3 @@ def build():
+     kit.flush(coll)
+     for k in ('ci_arch', 'ci_wide', 'ci_small'): bpy.data.objects['bd_' + k].visible_shadow = False      # windows of the cream loft, see back_block
++'''
+diff --git a/source/assets/kit_roof.py b/citykit/assets/kit_roof.py
+similarity index 99%
+rename from source/assets/kit_roof.py
+rename to citykit/assets/kit_roof.py
+index 73848bd..5b543be 100644
+--- a/source/assets/kit_roof.py
++++ b/citykit/assets/kit_roof.py
+@@ -1,5 +1,5 @@
+ """ROOF KIT - finished rooftop props. 1 unit = 1 m. Everything is deterministic and cached (same kind+seed+params = shared mesh).
+ 
+-    from assets import kit_roof as K
++    from citykit.assets import kit_roof as K
+     objs = K.put(kind, coll, matrix, seed=0, **params)      # matrix = 4x4, e.g. T(x,y,z) @ R(deg)
+ 
+@@ -52,7 +52,8 @@ RUNS (world coordinates; pts = list of 3-D points; each returns its object)
+ import bpy
+ from typing import NamedTuple, Optional
+-from lib.core import *
++from citykit.lib.core import *
+ 
+-F0, F1 = 0, 241                                  # rotor key range
++F0, F1 = 0, 241                                  # rotor key range (the turning goes on before and after)
++FPS = 24                                         # citykit: frames per second of the scene, set by city.prop(fps=...)
+ DARK, GALV, RUST = 'interior_dark', 'metal_galv', 'metal_rust_dark'
+ 
+@@ -112,5 +113,5 @@ def _spin(o, W, rpm, blades, phase):
+     """Constant spin about the rotor's own axis. Step per frame is kept under .36 of the blade spacing, so it never strobes."""
+     lim = .36*360/blades
+-    step = float(np.clip(rpm*.25, -lim, lim))*(.9 + .1*phase)
++    step = float(np.clip(rpm*6/FPS, -lim, lim))*(.9 + .1*phase)
+     loc, rot, scl = Matrix(W.tolist()).decompose()
+     e = rot.to_euler('ZYX')
+diff --git a/source/assets/people.py b/citykit/assets/people.py
+similarity index 96%
+rename from source/assets/people.py
+rename to citykit/assets/people.py
+index 0b80eca..1aa3db6 100644
+--- a/source/assets/people.py
++++ b/citykit/assets/people.py
+@@ -1,18 +1,12 @@
+-"""Crowd, birds and drifting paper.
+-
+-build()                 everything in collection('people'): crowd(), birds(), paper()
+-crowd(coll, seed, n)    about 1000 pedestrians: n scales the walker count (1.0). Simulated (steering + avoidance on the real street plan), one point cloud
+-birds(coll, seed)       two flocks gliding / flapping through the canyon
+-paper(coll, seed)       a dozen bits of paper and leaves tumbling near the street
+-person(v, pose, i)      mesh of variant v (0..15); pose 'walk' (i = 0..19 phase), 'idle', 'alt' (i = 0..2 sway), 'sit' (i = 0..1)
+-
+-How it moves: a baked table (one row per copy and frame 0..241: position, heading, mesh index) is read by a geometry-nodes point cloud.
+-Position and heading interpolate on sub-frames (clean motion blur), the mesh index is constant over the shutter (round(frame)).
+-The walk phase comes from distance travelled / stride, so feet do not slide. Colours are per-copy instance attributes.
+-PEOPLE_BLUR=1 ./preview.sh people ... turns motion blur on for the preview.
+-PEOPLE_SHEET=1|2|3 ./preview.sh people ...  lays out a contact sheet (walkers | idles and sitters | birds) instead of the street."""
++"""People and birds (citykit: the part of the film's people.py that does not depend on its street; walkers are moved by assets/walk.py).
++
++person(v, pose, i, NW)  mesh of variant v (0..15); pose 'walk' (i = 0..NW-1 phase), 'idle', 'alt' (i = 0..2 sway), 'sit' (i = 0..1)
++table_cloud(...)        one object for a whole crowd: a baked table (one row per copy and frame: place, heading, mesh number) read by geometry nodes.
++                        Place and heading interpolate on sub-frames (clean motion blur), the mesh number is held over the shutter.
++wardrobe(var, seed)     colours of clothes, hair and skin per copy
++flock(...)              birds on a curve; bird_mesh(kind, i) their nine shapes"""
+ import os, types
+ from functools import lru_cache
+-from lib.core import *
++from citykit.lib.core import *
+ 
+ NW, NI, FR = 20, 3, 242                 # walk phases, idle sway steps, frames 0..241
+@@ -93,5 +87,5 @@ class Pose: pass
+ 
+ 
+-def pose(kind, i, V):
++def pose(kind, i, V, NW=NW):
+     """Joint frames for one frame of a cycle."""
+     p = Pose(); p.kind = kind; w = V.get('arms', {}); sw = V.get('sway', 1.0)
+@@ -356,6 +350,6 @@ PER = NW + 2 * NI
+ 
+ @lru_cache(maxsize=None)
+-def person(v, pose_='walk', i=0):
+-    V = CAST[v]; b = MB(f'person{v}'); p = pose(pose_, i, V); ph = i / NW if pose_ == 'walk' else .25; h = body(b, p, V); sit = pose_ == 'sit'; alt = pose_ == 'alt'
++def person(v, pose_='walk', i=0, NW=NW):
++    V = CAST[v]; b = MB(f'person{v}'); p = pose(pose_, i, V, NW); ph = i / NW if pose_ == 'walk' else .25; h = body(b, p, V); sit = pose_ == 'sit'; alt = pose_ == 'alt'
+     if V.get('pack') and not sit: backpack(b, p, V, V['pack'])
+     if V.get('sling'): sling(b, p, V, V['sling'])
+@@ -373,13 +367,11 @@ def person(v, pose_='walk', i=0):
+         if V.get('dog'): dog(b, ph, h[1], pose_ != 'walk')
+     elif i == 1: phone(b, p, h[1])
+-    k = V['H'] / 1.75; b.b = [(Q * k, *r) for Q, *r in b.b]; return b.mesh(f'p{v:02d}_{pose_}_{i:02d}')
++    k = V['H'] / 1.75; b.b = [(Q * k, *r) for Q, *r in b.b]; return b.mesh(f'p{v:02d}_{pose_}_{i:02d}_{NW}')
+ 
+ 
+-def library():
++def library(NW=NW):
+     """All person meshes in table order: v*PER + phase | + NW + sway | + NW + NI + sway; sitters after len(CAST)*PER."""
+-    L = [person(v, k, i) for v in range(len(CAST)) for k, n in (('walk', NW), ('idle', NI), ('alt', NI)) for i in range(n)]; return L + [person(v, 'sit', i) for v in SITTERS for i in range(2)]
+-
+-
+-# ================================================================= walkable plan (0.25 m grid built from the real street module)
++    L = [person(v, k, i, NW) if k == 'walk' else person(v, k, i) for v in range(len(CAST)) for k, n in (('walk', NW), ('idle', NI), ('alt', NI)) for i in range(n)]; return L + [person(v, 'sit', i) for v in SITTERS for i in range(2)]
++_FILM = r'''the part that builds the film's own street; left out of the kit, kept as text
+ GX, GY, GW, GH, CELL = -60.0, -95.0, 304, 1228, .25
+ WALKABLE = [(-24.2, -95, -14.75, -28.6), (-24.2, -30, -11.75, -10.95), (-49.2, -74.2, -24, -15.8), (-60, -15.4, -20, -10.95), (-49.2, -95, -42.7, -74), (-21.2, -11.2, -14.1, 0),            # west, plaza, front walk, crosswalk A
+@@ -641,4 +633,5 @@ def simulate(seed='crowd', n=1.0, plan=None, statics=_statics, zones=ZONES, away
+     s = np.r_[scl, SS]; girth = np.clip(r.normal(1.0, .045, len(s)), .92, 1.13)
+     return dict(pos=np.concatenate([pos, np.array(SP)]), yaw=np.concatenate([yaw, np.array(SY)]), idx=np.concatenate([idx, np.array(SI)]).astype(int), var=np.r_[var, SV].astype(int), scl=np.stack([s * girth, s, s], 1), walkers=N, speed=sp * 24, plan=P, mate=np.r_[mate, np.full(len(SP), -1)])
++'''
+ 
+ 
+@@ -661,11 +654,11 @@ def wardrobe(var, seed='wardrobe'):
+ 
+ # ================================================================= baked-table point cloud
+-def table_cloud(name, meshes, pos, rot, idx, coll, scl=None, colors=None):
++def table_cloud(name, meshes, pos, rot, idx, coll, scl=None, colors=None, first=0):
+     """pos [N,FR,3], rot [N,FR,3] euler degrees (unwrapped), idx [N,FR] mesh index, scl [N,3]. One object; sub-frame exact transforms, mesh index held over the shutter."""
+-    N = len(pos); lib = collection('_lib_' + name, hide=True)
++    N, FR = pos.shape[:2]; name = free_name(name); lib = collection('_lib_' + name, hide=True)          # citykit: any number of frames, the table starts at frame `first`
+     for i, m in enumerate(meshes): lib.objects.link(bpy.data.objects.new(f'{name}_{i:04d}', m))
+     tb = bpy.data.meshes.new(name + '_table'); tb.vertices.add(N * FR); tb.vertices.foreach_set('co', pos.astype(np.float32).ravel()); tb.attributes.new('rot', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', np.radians(rot).astype(np.float32).ravel()); tb.attributes.new('idx', 'INT', 'POINT').data.foreach_set('value', idx.astype(np.int32).ravel())
+     to = bpy.data.objects.new(name + '_table', tb); collection('_lib_' + name + '_table', hide=True).objects.link(to)
+-    me = bpy.data.meshes.new(name); me.vertices.add(N); me.vertices.foreach_set('co', pos[:, 120].astype(np.float32).ravel()); me.attributes.new('scl', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', (np.ones((N, 3)) if scl is None else scl).astype(np.float32).ravel())
++    me = bpy.data.meshes.new(name); me.vertices.add(N); me.vertices.foreach_set('co', pos[:, FR // 2].astype(np.float32).ravel()); me.attributes.new('scl', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', (np.ones((N, 3)) if scl is None else scl).astype(np.float32).ravel())
+     for k, c in (colors or {}).items(): me.attributes.new(k, 'FLOAT_COLOR', 'POINT').data.foreach_set('color', c.ravel())
+     o = bpy.data.objects.new(name, me); coll.objects.link(o); g = bpy.data.node_groups.new('table_' + name, 'GeometryNodeTree'); o.modifiers.new('table', 'NODES').node_group = g; Nn, L = g.nodes, g.links.new
+@@ -676,5 +669,5 @@ def table_cloud(name, meshes, pos, rot, idx, coll, scl=None, colors=None):
+             if v is not None: L(v, s) if hasattr(v, 'is_output') else setattr(s, 'default_value', v)
+         return n.outputs[0]
+-    info = Nn.new('GeometryNodeObjectInfo'); info.transform_space = 'ORIGINAL'; info.inputs['Object'].default_value = to; G_ = info.outputs['Geometry']; fr = Nn.new('GeometryNodeInputSceneTime').outputs['Frame']; fr = ma('MAXIMUM', ma('MINIMUM', fr, FR - 1.001), 0.0); f0 = ma('FLOOR', fr); ft = ma('FRACT', fr)
++    info = Nn.new('GeometryNodeObjectInfo'); info.transform_space = 'ORIGINAL'; info.inputs['Object'].default_value = to; G_ = info.outputs['Geometry']; fr = ma('SUBTRACT', Nn.new('GeometryNodeInputSceneTime').outputs['Frame'], float(first)); fr = ma('MAXIMUM', ma('MINIMUM', fr, FR - 1.001), 0.0); f0 = ma('FLOOR', fr); ft = ma('FRACT', fr)
+     base = ma('MULTIPLY', Nn.new('GeometryNodeInputIndex').outputs[0], float(FR)); i0 = ma('ADD', base, f0); i1 = ma('ADD', i0, 1.0); ir = ma('ADD', base, ma('FLOOR', ma('ADD', fr, .5)))
+     def attr(nm, t): a = Nn.new('GeometryNodeInputNamedAttribute'); a.data_type = t; a.inputs['Name'].default_value = nm; return a.outputs['Attribute']
+@@ -686,11 +679,4 @@ def table_cloud(name, meshes, pos, rot, idx, coll, scl=None, colors=None):
+ 
+ 
+-def crowd(coll, seed='crowd', n=1.0):
+-    D = simulate(seed, n); P = Plan(LANE_X0, LANE_W, LANE, False, D['plan'].street); E = simulate(seed + '_lane', n, P, _lane_statics, LANE_ZONES, 19, D)
+-    pos, yaw, idx, scl = (np.concatenate([D[k], E[k]]) for k in ('pos', 'yaw', 'idx', 'scl')); ca, cb = wardrobe(D['var']), wardrobe(E['var'], 'wardrobe_lane'); N = len(pos); rot = np.zeros((N, FR, 3)); rot[..., 2] = yaw
+-    print(f"[people] {N} people, {D['walkers'] + E['walkers']} walking; pedestrian street {len(E['pos'])}, {E['walkers']} walking")
+-    return table_cloud('crowd', library(), pos, rot, idx, coll, scl, {k: np.concatenate([ca[k], cb[k]]) for k in ca})
+-
+-
+ # ================================================================= birds
+ def bird_mesh(kind, i):
+@@ -709,5 +695,5 @@ def bird_mesh(kind, i):
+ 
+ 
+-def flock(P, n, speed, spread, seed, beat, loop=False):
++def flock(P, n, speed, spread, seed, beat, loop=False, FR=FR):
+     """Curve through P flown at `speed`; every bird keeps its own slowly drifting place in the flock and banks into turns. -> pos, rot, idx"""
+     r = rng(seed); P = np.array(P, float); Q = P if not loop else np.vstack([P, P, P[:3]]); pts = []
+@@ -731,5 +717,5 @@ def flock(P, n, speed, spread, seed, beat, loop=False):
+     return pos[:, 6:-6], np.stack([pit, bank, np.degrees(yaw) - 90], -1)[:, 6:-6], idx[:, 6:-6]
+ 
+-
++_FILM = r'''the part that builds the film's own street; left out of the kit, kept as text
+ GULL_PATH = [(-44, -176, 124), (-36, -150, 116), (-28, -126, 108.5), (-17, -104, 101), (-5, -82, 92), (3, -56, 80), (-2, -28, 69), (-12, -4, 62), (-14, 20, 58)]
+ PIGEON_PATH = [(-16 + 21 * math.cos(q), -38 + 23 * math.sin(q), 55 + 6 * math.sin(q * 1.0 + .8)) for q in np.linspace(.3, .3 + TAU, 13)[:-1]]
+@@ -772,2 +758,3 @@ def build():
+     if os.environ.get('PEOPLE_BLUR'): bpy.context.scene.render.use_motion_blur = True; bpy.context.scene.render.motion_blur_shutter = .5
+     crowd(c); birds(c); paper(c)
++'''
+diff --git a/examples/village/fx/smoke.py b/citykit/assets/smoke.py
+similarity index 47%
+rename from examples/village/fx/smoke.py
+rename to citykit/assets/smoke.py
+index ac8e715..5b14a8a 100644
+--- a/examples/village/fx/smoke.py
++++ b/citykit/assets/smoke.py
+@@ -1,20 +1,6 @@
+-"""Chimney smoke for still pictures: no simulation, no bake. A box of fog whose shader draws a column that bends with the wind.
+-Eddies are measured in plume radii, so they grow as the column widens, the way real smoke does.
+-
+-Reads steam.json next to scene.py, one entry for each chimney. Only "at" is required:
+-[{"at": [x, y, z],      top of the chimney, metres
+-  "turn": 0,            where the wind blows: 0 = right, 90 = away from a camera that looks along +Y
+-  "tall": 24,           how high the smoke is still visible, metres
+-  "lift": 9,            how long it goes straight up before the wind takes it: 5 = windy, 16 = calm
+-  "density": 1, "scale": 1}]
+-
+-It stands still: the pattern does not move with time, so use fx/steam_sim.py for anything that plays."""
+-import bpy, json, math, os
+-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+-HOLE = .26                                       # radius at the chimney, metres
+-WIDEN = .118                                     # radius gained for each metre of height
+-BEND = .62                                       # metres downwind for each metre up, once the wind has it
+-WANDER = .34                                     # how far the column strays from its line
+-GLOW = .05                                       # light that the snow would send back: the houses are holdout in this pass and send none
++"""Steam and smoke without a simulation (citykit: the village's drawn chimney smoke, made to move).
++A box of fog whose shader draws a column that bends with the wind; eddies are measured in plume radii, so they grow as the column widens, the way real smoke does.
++citykit: the pattern now rises with the column and drifts with the wind (one linear curve on the time input), and hole, widening, bend and colour are parameters."""
++import bpy, math
+ 
+ 
+@@ -40,13 +26,19 @@ class Nodes:
+ 
+ 
+-def smoke(name, seed, tall, lift, density, scale):
++def smoke(name, seed, tall, lift, density, scale, hole=.26, widen=.118, bend=.62, wander=.34, color=(.90, .925, .96), glow=0., rise=2.2, frames=(1, 250), fps=24):
+     mat = bpy.data.materials.new(name); mat.use_nodes = True; g = Nodes(mat); m = g.m
+     if hasattr(mat, 'cycles') and hasattr(mat.cycles, 'volume_step_rate'): mat.cycles.volume_step_rate = .12      # finer steps than Blender would take, or thin smoke is missed
++    tm = g.N.new('ShaderNodeValue'); tm.label = 'metres risen'; time = tm.outputs[0]
++    for f in frames: time.default_value = rise * (f - frames[0]) / fps; time.keyframe_insert('default_value', frame=f)
++    from citykit.assets.kit_roof import _fcurves
++    for c in _fcurves(mat.node_tree.animation_data.action):
++        c.extrapolation = 'LINEAR'
++        for k in c.keyframe_points: k.interpolation = 'LINEAR'
+     co = g.N.new('ShaderNodeTexCoord'); sp = g.N.new('ShaderNodeSeparateXYZ'); g.link(co.outputs['Object'], sp.inputs[0]); x, y, z = sp.outputs; h = m('MAXIMUM', z, 0.)
+-    # 1 the middle of the column at height h: straight up at first, then with the wind, never quite on its line
+-    w = g.noise(g.xyz(seed, 0., m('MULTIPLY', h, .16)), 1., 2); ws = g.N.new('ShaderNodeSeparateColor'); g.link(w.outputs['Color'], ws.inputs[0]); amp = m('MULTIPLY', h, WANDER)
+-    cx = m('ADD', m('MULTIPLY', m('DIVIDE', m('MULTIPLY', h, h), m('ADD', h, lift)), BEND), m('MULTIPLY', m('SUBTRACT', ws.outputs[0], .5), amp)); cy = m('MULTIPLY', m('SUBTRACT', ws.outputs[1], .5), amp)
+-    # 2 position measured in radii (qx, qy) and in radii climbed (up), so one noise pattern fits the thin foot and the wide top
+-    r = m('ADD', HOLE, m('MULTIPLY', h, WIDEN)); qx, qy = m('DIVIDE', m('SUBTRACT', x, cx), r), m('DIVIDE', m('SUBTRACT', y, cy), r); up = m('DIVIDE', m('LOGARITHM', r, math.e), .135)
++    # 1 the middle of the column at height h: straight up at first, then with the wind, never quite on its line; the bends travel up with the smoke
++    w = g.noise(g.xyz(seed, 0., m('MULTIPLY', m('SUBTRACT', h, time), .16)), 1., 2); ws = g.N.new('ShaderNodeSeparateColor'); g.link(w.outputs['Color'], ws.inputs[0]); amp = m('MULTIPLY', h, wander)
++    cx = m('ADD', m('MULTIPLY', m('DIVIDE', m('MULTIPLY', h, h), m('ADD', h, lift)), bend), m('MULTIPLY', m('SUBTRACT', ws.outputs[0], .5), amp)); cy = m('MULTIPLY', m('SUBTRACT', ws.outputs[1], .5), amp)
++    # 2 position measured in radii (qx, qy) and in radii climbed (up), so one noise pattern fits the thin foot and the wide top; it climbs evenly in this measure: slow at the foot, `rise` metres a second at 0.4 of the height, faster where the wind has it
++    r = m('ADD', hole, m('MULTIPLY', h, widen)); qx, qy = m('DIVIDE', m('SUBTRACT', x, cx), r), m('DIVIDE', m('SUBTRACT', y, cy), r); up = m('SUBTRACT', m('DIVIDE', m('LOGARITHM', r, math.e), .135), m('MULTIPLY', time, widen / .135 / (hole + widen * tall * .4)))
+     p = g.xyz(m('ADD', qx, seed), qy, up); big = g.noise(p, .62, 3, .55, .6).outputs[0]; fine = g.noise(p, 1.9, 6, .62, .9).outputs[0]
+     # 3 big swirls push the edge in and out, the fine ones are an eraser (chapter 8)
+@@ -54,15 +46,5 @@ def smoke(name, seed, tall, lift, density, scale):
+     body = m('MAXIMUM', m('SUBTRACT', g.ss(1., .10, d), m('MULTIPLY', m('MAXIMUM', m('SUBTRACT', fine, .36), 0.), 2.1)), 0.)
+     # 4 thinner as it widens, gone at the top
+-    thin = m('POWER', m('DIVIDE', HOLE, r), 1.05); fade = m('MULTIPLY', g.ss(tall*.98, tall*.35, h), g.ss(-.1, .12, z)); dens = m('MULTIPLY', m('MULTIPLY', body, m('MULTIPLY', thin, fade)), 12.5*density/scale)
+-    v = g.N.new('ShaderNodeVolumePrincipled'); v.inputs['Color'].default_value = (.90, .925, .96, 1); v.inputs['Anisotropy'].default_value = .25; v.inputs['Density Attribute'].default_value = ''; v.inputs['Emission Color'].default_value = (.78, .86, 1, 1)
+-    g.link(dens, v.inputs['Density']); g.link(m('MULTIPLY', dens, GLOW), v.inputs['Emission Strength']); g.link(v.outputs[0], g.N.new('ShaderNodeOutputMaterial').inputs['Volume']); return mat
+-
+-
+-def add(coll=None):
+-    coll = coll or bpy.context.scene.collection; out = []
+-    for i, s in enumerate(json.load(open(R+'/steam.json'))):
+-        sc, tall = s.get('scale', 1.), s.get('tall', 24.); X = (-2.5, 5+tall*.68); Y = (-tall*.25-1.4, tall*.25+1.4); Z = (-.15, tall)
+-        me = bpy.data.meshes.new(f'steam{i}'); me.from_pydata([(x, y, z) for x in X for y in Y for z in Z], [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]); me.update()
+-        o = bpy.data.objects.new(f'steam{i}', me); coll.objects.link(o); o.location = s['at']; o.rotation_euler = (0, 0, math.radians(s.get('turn', 0))); o.scale = (sc,)*3
+-        me.materials.append(smoke(f'steam{i}', i*13.7, tall, s.get('lift', 9.), s.get('density', 1.), sc)); out.append(o)
+-    return out
++    thin = m('POWER', m('DIVIDE', hole, r), 1.05); fade = m('MULTIPLY', g.ss(tall*.98, tall*.35, h), g.ss(-.1, .12, z)); dens = m('MULTIPLY', m('MULTIPLY', body, m('MULTIPLY', thin, fade)), 12.5*density/scale)
++    v = g.N.new('ShaderNodeVolumePrincipled'); v.inputs['Color'].default_value = (*color, 1); v.inputs['Anisotropy'].default_value = .25; v.inputs['Density Attribute'].default_value = ''; v.inputs['Emission Color'].default_value = (.78, .86, 1, 1)
++    g.link(dens, v.inputs['Density']); g.link(m('MULTIPLY', dens, glow), v.inputs['Emission Strength']); g.link(v.outputs[0], g.N.new('ShaderNodeOutputMaterial').inputs['Volume']); return mat
+diff --git a/source/assets/street.py b/citykit/assets/street.py
+similarity index 98%
+rename from source/assets/street.py
+rename to citykit/assets/street.py
+index 1ef4eb5..722882e 100644
+--- a/source/assets/street.py
++++ b/citykit/assets/street.py
+@@ -1,11 +1,8 @@
+-"""Ground, plaza and street furniture.
+-
+-build()            everything in collection('street') (trees and hedges live in assets/trees.py)
+-ground_z(x, y)     walking height at a plan position: road 0, sidewalk .15, plaza .15-.60 (use it to stand people / cars)
+-prop(kind)         cached mesh of one furniture item, base centre at origin: see PROPS at the bottom of this file
+-"""
++"""Street furniture (citykit: only the furniture of the film's street.py). prop(kind) = cached mesh, base centre at the origin, front +Y; PROPS lists the kinds."""
+ from functools import lru_cache
+-from lib.core import *
++from citykit.lib.core import *
+ 
++WALK = .15; UPPER = .45
++_FILM = r'''the part that builds the film's own street; left out of the kit, kept as text
+ WALK = .15; UPPER = .45; PATIO = .60
+ E = 1e-9
+@@ -508,4 +505,5 @@ def _stand(b, cx, cy, seed):
+     b.box((cx - .95, cy - l + .35, z), (cx + .95, cy + l - .35, z + .92), 'st_c_maroon', .03); b.box((cx - 1.05, cy - l + .25, z + .92), (cx + 1.05, cy + l - .25, z + .97), 'wood_plank', .01)
+     for _ in range(46): s = r.uniform(.10, .24); x, y = cx + r.uniform(-.85, .85), cy + r.uniform(-l + .5, l - .5); b.cbox((x, y, z + .97 + s / 2), (s * 1.4, s, s), str(r.choice(['st_c_red', 'st_c_white', 'st_c_yellow', 'st_c_green', 'st_c_brown', 'st_c_blue'])), .008, r.uniform(0, 90))
++'''
+ 
+ 
+@@ -532,10 +530,10 @@ def _head(b, x, y, z, n=3, lit=0, yaw=0):
+ 
+ 
+-def p_signal(b):
++def p_signal(b, lit=0):
+     """Mast arm along +X, heads facing +Y, street signs, walk signals."""
+     b.box((-.28, -.28, 0), (.28, .28, .05), 'metal_dark', .01); b.cyl((0, 0, .04), (0, 0, 1.1), .17, 'metal_galv_dirty', 8, .14); b.cyl((0, 0, 1), (0, 0, 6.6), .12, 'metal_galv_dirty', 8, .085); b.cyl((0, 0, 6.6), (0, 0, 6.72), .10, 'metal_galv', 8, .02)
+     b.tube([(0, 0, 5.2), (1.0, 0, 5.75), (6.8, 0, 6.0)], .052, 'metal_galv', 8, .6); b.beam((0, 0, 6.5), (4.2, 0, 5.9), .016, .016, 'metal_galv'); b.beam((0, 0, 6.5), (6.6, 0, 6.0), .014, .014, 'metal_galv')
+-    for x in (3.9, 6.6): b.beam((x, 0, 5.95), (x, .02, 5.5), .035, .035, 'metal_dark'); _head(b, x, .05, 5.25, 3, 0)
+-    _head(b, .05, .28, 3.5, 3, 0); b.beam((0, 0, 3.5), (.05, .2, 3.5), .05, .05, 'metal_dark')
++    for x in (3.9, 6.6): b.beam((x, 0, 5.95), (x, .02, 5.5), .035, .035, 'metal_dark'); _head(b, x, .05, 5.25, 3, lit)
++    _head(b, .05, .28, 3.5, 3, lit); b.beam((0, 0, 3.5), (.05, .2, 3.5), .05, .05, 'metal_dark')
+     for a, (x, y, w) in (((0), (1.55, 0, 0)), ((90), (0, -.0, 0))): m = T(x, y, 5.62 if a == 0 else 4.75) @ R(a); b.box((-.62, -.012, -.15), (.62, .012, .15), 'st_c_green', 0, m); [b.box((-.5 + i * .16, s * .014 - .003, -.07), (-.40 + i * .16, s * .014 + .003, .07), 'st_text', 0, m) for i in range(7) for s in (-1, 1)]
+     for yaw, x, y in ((-90, .26, 0), (0, 0, .26)):
+@@ -545,4 +543,7 @@ def p_signal(b):
+ 
+ 
++def p_signal_green(b): p_signal(b, 2)                                       # citykit: the same mast showing green
++
++
+ def p_ped(b):
+     b.cyl((0, 0, 0), (0, 0, .3), .12, 'metal_dark', 8, .08); b.cyl((0, 0, .2), (0, 0, 3.0), .055, 'metal_galv_dirty', 8)
+@@ -680,5 +681,5 @@ def p_treebox(b):
+     b.box((-.87, -.87, .40), (.87, .87, .50), 'soil')
+ def p_bollard(b): b.cyl((0, 0, 0), (0, 0, .95), .075, 'metal_alu', 12); b.cyl((0, 0, .95), (0, 0, 1.0), .075, 'metal_alu', 12, .03); b.cyl((0, 0, 0), (0, 0, .03), .12, 'metal_dark', 12); b.ring((0, 0, .78), .079, .07, .07, 'st_c_yellow', 12)
+-def p_cone(b): b.box((-.19, -.19, 0), (.19, .19, .035), 'st_c_black', .008); b.cyl((0, 0, .03), (0, 0, .72), .14, 'st_c_orange', 14, .028); [b.cyl((0, 0, z), (0, 0, z + .1), .1445 - .162 * z, 'st_c_white', 14, .1445 - .162 * (z + .1), False) for z in (.32, .50)]
++def p_cone(b): b.box((-.19, -.19, 0), (.19, .19, .035), 'st_c_black', .008); b.cyl((0, 0, .03), (0, 0, .72), .14, 'st_c_orange', 14, .028); [b.cyl((0, 0, z), (0, 0, z + .1), .1485 - .162 * z, 'st_c_white', 14, .1485 - .162 * (z + .1), False) for z in (.32, .50)]
+ def p_post(b):
+     b.box((-.025, -.012, 0), (.025, .012, 3.0), 'metal_galv')
+@@ -751,5 +752,5 @@ def prop(kind):
+     b = MB('prop_' + kind); PROPS[kind](b); return b.mesh('st_' + kind)
+ 
+-
++_FILM = r'''the part that builds the film's own street; left out of the kit, kept as text
+ def _furnish(c):
+     r = rng('furnish'); S_ = {}
+@@ -826,2 +827,3 @@ def build():
+     F2 = Flat('flat2'); _plaza(F2, p); F2.out(p); _kiosk(p); _stand(p, -45.25, -34.3, 's1'); _stand(p, -45.25, -44.3, 's2')
+     b.obj('street_kerbs', c); p.obj('plaza', c); _furnish(c)
++'''
+diff --git a/source/assets/trees.py b/citykit/assets/trees.py
+similarity index 85%
+rename from source/assets/trees.py
+rename to citykit/assets/trees.py
+index 685704a..e0f6ae7 100644
+--- a/source/assets/trees.py
++++ b/citykit/assets/trees.py
+@@ -1,5 +1,4 @@
+ """Street trees (4 variants, 5-9 m), small plaza trees, shrubs and the dense hedge.
+ 
+-build()                               everything in collection('trees')
+ plant(name, spots, coll, seed)        spots = [(x, y, z, variant 0..3, scale, yaw_deg)]   variants: 0 = 5.2 m, 1 = 6.3 m, 2 = 7.4 m, 3 = 8.8 m tall
+ hedge(name, shrubs, coll, seed)       shrubs = [(x, y, z, rx, ry, rz)] leaf-clad mounds, base centre
+@@ -7,12 +6,5 @@ Leaves are instanced clusters (about 14 folded leaves each) that flutter in the
+ """
+ from functools import lru_cache
+-from lib.core import *
+-
+-# trunk position on the plan, ground height, variant, scale, yaw
+-TREES = [(-13.8, -24.0, .15, 2, .95, 10), (-12.75, -18.8, .15, 1, 1.0, 140), (-15.9, -66.6, .15, 1, 1.0, 250), (-44.6, -29.0, .45, 0, .88, 40), (-35.6, 1.1, .15, 0, .92, 80)]
+-TREES += [(8.6, 12.0, .50, 0, .95, 200), (-13.3, 110, .15, 1, .95, 30), (-13.2, 124, .15, 2, .9, 100), (-13.4, 137.5, .15, 2, 1.0, 310), (-13.3, 152, .15, 1, 1.05, 220), (-13.4, 168, .15, 3, .85, 10),
+-          (-13.2, 185, .15, 2, 1.0, 60), (-13.4, 200, .15, 1, 1.0, 120), (9.6, 108, .15, 1, .9, 20), (9.7, 143, .15, 2, .9, 170), (9.6, 158, .15, 1, 1.0, 260), (9.7, 174, .15, 2, .95, 90), (9.6, 192, .15, 2, 1.0, 330),
+-          (-46.5, 100.5, .15, 1, .9, 45), (-60.0, 100.6, .15, 0, 1.0, 15), (-32.0, 100.6, .15, 1, .85, 75), (-74.0, 100.6, .15, 1, .9, 5), (-27.5, -84.0, .15, 1, .9, 15)]
+-
++from citykit.lib.core import *
+ 
+ # ---------------------------------------------------------------- leaves
+@@ -124,11 +116,2 @@ def hedge_bed(x0, x1, y0, y1, z, seed, pitch=.95, south=None):
+         pts.append((x, y, s)); out.append((x, y, z - .05, s, s * r.uniform(.85, 1.2), .30 + s * r.uniform(.75, 1.35)))
+     return out
+-
+-
+-def build():
+-    from assets.street import PED_POTS
+-    c = collection('trees'); plant('tree', TREES, c)
+-    bed = hedge_bed(-30.15, -25.75, -49.4, -16.6, 1.42, 'bed', south=lambda x: -50.3 + (x + 30.15) * .56)
+-    west = hedge_bed(-52.4, -49.55, -24.4, -15.6, 1.05, 'west', 1.0)
+-    pots = [(x, y, .45 + .57, .64, .64, .9) for x, y in ((-48.9, -44.4), (-48.9, -33.2))] + [(8.55, y, .62, .62, .62, .75) for y in (19.0, 22.4, 25.8, 29.2, 36, 39.4, 50.5, 53.9, 57.3)]
+-    hedge('hedge', bed + west + pots, c); hedge('hedge_ped', [(-59.4, y, .77, .62, .62, .75) for y in PED_POTS], c)      # planters of the pedestrian street, see street._furnish
+diff --git a/source/assets/vehicles.py b/citykit/assets/vehicles.py
+similarity index 97%
+rename from source/assets/vehicles.py
+rename to citykit/assets/vehicles.py
+index 2065dc6..1586a5b 100644
+--- a/source/assets/vehicles.py
++++ b/citykit/assets/vehicles.py
+@@ -10,6 +10,6 @@ lamps and trim are cut / laid onto that same analytic surface, so everything fol
+ import bpy, math, numpy as np
+ from types import SimpleNamespace as NS
+-from lib.core import *
+-from lib.core import _x
++from citykit.lib.core import *
++from citykit.lib.core import _x
+ hypot, pi = math.hypot, math.pi
+ 
+@@ -113,4 +113,5 @@ def face(x, y, z, d):
+     m = np.eye(4); m[:3, 0] = X; m[:3, 1] = Y; m[:3, 2] = np.cross(X, Y); m[:3, 3] = (x, y, z); return m
+ def plate(b, x, z, d, s):
++    s = 'CTY ' + '%03d' % (sum(map(ord, s)) % 10) if s else s                     # citykit: numbers no office gives out (000 to 009)
+     m = face(x, 0, z, d); b.box((-.155, -.08, -.004), (.155, .08, .006), 'veh_cream', 0, m); text(b, s, m @ T(0, 0, .009), .062, 'veh_navy', .95)
+ def wheel(r, w, style):
+@@ -289,5 +290,5 @@ def k_van(b, v):
+     else: b.cyl((-1.2, .0, 2.25), (-1.2, 0, 2.36), .17, 'veh_alu', 16, .15); b.cyl((-1.2, 0, 2.36), (-1.2, 0, 2.40), .21, 'veh_alu', 16, .06)
+     if v % 3 != 1:
+-        t, m = (('ROSETTI BAKERY', 'veh_red'), None, ('NORTHLINE COURIER', 'veh_blue'))[v % 3]
++        t, m = (('BAKERY', 'veh_red'), None, ('DELIVERY', 'veh_blue'))[v % 3]
+         for s, d in ((1, 'L'), (-1, 'R')): q = at(Gp, -1.5, .5); text(b, t, face(-1.1, s * (q[1] + .035), q[2], d) @ R(-4, 'x'), .20, m, 1.0, .025); patch(b, P, -2.5, .6, .80, .92, .006, m, 20, 1, s)
+ 
+@@ -322,5 +323,5 @@ def k_box(b, v):
+     """box truck 7.6 m. variants: art / plain / reefer"""
+     x0, x1 = -3.8, 1.35; W = 1.20; zf, zt = 1.02, 3.35; truck_cab(b, 2.25, v); big_box(b, x0, x1, W, zf, zt, 'veh_white', 'veh_roofwhite'); truck_tail(b, x0, W, zf, -2.15); b.box((x0, -.5, .7), (2.6, .5, .95), 'veh_under')
+-    t, sub, m, m2 = (('BIG ORCHARD', 'FRESH PRODUCE DAILY', 'veh_green', 'veh_yellow'), ('HUDLOW', 'MOVING + STORAGE', 'veh_blue', 'veh_red'), ('COLDHAUL', 'FROZEN FOODS', 'veh_navy', 'veh_blue'))[v % 3]
++    t, sub, m, m2 = (('PRODUCE', 'FRUIT + VEGETABLES', 'veh_green', 'veh_yellow'), ('MOVING', 'LOCAL + LONG DISTANCE', 'veh_blue', 'veh_red'), ('FROZEN', 'KEEP COLD', 'veh_navy', 'veh_blue'))[v % 3]
+     for s, d in ((1, 'L'), (-1, 'R')):
+         y = s * (W + .010); q = [(x0 + .1, y, 1.15), (x1 - .1, y, 1.15), (x1 - .1, y, 1.55), (x0 + .1, y, 1.40)]; b.quad(*(q if s < 0 else q[::-1]), m); q = [(x0 + .1, y, 1.47), (x1 - .1, y, 1.62), (x1 - .1, y, 1.70), (x0 + .1, y, 1.55)]; b.quad(*(q if s < 0 else q[::-1]), m2)
+@@ -333,5 +334,5 @@ def k_cargo(b, v):
+     for s, d in ((1, 'L'), (-1, 'R')):
+         for x in np.arange(x0 + .25, x1 - .1, .30): b.box((x - .05, s * W, zf + .1), (x + .05, s * (W + .028), zt - .10), 'veh_orange', .008)
+-        b.box((x0 + 2.0, s * W, 2.0), (x0 + 6.5, s * (W + .034), 2.85), 'veh_orange'); text(b, 'MERIDIAN', face(-1.25, s * (W + .040), 2.50, d), .46, 'veh_cream', 1, .03); text(b, 'ROAD + RAIL', face(-1.25, s * (W + .040), 2.16, d), .16, 'veh_cream')
++        b.box((x0 + 2.0, s * W, 2.0), (x0 + 6.5, s * (W + .034), 2.85), 'veh_orange'); text(b, 'FREIGHT', face(-1.25, s * (W + .040), 2.50, d), .46, 'veh_cream', 1, .03); text(b, 'ROAD + RAIL', face(-1.25, s * (W + .040), 2.16, d), .16, 'veh_cream')
+ def coach(b, x0, x1, W, zt, r, win, wz, mats, doors=(), axles=(), arch=.56, fw=(1.15, 2.75), rw=(1.75, 2.6), zsill=.34, crown=.05, rnd=.5):
+     """bus shell. win [(x0,x1)] side window bays, wz (z0,z1)"""
+@@ -376,5 +377,5 @@ def k_bus(b, v):
+     for x in (-5.75, -3.0, -1.55, .85, 2.0, 4.2, 5.6): b.box((x - .012, -1.02, zt + .012), (x + .012, 1.02, zt + .052), 'veh_roofwhite', .004)
+     text(b, '%d' % (4821 + 37 * v), face(3.1, 0, z + .159, 'T'), .46, 'veh_navy', 1.0, .03)
+-    b.box((x1 + .05, -.85, 2.60), (x1 + .165, .85, 2.90), 'veh_black', .02); text(b, 'M%d  UPTOWN' % (20 + v), face(x1 + .172, 0, 2.75, 'F'), .17, 'veh_screen'); text(b, 'M%d' % (20 + v), face(x0 - .075, .65, 2.72, 'B'), .16, 'veh_screen')
++    b.box((x1 + .05, -.85, 2.60), (x1 + .165, .85, 2.90), 'veh_black', .02); text(b, '%d  DOWNTOWN' % (7 + 5 * v), face(x1 + .172, 0, 2.75, 'F'), .17, 'veh_screen'); text(b, '%d' % (7 + 5 * v), face(x0 - .075, .65, 2.72, 'B'), .16, 'veh_screen')
+     b.box((x0 - .06, -.95, .72), (x0 - .02, .95, 1.50), 'veh_trim', .01); [b.box((x0 - .068, -.9, z_), (x0 - .055, .9, z_ + .035), 'veh_black') for z_ in np.arange(.78, 1.46, .075)]
+     for s in (1, -1):
+@@ -386,6 +387,4 @@ def k_bus(b, v):
+             if not (y < 0 and -.75 < x < .9) and r.random() < .93: seat(b, x, y, .82 + .30 * (x < -3), 'veh_blue', .42, False); (r.random() < .5) and person(b, x, y, .86 + .30 * (x < -3), r.choice(['veh_cloth_a', 'veh_cloth_b', 'veh_cloth_c', 'veh_denim']), False)
+     person(b, 5.35, .65, .95, 'veh_navy')
+-    q = ('veh_navy', 'veh_red')[v % 2]
+-    for s, d in ((1, 'L'), (-1, 'R')): a = (-1.9, 1.6) if s > 0 else (1.0, 3.0); y = s * 1.283; p = [(a[0], y, .62), (a[1], y, .62), (a[1], y, 1.18), (a[0], y, 1.18)]; b.quad(*(p if s < 0 else p[::-1]), q); text(b, 'SUPERDRIP', face(sum(a) / 2, y + s * .006, .95, d), .20, 'veh_white'); text(b, 'WAKE UP LOUD', face(sum(a) / 2, y + s * .006, .75, d), .09, 'veh_cream')
+ def k_school(b, v):
+     """11.4 m conventional-nose school-type bus"""
+@@ -405,5 +404,5 @@ def k_school(b, v):
+         b.cyl((5.60, s * .62, 1.0), (5.82, s * .62, 1.0), .115, 'veh_chrome', 16); b.cyl((5.80, s * .62, 1.0), (5.835, s * .62, 1.0), .085, 'veh_head', 14); b.box((5.5, s * .80, .92), (5.66, s * .92, 1.06), 'veh_ind_l' if s > 0 else 'veh_ind_r', .02); b.tube([(5.35, s * .82, 1.45), (5.75, s * 1.02, 1.85)], .014, 'veh_trim', 6); ell(b, (5.80, s * 1.05, 1.88), (.07, .12, .16), 'veh_trim'); b.tube([(3.7, s * 1.18, 2.5), (3.95, s * 1.45, 2.45)], .02, 'veh_trim', 6); b.box((3.90, s * 1.36, 1.85), (3.98, s * 1.56, 2.50), 'veh_trim', .03)
+         b.box((x0 - .05, s * .92, 1.50), (x0 + .02, s * 1.10, 1.66), 'veh_tail', .02); b.box((x0 - .05, s * .92, 1.28), (x0 + .02, s * 1.10, 1.42), 'veh_ind_l' if s > 0 else 'veh_ind_r', .02); b.box((-3.1 - .62, s * .62, .15), (-3.1 - .60, s * 1.15, .7), 'veh_tyre')
+-        for d, t in (('L' if s > 0 else 'R', 'WESTHAVEN COACH LINES'),): text(b, t, face(-1.2, s * 1.245, 1.40, d), .15, 'veh_gap')
++        for d, t in (('L' if s > 0 else 'R', 'CITY PUBLIC SCHOOLS'),): text(b, t, face(-1.2, s * 1.245, 1.40, d), .15, 'veh_gap')
+     b.box((5.70, -1.08, .48), (5.93, 1.08, .74), 'veh_trim', .05); b.box((x0 - .16, -1.18, .50), (x0, 1.18, .74), 'veh_trim', .04); b.box((x0 - .065, -.38, .80), (x0 - .04, .38, 2.45), 'veh_paint', .01); b.box((x0 - .075, -.30, 1.72), (x0 - .06, .30, 2.36), 'veh_black', .01); plate(b, x0 - .08, 1.05, 'B', 'B%d 88' % (204 + v))
+     for x in np.arange(-5.0, 2.0, .74):
+@@ -466,7 +465,7 @@ def make(kind, variant=0):
+ def _obj(name, data, coll, parent=None, loc=(0, 0, 0), rot=(0, 0, 0)):
+     o = bpy.data.objects.new(name, data); coll.objects.link(o); o.parent = parent; o.location = loc; o.rotation_mode = 'XYZ'; o.rotation_euler = rot; return o
+-def rig(kind, coll, name, color=(.7, .7, .7), variant=0, metal=0., dirt=.4, steer=0.):
++def rig(kind, coll, name, color=(.7, .7, .7), variant=0, metal=0., dirt=.4, steer=0., lamps=1.):
+     """root empty (animate location + rotation z) > body (animate pitch y / roll x), fl, fr (z = steer, y = spin), rear (y = spin)"""
+-    d = make(kind, variant); root = _obj(name, None, coll); root.empty_display_size = .2; body = _obj(name + '_body', d.body, coll, root); body.color = (*color, 0); body['metal'] = float(metal); body['dirt'] = float(dirt); o = dict(root=root, body=body, d=d, fl=None, fr=None, rear=None)
++    d = make(kind, variant); root = _obj(name, None, coll); root.empty_display_size = .2; body = _obj(name + '_body', d.body, coll, root); body.color = (*color, 0); body['metal'] = float(metal); body['dirt'] = float(dirt); body['lamps'] = float(lamps); o = dict(root=root, body=body, d=d, fl=None, fr=None, rear=None)
+     if d.wheel: a = math.radians(steer); o['fl'] = _obj(name + '_fl', d.wheel, coll, root, (d.axF, d.track, d.r), (0, 0, a)); o['fr'] = _obj(name + '_fr', d.wheel, coll, root, (d.axF, -d.track, d.r), (0, 0, a + pi)); o['rear'] = _obj(name + '_rear', d.axle, coll, root, (d.axR, 0, d.r))
+     return o
+diff --git a/source/lib/__init__.py b/citykit/lib/__init__.py
+similarity index 100%
+rename from source/lib/__init__.py
+rename to citykit/lib/__init__.py
+diff --git a/source/lib/core.py b/citykit/lib/core.py
+similarity index 93%
+rename from source/lib/core.py
+rename to citykit/lib/core.py
+index 2d72a74..beddeda 100644
+--- a/source/lib/core.py
++++ b/citykit/lib/core.py
+@@ -1,6 +1,8 @@
+ """Core toolkit: fast numpy mesh builder, instancing, material lookup. 1 unit = 1 metre, +Y = up the avenue, +Z = up."""
+-import bpy, math, zlib, numpy as np
++import bpy, math, os, zlib, numpy as np
+ from mathutils import Matrix, Vector
+-ROOT = __file__.rsplit('/lib/', 1)[0]
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))      # citykit: works with Windows paths too
++PRE = 'ck_'                               # citykit: our material names start with this, so a scene's own 'asphalt' is never touched
++STUBS = []                                # citykit: names that fell back to the grey stand-in, for the test
+ 
+ def rng(seed): return np.random.default_rng(zlib.crc32(str(seed).encode()))
+@@ -9,14 +11,14 @@ def rng(seed): return np.random.default_rng(zlib.crc32(str(seed).encode()))
+ def mat(name):
+     """Material by name. lib/materials.py owns the real shaders; unknown names get a grey stub so modules never crash."""
+-    m = bpy.data.materials.get(name)
++    m = bpy.data.materials.get(PRE + name)
+     if m: return m
+     try:
+-        from lib import materials
++        from citykit.lib import materials
+         m = materials.make(name)
+     except Exception as e:
+         m = None; print(f'[mat] {name}: {type(e).__name__}: {e}')
+     if m is None:
+-        print(f'[mat] STUB {name}')
+-        m = bpy.data.materials.new(name); m.use_nodes = True
++        print(f'[mat] STUB {name}'); STUBS.append(name)
++        m = bpy.data.materials.new(PRE + name); m.use_nodes = True
+         c = rng(name).random(3) * .25 + .3
+         next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (*c, 1)
+@@ -173,5 +175,8 @@ class MB:
+         me.uv_layers.new(name='UVMap').data.foreach_set('uv', np.vstack(uvs).astype(np.float32).ravel())
+         me.attributes.new('rnd', 'FLOAT', 'FACE').data.foreach_set('value', np.concatenate(rn).astype(np.float32))
+-        me.validate(); me.update(); return me
++        me.validate(); me.update()
++        if any(k in slots for k in ('glass_window', 'glass_curtain', 'glass_tower', 'glass_skylight')):       # citykit: panes are measured here, not in a render handler
++            from citykit.lib.mats.base import tag_panes; tag_panes(me)
++        return me
+     def obj(self, name, coll=None, matrix=None):
+         o = bpy.data.objects.new(name, self.mesh(name)); (coll or bpy.context.scene.collection).objects.link(o)
+@@ -222,4 +227,10 @@ def place(source, matrix, coll, name=None):
+     coll.objects.link(o); o.matrix_world = Matrix(np.asarray(matrix).tolist()); return o
+ 
++def free_name(name):
++    """citykit: a name whose library collection does not exist yet, so two crowds or two woods never share one list of shapes"""
++    n, k = name, 1
++    while bpy.data.collections.get('_lib_' + n): k += 1; n = f'{name}_{k}'
++    return n
++
+ def instances(name, sources, mats, coll, which=None):
+     """Thousands of instances through one geometry-nodes object. sources = list of meshes; mats = [n,4,4]; which = source index per copy."""
+@@ -227,5 +238,5 @@ def instances(name, sources, mats, coll, which=None):
+     if n == 0: return None
+     which = rng(name).integers(0, len(sources), n) if which is None else np.asarray(which, int)
+-    lib = collection('_lib_'+name, hide=True)
++    name = free_name(name); lib = collection('_lib_'+name, hide=True)
+     for i, m in enumerate(sources):
+         o = bpy.data.objects.new(f'{name}_{i:03d}', m); lib.objects.link(o)
+diff --git a/source/lib/materials.py b/citykit/lib/materials.py
+similarity index 77%
+rename from source/lib/materials.py
+rename to citykit/lib/materials.py
+index 071b8d3..121e8f5 100644
+--- a/source/lib/materials.py
++++ b/citykit/lib/materials.py
+@@ -11,10 +11,10 @@ def make(name):
+     if not _loaded:
+         _loaded = True
+-        from lib import mats
++        from citykit.lib import mats
+         for m in pkgutil.iter_modules(mats.__path__):
+-            try: importlib.import_module('lib.mats.' + m.name)
++            try: importlib.import_module('citykit.lib.mats.' + m.name)
+             except Exception as e: print(f'[mats] {m.name} failed: {type(e).__name__}: {e}')
+     fn = REG.get(name)
+     if fn is None: return None
+     m = fn(name) if fn.__code__.co_argcount else fn()
+-    m.name = name; return m
++    m.name = 'ck_' + name; return m          # citykit: prefix, see core.PRE
+diff --git a/source/lib/mats/__init__.py b/citykit/lib/mats/__init__.py
+similarity index 100%
+rename from source/lib/mats/__init__.py
+rename to citykit/lib/mats/__init__.py
+diff --git a/source/lib/mats/base.py b/citykit/lib/mats/base.py
+similarity index 98%
+rename from source/lib/mats/base.py
+rename to citykit/lib/mats/base.py
+index 6a56e8b..5dfdcff 100644
+--- a/source/lib/mats/base.py
++++ b/citykit/lib/mats/base.py
+@@ -13,7 +13,7 @@ import os
+ import bpy
+ import numpy as np
+-from lib.core import ROOT
+-from lib.materials import material
+-from lib.textures import TILE
++from citykit.lib.core import ROOT
++from citykit.lib.materials import material
++from citykit.lib.textures import TILE
+ 
+ # ================================================================== node DSL
+@@ -148,7 +148,7 @@ class G:
+ 
+ def image(name):
+-    i = bpy.data.images.get('tex_' + name)
++    i = bpy.data.images.get('ck_tex_' + name)
+     if i is None:
+-        i = bpy.data.images.load(os.path.join(ROOT, 'textures', name + '.png')); i.name = 'tex_' + name; i.colorspace_settings.name = 'Non-Color'
++        i = bpy.data.images.load(os.path.join(ROOT, 'textures', name + '.png')); i.name = 'ck_tex_' + name; i.colorspace_settings.name = 'Non-Color'
+     return i
+ 
+@@ -354,6 +354,6 @@ def interior(name):
+ # ================================================================== ground
+ def lanes(g):
+-    """World-anchored wheel paths (avenue along y, cross streets along x). Returns (wheel path 0..1, oil strip 0..1)."""
+-    x, y, z = g.P; cross = ((y + 5.6).abs() < 5.4).max((y - 85).abs() < 13.0); t = g.fmix((x + 12.0) / 3.14, (y + 10.6) / 3.33, cross); c = (t.frac() - .5).abs()
++    """Wheel paths. Returns (wheel path 0..1, oil strip 0..1); 0 on ground without a 'lane' map."""
++    t = g.sep(g.node('ShaderNodeUVMap', uv_map='lane').outputs[0])[0]; c = (t.frac() - .5).abs()          # citykit: lanes come from the road's own 'lane' map (u = lane number), not from the place of the film's avenue
+     n = g.grime(9.0)[0] * .10; return 1 - ((c - .245 + n - .05).abs()).ss(.05, .16), (1 - (c + n * .6 - .03).ss(.01, .10))
+ @material('asphalt', 'asphalt_patch')
+@@ -384,8 +384,8 @@ def pavers(name):
+ 
+ # ================================================================== pane tagging
+-def tag_panes(*_):
++def tag_panes(*only):
+     """Corner attribute 'pane' on every mesh that uses glass: R = hash*63 (integer) + u01, G = v01, B = width m, A = height m."""
+-    for me in bpy.data.meshes:
+-        ids = [i for i, m in enumerate(me.materials) if m and m.name in GLASS]
++    for me in only or bpy.data.meshes:
++        ids = [i for i, m in enumerate(me.materials) if m and m.name.removeprefix('ck_') in GLASS]
+         if not ids or 'pane' in me.attributes or not len(me.polygons): continue
+         np_, nl = len(me.polygons), len(me.loops); mi = np.empty(np_, np.int32); st = np.empty(np_, np.int32); N = np.empty(np_*3, np.float32); co = np.empty(len(me.vertices)*3, np.float32); lv = np.empty(nl, np.int32)
+@@ -397,3 +397,2 @@ def tag_panes(*_):
+         out[:, 0] = k[pid] + .01 + .98 * (u - u0[pid]) / w[pid]; out[:, 1] = (v - v0[pid]) / h[pid]; out[:, 2] = w[pid]; out[:, 3] = h[pid]; out[~np.isin(mi, ids)[pid]] = 0
+         me.attributes.new('pane', 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', out.ravel())
+-if not any(getattr(h, '__name__', '') == 'tag_panes' for h in bpy.app.handlers.render_init): bpy.app.handlers.render_init.append(tag_panes)
+diff --git a/source/lib/mats/backdrop.py b/citykit/lib/mats/building.py
+similarity index 85%
+rename from source/lib/mats/backdrop.py
+rename to citykit/lib/mats/building.py
+index db7e208..9a78efd 100644
+--- a/source/lib/mats/backdrop.py
++++ b/citykit/lib/mats/building.py
+@@ -1,5 +1,5 @@
+-"""Shaders used only by assets/backdrop.py (blinds behind glass, lit rooms, zinc roofs, shop displays, awnings, signs)."""
++"""Shaders used only by assets/building.py (blinds behind glass, lit rooms, zinc roofs, shop displays, awnings, signs)."""
+ import bpy
+-from lib.materials import material
++from citykit.lib.materials import material
+ 
+ 
+@@ -127,14 +127,17 @@ def lit_cool():
+ @material('bd_shop')
+ def shop():
+-    """Shop window: warm interior with shelves and dark goods, a few coloured items, all behind glass."""
++    """Shop window by day (citykit's own; the original glowed like a mosaic of brown shapes): dark inside, the goods on the sill catch a little daylight,
++    a few small lamps hang further back, the sky lies on the glass."""
+     m, N, L, p = _new('bd_shop')
+     r = _rand(N, L); u, v, uv = _uv(N, L); q = _room(N, L, r, uv, 2.4)
+-    tone = _ramp(N, L, q, [(.2, (.012, .010, .010)), (.42, (.07, .045, .03)), (.6, (.30, .20, .12)), (.74, (.62, .48, .33)), (.9, (.95, .85, .68))])
++    goods = _ramp(N, L, q, [(.2, (.010, .009, .008)), (.45, (.040, .031, .024)), (.7, (.115, .090, .066)), (.9, (.22, .19, .155))])
+     t = N.new('ShaderNodeTexVoronoi'); t.distance = 'CHEBYCHEV'; t.inputs['Scale'].default_value = 4.2; L(uv, t.inputs['Vector'])
+-    h = N.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .55; h.inputs['Value'].default_value = 1.3; L(t.outputs['Color'], h.inputs['Color'])
+-    c = _mul(N, L, tone, h.outputs[0], .45)
+-    L(c, p.inputs['Base Color']); L(c, p.inputs['Emission Color'])
+-    L(_math(N, L, 'MULTIPLY', _math(N, L, 'ADD', r, .1), 1.1), p.inputs['Emission Strength'])
+-    p.inputs['Roughness'].default_value = .6; _glazed(p); return m
++    h = N.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .45; h.inputs['Value'].default_value = 1.4; L(t.outputs['Color'], h.inputs['Color'])
++    low = _ramp(N, L, _math(N, L, 'DIVIDE', v, 3.0), [(.17, (1, 1, 1)), (.30, (.62,) * 3), (.44, (.13,) * 3), (1, (.07,) * 3)])                  # daylight reaches the sill, not the back of the shop (v = metres above the pavement)
++    c = _mul(N, L, _mul(N, L, goods, h.outputs[0], .35), low); L(c, p.inputs['Base Color'])
++    x = _math(N, L, 'DIVIDE', _math(N, L, 'SUBTRACT', _math(N, L, 'FRACT', _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', u, .85), _math(N, L, 'MULTIPLY', r, 7.0)), 0), .5), .85); y = _math(N, L, 'SUBTRACT', v, _math(N, L, 'ADD', 1.98, _math(N, L, 'MULTIPLY', r, .3)))
++    d = _math(N, L, 'SQRT', _math(N, L, 'ADD', _math(N, L, 'MULTIPLY', x, x), _math(N, L, 'MULTIPLY', y, y)), 0); lamp = _math(N, L, 'MULTIPLY', _math(N, L, 'LESS_THAN', d, .045), _math(N, L, 'GREATER_THAN', r, .35)); halo = _math(N, L, 'MULTIPLY', _math(N, L, 'EXPONENT', _math(N, L, 'MULTIPLY', d, -7.0), 0), .10)
++    p.inputs['Emission Color'].default_value = (1, .76, .48, 1); L(_math(N, L, 'ADD', _math(N, L, 'MULTIPLY', lamp, 3.0), halo), p.inputs['Emission Strength'])
++    p.inputs['Roughness'].default_value = .6; _glazed(p); p.inputs['Coat IOR'].default_value = 1.85; return m                                      # both faces of the pane together
+ 
+ 
+@@ -200,5 +203,5 @@ def ghost():
+ def _tinted(src, name, mul):
+     """A base-library brick with a colour multiply in front of its Principled: same courses, different clay."""
+-    from lib import materials
++    from citykit.lib import materials
+     fn = materials.REG[src]; m = fn(src) if fn.__code__.co_argcount else fn(); t = m.node_tree; p = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); s = p.inputs['Base Color']
+     n = t.nodes.new('ShaderNodeMix'); n.data_type = 'RGBA'; n.blend_type = 'MULTIPLY'; i = [q for q in n.inputs if q.enabled]; i[0].default_value = 1; i[2].default_value = (*mul, 1)
+diff --git a/source/lib/mats/kit_roof.py b/citykit/lib/mats/kit_roof.py
+similarity index 98%
+rename from source/lib/mats/kit_roof.py
+rename to citykit/lib/mats/kit_roof.py
+index 56f473e..0b80962 100644
+--- a/source/lib/mats/kit_roof.py
++++ b/citykit/lib/mats/kit_roof.py
+@@ -1,6 +1,6 @@
+ """Shaders that only the roof kit uses: radome plastic, pipe insulation, tarps, cardboard, leaves, paper, puddles, stains."""
+ import bpy
+-from lib import materials
+-from lib.materials import material
++from citykit.lib import materials
++from citykit.lib.materials import material
+ 
+ 
+@@ -176,5 +176,5 @@ def stain():
+ def _tinted(src, gain, sat=1., streak=.7):
+     """Copy of a base material with its final base colour graded and rain-streaked (keeps every texture and bump of the original)."""
+-    m0 = bpy.data.materials.get(src) or materials.make(src)
++    m0 = bpy.data.materials.get('ck_' + src) or materials.make(src)
+     if m0 is None:
+         return None
+diff --git a/source/lib/mats/people.py b/citykit/lib/mats/people.py
+similarity index 98%
+rename from source/lib/mats/people.py
+rename to citykit/lib/mats/people.py
+index 3deafb4..8d97861 100644
+--- a/source/lib/mats/people.py
++++ b/citykit/lib/mats/people.py
+@@ -2,6 +2,6 @@
+ Colours are per INSTANCE: the crowd point cloud carries colour attributes c_out c_in c_bot c_shoe c_hair c_skin c_acc, read here
+ through the instancer, so one mesh library gives a thousand differently dressed people."""
+-from lib.materials import material
+-from lib.mats.base import G, F
++from citykit.lib.materials import material
++from citykit.lib.mats.base import G, F
+ 
+ 
+diff --git a/source/lib/mats/street.py b/citykit/lib/mats/street.py
+similarity index 99%
+rename from source/lib/mats/street.py
+rename to citykit/lib/mats/street.py
+index 69c28ab..4b4631a 100644
+--- a/source/lib/mats/street.py
++++ b/citykit/lib/mats/street.py
+@@ -1,5 +1,5 @@
+ """Street, plaza and tree shaders. World coordinates drive all wear, because every ground mesh sits at identity."""
+ import bpy
+-from lib.materials import material
++from citykit.lib.materials import material
+ 
+ 
+diff --git a/source/lib/mats/vehicles.py b/citykit/lib/mats/vehicles.py
+similarity index 89%
+rename from source/lib/mats/vehicles.py
+rename to citykit/lib/mats/vehicles.py
+index 301072e..f26de58 100644
+--- a/source/lib/mats/vehicles.py
++++ b/citykit/lib/mats/vehicles.py
+@@ -1,6 +1,6 @@
+ """Vehicle shaders. Car paint reads the colour of the OBJECT (o.color rgb); o.color alpha = brake light 0..1 (animated);
+ custom properties o['metal'] (0..1 flake), o['dirt'] (0..1). o.pass_index: 1 = left indicator lit, 2 = right, 3 = both (animated)."""
+-from lib.materials import material
+-from lib.mats.base import G, F
++from citykit.lib.materials import material
++from citykit.lib.mats.base import G, F
+ 
+ def _obj(g, name, out='Fac'):
+@@ -54,11 +54,11 @@ def lamp(name, base, emit, fn, ro=.12):
+ def _brake(g): return F(g, _info(g).outputs['Alpha'])
+ def _idx(g, k): i = F(g, _info(g).outputs['Object Index']); return ((i - k).abs() < .5).max((i - 3).abs() < .5)
+-lamp('veh_lens', (.50, .52, .55), (.8, .9, 1), lambda g: 0.0)
+-lamp('veh_head', (.8, .8, .8), (1.0, .93, .82), lambda g: 7.0)
+-lamp('veh_tail', (.30, .006, .006), (1.0, .020, .010), lambda g: _brake(g) * 8.0 + .22)          # tail light, flares when braking
++lamp('veh_lens', (.15, .16, .175), (.8, .9, 1), lambda g: 0.0, .08)            # citykit: darker (was .50, .52, .55), in full sun the lamp glass looked like patches of white paper
++lamp('veh_head', (.8, .8, .8), (1.0, .93, .82), lambda g: _obj(g, 'lamps') * 7.0)                    # citykit: custom property 'lamps' of the body, 0 = parked, 1 = driving
++lamp('veh_tail', (.30, .006, .006), (1.0, .020, .010), lambda g: _brake(g) * 8.0 + _obj(g, 'lamps') * .22)          # tail light, flares when braking
+ lamp('veh_stop', (.22, .006, .006), (1.0, .020, .010), lambda g: _brake(g) * 9.0)                # centre stop lamp only
+ lamp('veh_ind_l', (.50, .16, .01), (1.0, .33, .02), lambda g: _idx(g, 1) * 14.0)
+ lamp('veh_ind_r', (.50, .16, .01), (1.0, .33, .02), lambda g: _idx(g, 2) * 14.0)
+-lamp('veh_marker', (.50, .16, .01), (1.0, .36, .03), lambda g: .8)
++lamp('veh_marker', (.50, .16, .01), (1.0, .36, .03), lambda g: _obj(g, 'lamps') * .8)
+ lamp('veh_taxi_lit', (.80, .78, .70), (1.0, .86, .55), lambda g: 2.4)
+ lamp('veh_taxi_off', (.72, .70, .64), (1.0, .86, .55), lambda g: 0.0)
+@@ -67,3 +67,3 @@ lamp('veh_dash', (.02, .02, .02), (.35, .55, 1.0), lambda g: .5)
+ lamp('veh_police_r', (.45, .01, .01), (1, .03, .02), lambda g: .4)
+ lamp('veh_police_b', (.01, .04, .45), (.03, .15, 1), lambda g: .4)
+-lamp('veh_cabin', (.75, .78, .78), (.95, 1.0, .96), lambda g: 1.6)                               # bus interior light strips
++lamp('veh_cabin', (.75, .78, .78), (.95, 1.0, .96), lambda g: _obj(g, 'lamps') * 1.6)             # bus interior light strips
+diff --git a/examples/village/lib/mats/winter.py b/citykit/lib/mats/winter.py
+similarity index 98%
+rename from examples/village/lib/mats/winter.py
+rename to citykit/lib/mats/winter.py
+index c3e58e1..612b213 100644
+--- a/examples/village/lib/mats/winter.py
++++ b/citykit/lib/mats/winter.py
+@@ -1,5 +1,5 @@
+ """Snow, winter forest, old timber, lit windows. Materials the city kit does not have."""
+-from lib.materials import material
+-from lib.mats.base import G, F
++from citykit.lib.materials import material
++from citykit.lib.mats.base import G, F
+ 
+ 
+diff --git a/source/lib/textures.py b/citykit/lib/textures.py
+similarity index 97%
+rename from source/lib/textures.py
+rename to citykit/lib/textures.py
+index dc140fd..b4970e9 100644
+--- a/source/lib/textures.py
++++ b/citykit/lib/textures.py
+@@ -1,4 +1,4 @@
+ """Seamless, channel-packed, NON-COLOUR texture maps used by lib/mats/base.py. Pure numpy/scipy, deterministic.
+-Run:  python3 lib/textures.py [name ...]     -> textures/<name>.png
++Run:  python citykit/lib/textures.py [name ...]     -> textures/<name>.png (8 minutes with 4 threads, 240 MB)
+ Every map is one RGB PNG: R = tone, G = height (for bump), B = mask. Colours are built in the shaders, so all bricks share one image.
+ name       px    tile    R                       G                   B
+@@ -19,5 +19,5 @@ streaks    2048  8x16 m  dark run-off            rust run-off        fine drips
+ grime      2048  any     large blotches          mid stains          fine grit
+ """
+-import os, subprocess, sys, zlib
++import os, sys, zlib
+ import numpy as np
+ try:
+@@ -58,5 +58,5 @@ def cells(n, pts, seed, wob=0, wf=24):
+     t = cKDTree(np.mod(g, 1 - 1e-9), boxsize=1.0); y, x = np.meshgrid((np.arange(n) + .5) / n, (np.arange(n) + .5) / n, indexing='ij')
+     if wob: x = x + fbm(n, (seed, 'wx'), 1.6, wf) * wob / pts; y = y + fbm(n, (seed, 'wy'), 1.6, wf) * wob / pts
+-    d, i = t.query(np.mod(np.stack([x, y], -1).reshape(-1, 2), 1 - 1e-9), k=2, workers=-1)
++    d, i = t.query(np.mod(np.stack([x, y], -1).reshape(-1, 2), 1 - 1e-9), k=2, workers=4)
+     return (d[:, 0] * pts).reshape(n, n).astype(F32), (d[:, 1] * pts).reshape(n, n).astype(F32), i[:, 0].reshape(n, n)
+ def splat(n, xy, w, sig):
+@@ -89,6 +89,8 @@ def save(name, R, G, B):
+     a = (np.clip(np.stack([np.broadcast_to(k, R.shape) for k in (R, G, B)], -1), 0, 1) * 255 + .5).astype(np.uint8)[::-1]   # row 0 = v 0
+     os.makedirs(OUT, exist_ok=True); h, w = a.shape[:2]; p = os.path.join(OUT, name + '.png')
+-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-i', '-', '-frames:v', '1',
+-                    '-compression_level', '3', p + '.tmp.png'], input=a.tobytes(), check=True); os.replace(p + '.tmp.png', p)
++    import cv2                                                       # citykit: OpenCV writes the file (the original piped it through ffmpeg)
++    ok, b = cv2.imencode('.png', a[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 3]); assert ok
++    with open(p + '.tmp', 'wb') as f: f.write(b.tobytes())
++    os.replace(p + '.tmp', p)
+     print(f'{name}: {w}px  mean R {R.mean():.3f} G {np.mean(G):.3f} B {np.mean(B):.3f}  {os.path.getsize(p)/1e6:.1f} MB', flush=True)
+ 
+diff --git a/citykit/village/__init__.py b/citykit/village/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/examples/village/assets/church.py b/citykit/village/church.py
+similarity index 81%
+rename from examples/village/assets/church.py
+rename to citykit/village/church.py
+index 49e87c9..f6ed7f4 100644
+--- a/examples/village/assets/church.py
++++ b/citykit/village/church.py
+@@ -1,6 +1,7 @@
+ """The village church: plastered nave under deep snow, a square tower with belfry openings and clock, a tall shingled spire with snow on its weather side."""
+-from lib.core import *
+-from lib import valley as V
+-from assets import houses as Q
++from functools import lru_cache
++from citykit.lib.core import *
++from citykit.village import valley as V
++from citykit.village import houses as Q
+ 
+ 
+@@ -18,6 +19,7 @@ def arch(b, m, w, h, d=.28, seg=9, mat='win', frame='limestone'):
+ 
+ 
+-def build():
+-    c = collection('church'); x, y, Lh, yaw = V.CHURCH; z = min(V.H(x+a, y+q) for a in (-8, 0, 8) for q in (-8, 0, 8)); W0 = T(x, y, z) @ R(yaw); b = MB('church'); r = rng('church')
++@lru_cache(maxsize=None)
++def church():
++    b = MB('church'); r = rng('church')
+     L, W, H, p = 19., 9.6, 8.2, math.radians(52); zr = H + W/2*math.tan(p)
+     b.box((-L/2, -W/2, -4), (L/2, W/2, H), 'plaster_white', .05); b.box((-L/2-.15, -W/2-.15, -4), (L/2+.15, W/2+.15, .9), 'limestone', .04); b.box((-L/2-.14, -W/2-.14, H-.35), (L/2+.14, W/2+.14, H), 'limestone', .05)
+@@ -57,15 +59,3 @@ def build():
+     top = TH+.35+Hs; b.cyl((X, 0, top-.5), (X, 0, top+2.3), .05, 'iron', 8); b.box((X-.5, -.04, top+1.5), (X+.5, .04, top+1.6), 'iron')
+     for k in range(6): a0, a1 = k*np.pi/6-np.pi/2, (k+1)*np.pi/6-np.pi/2; b.cyl((X, 0, top+.5+.32*math.sin(a0)), (X, 0, top+.5+.32*math.sin(a1)), max(.32*math.cos(a0), .001), 'gold', 14, max(.32*math.cos(a1), .001), False)
+-    b.box((X-.9, -t/2-.12, -.3), (X+.9, -t/2+.02, 3.0), 'timber_dark', .02); b.obj('church', c, W0)
+-    w = MB('churchyard'); P = [(W0 @ [a, q, 0, 1])[:2] for a, q in ((-16, -9), (15, -9), (17, 0), (15, 9.5), (-16, 9.5))]                          # low wall round the churchyard
+-    for p0, p1 in zip(P[:-1], P[1:]):
+-        d = np.hypot(*(p1-p0)); k = int(d/.8)
+-        for i in range(k):
+-            a, e = p0+(p1-p0)*i/k, p0+(p1-p0)*(i+1)/k; m_ = (a+e)/2
+-            if V.lane_dist(*m_)[0] < .4: continue
+-            zz = V.H(*m_)+.12; an = math.degrees(math.atan2(*(e-a)[::-1])); w.cbox((*m_, zz+.35), (d/k-.02, .5, 1.1+r.uniform(-.04, .04)), 'limestone', .05, an); w.cbox((*m_, zz+1.0), (d/k+.03, .62, .30+r.uniform(-.05, .06)), 'snow_roof', .10, an)
+-    for i in range(60):                                                                             # graves
+-        a, q = r.uniform(-8, 13), r.choice([-1, 1])*r.uniform(6.6, 8.4); g = (W0 @ [a, q, 0, 1])[:2]; zz = V.H(*g)
+-        if V.lane_dist(*g)[0] < 1: continue
+-        w.cbox((*g, zz+.45), (.55, .14, 1.0), 'limestone', .03, yaw+90+r.normal(0, 5)); w.cbox((*g, zz+.98), (.6, .2, .12), 'snow_roof', .03, yaw+90)
+-    w.obj('churchyard', c)
++    b.box((X-.9, -t/2-.12, -.3), (X+.9, -t/2+.02, 3.0), 'timber_dark', .02); return b.mesh('church')
+diff --git a/examples/village/assets/forest.py b/citykit/village/forest.py
+similarity index 53%
+rename from examples/village/assets/forest.py
+rename to citykit/village/forest.py
+index 47c637e..82f475d 100644
+--- a/examples/village/assets/forest.py
++++ b/citykit/village/forest.py
+@@ -1,7 +1,5 @@
+ """Snow-laden spruces: six designs built branch by branch, thousands of copies on the slopes; light designs far away; a few bare trees between the houses."""
+-import json
+ from functools import lru_cache
+-from lib.core import *
+-from lib import valley as V
++from citykit.lib.core import *
+ 
+ 
+@@ -24,6 +22,6 @@ def frond(b, m, l, r, snow, fine):
+ 
+ @lru_cache(maxsize=None)
+-def spruce(i, fine=True):
+-    r = rng(('spruce', i, fine)); h = r.uniform(13, 23); R0 = h*r.uniform(.17, .23); b = MB(('sp', i, fine)); b.cyl((0, 0, -1), (0, 0, h*.96), .016*h, 'bark', 7, .02); z = h*.07; load = r.uniform(.75, 1.15); dz = .40 if fine else 1.0
++def spruce(i, fine=True, snow=1.):
++    r = rng(('spruce', i, fine)); h = r.uniform(13, 23); R0 = h*r.uniform(.17, .23); b = MB(('sp', i, fine)); b.cyl((0, 0, -1), (0, 0, h*.96), .016*h, 'bark', 7, .02); z = h*.07; load = r.uniform(.75, 1.15)*snow; dz = .40 if fine else 1.0
+     while z < h*.985:
+         u = (z/h-.07)/.93; l = R0*(1-u)**.85*r.uniform(.9, 1.08)+.12; n = (max(int(5 + 6*(1-u)), 4) if fine else 6); a0 = r.uniform(0, 360)
+@@ -32,5 +30,5 @@ def spruce(i, fine=True):
+             m = T(0, 0, z+r.uniform(-.2, .2)) @ R(a0+k*360/n+r.normal(0, 9)) @ R(r.normal(22*u-4, 6), 'x'); frond(b, m, l*r.uniform(.72, 1.15), r, load*r.uniform(.5, 1.1) if r.random() < .92 else 0, fine)
+         z += dz*(1-.45*u)
+-    b.cyl((0, 0, h*.94), (0, 0, h*1.02), .05, 'snow_roof', 5, .0); return b.mesh(f'spruce_{i}_{fine}')
++    b.cyl((0, 0, h*.94), (0, 0, h*1.02), .05, 'snow_roof' if snow else 'spruce', 5, .0); return b.mesh(f'spruce_{i}_{fine}_{snow}')
+ 
+ 
+@@ -38,5 +36,5 @@ def spruce(i, fine=True):
+ def bare(i):
+     """a leafless tree from the kit's branching, with snow lying along the limbs"""
+-    from assets.trees import _skeleton
++    from citykit.assets.trees import _skeleton
+     limbs, _ = _skeleton(f'bare{i}', (6.5, 8.5, 10.)[i], (2.6, 3.4, 4.2)[i], (1.7, 2.0, 2.3)[i]); b = MB(('bare', i))
+     for P, r0, r1 in limbs:
+@@ -45,23 +43,2 @@ def bare(i):
+             if abs(d[2]) < .85*np.linalg.norm(d) and r0 > .008: b.beam(P[k]+[0, 0, q*.8], P[k+1]+[0, 0, q*.8], max(q*1.5, .022), max(q*1.2, .03), 'snow_roof')
+     return b.mesh(f'bare_{i}')
+-
+-
+-def in_view(x, y, m=1.08):
+-    J = json.load(open(ROOT+'/shot.json')); k = J['camera_keys'][0]; d = np.array(k['look'][:2], float)-k['loc'][:2]; d /= np.linalg.norm(d); X, Y = x-k['loc'][0], y-k['loc'][1]; f = X*d[0]+Y*d[1]; s = X*d[1]-Y*d[0]; return (f > 4) & (np.abs(s) < f*18/J['lens']*m + 14)
+-
+-
+-def build():
+-    c = collection('forest'); r = rng('forest'); near, farr = [], []
+-    for step, y0, y1, w in ((4.6, -70, 420, 420), (6.5, 420, 1010, 620), (8.5, 1010, 1900, 1300), (8.5, 420, 1010, 1300)):
+-        gx, gy = np.meshgrid(np.arange(-w, w, step), np.arange(y0, y1, step)); x = gx.ravel()+r.uniform(-.48, .48, gx.size)*step; y = gy.ravel()+r.uniform(-.48, .48, gx.size)*step
+-        k = (in_view(x, y) & ((np.abs(x) > 620) | (step != 8.5) | (y0 > 1000))) & (r.random(x.size) < V.wood(x, y)*.93); x, y = x[k], y[k]; k = V.lane_dist(x, y) > 3; x, y = x[k], y[k]; P = np.array([(a, b) for a, b, *_ in V.plots()]); d = np.sqrt((x[:, None]-P[None, :, 0])**2 + (y[:, None]-P[None, :, 1])**2).min(1); k = d > 10.5; x, y = x[k], y[k]; z = V.height(x, y, False)
+-        for a, b_, q in zip(x, y, z): (near if math.hypot(a, b_+70) < 330 else farr).append(T(a, b_, q-(.3 if b_ < 1000 and abs(a) < 620 else 1.8)) @ R(r.uniform(0, 360)) @ S(*(lambda s: (s*r.uniform(.9, 1.12), s*r.uniform(.9, 1.12), s))(r.uniform(.55, 1.15)*(1 if r.random() > .12 else .55))))
+-    P = np.array([(a, b) for a, b, *_ in V.plots()]); gard, bares = [], []                       # garden trees
+-    while len(gard) < 46 or len(bares) < 60:
+-        a, b_ = r.uniform(-95, 110), r.uniform(-30, 260); d = np.hypot(P[:, 0]-a, P[:, 1]-b_).min()
+-        if d < 10.2 or d > 20 or V.lane_dist(a, b_)[0] < 2.2 or math.hypot(a-V.CHURCH[0], b_-V.CHURCH[1]) < 21 or (b_ < -8 and abs(a) < 16): continue
+-        m = T(a, b_, V.H(a, b_)-.15) @ R(r.uniform(0, 360))
+-        if r.random() < .4 and len(gard) < 46: gard.append(m @ S(r.uniform(.32, .75)))
+-        elif len(bares) < 60: bares.append(m @ S(r.uniform(.75, 1.1)))
+-        elif len(gard) < 46: gard.append(m @ S(r.uniform(.32, .7)))
+-    instances('spruce_near', [spruce(i) for i in range(6)], np.array(near+gard), c); instances('spruce_far', [spruce(i, False) for i in range(5)], np.array(farr), c); instances('bare_trees', [bare(i) for i in range(3)], np.array(bares), c); print('[scene] TREES', len(near)+len(farr), 'GARDEN', len(gard), 'BARE', len(bares))
+diff --git a/examples/village/assets/houses.py b/citykit/village/houses.py
+similarity index 95%
+rename from examples/village/assets/houses.py
+rename to citykit/village/houses.py
+index 5d1c878..c979ee0 100644
+--- a/examples/village/assets/houses.py
++++ b/citykit/village/houses.py
+@@ -1,6 +1,6 @@
+ """Timber and plaster houses with deep snow on the roofs. Fifteen designs, every plank, baluster, shutter and icicle its own part, placed on the plots of lib/valley.py."""
+ from functools import lru_cache
+-from lib.core import *
+-from lib import valley as V
++from citykit.lib.core import *
++from citykit.village import valley as V
+ 
+ 
+@@ -143,16 +143,2 @@ def design(i):
+     A = roof(b, L, W, zr, p, ov, og, r, r.uniform(.42, .68)*(.75 if sp.get('barn') else 1), slid, holes, ('snow', i), wood)
+     return b.mesh(f'house_{i}'), tops, (L, W, ov), door_at
+-
+-
+-def chimney_tops():
+-    """world position of every chimney, in plot order"""
+-    out = []
+-    for x, y, z, yaw, d in V.plots():
+-        for t in design(d)[1]: out.append(tuple((T(x, y, z) @ R(yaw) @ [*t, 1])[:3]))
+-    return out
+-
+-
+-def build():
+-    c = collection('houses')
+-    for k, (x, y, z, yaw, d) in enumerate(V.plots()): place(design(d)[0], T(x, y, z) @ R(yaw), c, f'house_{k:02d}')
+-    print('[scene] HOUSES', len(V.plots()), 'DESIGNS', len({p[4] for p in V.plots()}), 'CHIMNEYS', len(chimney_tops()))
+diff --git a/citykit/village/valley.py b/citykit/village/valley.py
+new file mode 100644
+index 0000000..40d6aa4
+--- /dev/null
++++ b/citykit/village/valley.py
+@@ -0,0 +1,18 @@
++"""Soft noise for snow and planks (citykit: the two helpers of the village's valley.py)."""
++from citykit.lib.core import *
++
++
++def wave(x, y, size, seed):
++    g = rng(('ridge', seed)).random((64, 64)); x, y = x/size, y/size; i, j = np.floor(x).astype(int), np.floor(y).astype(int)
++    u, v = x-i, y-j; u, v = u*u*(3-2*u), v*v*(3-2*v); at = lambda a, b: g[a % 64, b % 64]
++    return (at(i, j)*(1-u) + at(i+1, j)*u)*(1-v) + (at(i, j+1)*(1-u) + at(i+1, j+1)*u)*v
++
++
++def fb(x, y, size, seed, octaves=4, fall=.5):
++    """layered soft noise, about -1..1"""
++    z, a, n = 0.*x, 1., 0.
++    for k in range(octaves): z = z + a*(2*wave(x, y, size/2**k, (seed, k)) - 1); n += a; a *= fall
++    return z/n*1.6
++
++
++def ss(a, b, x): t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)

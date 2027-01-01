@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>__TITLE__</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#111;color:#eee;font:15px/1.4 system-ui,sans-serif}#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#f{position:fixed;box-shadow:0 0 0 9999px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.5);pointer-events:none}.bar{position:fixed;background:rgba(20,20,24,.78);border-radius:10px;padding:8px 10px}
+#top{left:12px;top:12px;max-width:min(560px,calc(100vw - 44px))}#low{left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:calc(100vw - 44px)}
+button{background:#33353d;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.on{background:#2f7bf6}#save{background:#1f9d55}#lens button{margin-right:4px;padding:8px 10px}
+#right{position:fixed;right:12px;top:12px;width:250px;max-height:calc(100vh - 24px);overflow:auto}#views div{background:rgba(20,20,24,.85);border-radius:10px;padding:6px;margin-bottom:6px;font-size:13px}#views img{width:100%;border-radius:6px;display:block}
+#views input{width:60%;margin-top:4px;background:#222;color:#fff;border:1px solid #555;border-radius:6px;padding:3px 6px}#views a{color:#8bf;cursor:pointer;margin-left:6px}#wait{position:fixed;inset:0;display:grid;place-items:center;font-size:20px}</style>
+<canvas id="c"></canvas><div id="f"></div><div id="wait">Loading the set ...</div>
+<div class="bar" id="top"><b>__TITLE__</b> <span id="info"></span><br>Drag to look around. Walk: <b>W A S D</b> or arrow keys (Shift = faster), <b>Q E</b> or the wheel = lower, higher. On a phone: one finger looks, two fingers walk.</div>
+<div class="bar" id="low"><span id="lens">Lens </span><button id="save">Save this view (V)</button><button id="film">Play the planned shot</button><button id="home">Back to the camera</button><button id="who">Person 1.75 m (P)</button></div>
+<div id="right"><div id="views"></div><button id="copy" style="display:none;width:100%">Copy all views</button></div>
+<script>window.SET=__SET__</script><script>__BUNDLE__</script></html>

@@ -1,0 +1,69 @@
+diff --git a/config.json b/config.json
+index d37bc7c..e41c76a 100644
+--- a/config.json
++++ b/config.json
+@@ -5,6 +5,7 @@
+   "ffmpeg_exe": "",
+   "hardware": {
+     "gpu_slots": 1,
++    "min_free_card_gb": 8,
+     "cpu_slots": 4,
+     "min_free_ram_gb": {
+       "gpu": 10,
+diff --git a/core/clash.py b/core/clash.py
+index 187e967..71a19a0 100644
+--- a/core/clash.py
++++ b/core/clash.py
+@@ -122,4 +122,6 @@ def main() -> int:
+ 
+ 
+ if __name__ == "__main__":
+-    os._exit(main())
++    rc = main()
++    sys.stdout.flush()  # without this the report is lost when the output goes into a file or a pipe
++    os._exit(rc)
+diff --git a/tools/env.py b/tools/env.py
+index c92ae62..448d57a 100644
+--- a/tools/env.py
++++ b/tools/env.py
+@@ -7,12 +7,17 @@ import glob
+ import json
+ import os
+ import shutil
++import socket
+ import sys
+ from pathlib import Path
+ from typing import Any
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ 
++# Where IPv6 is offered but not carried, Python waits up to the time limit for each such address: try IPv4 first.
++_lookup = socket.getaddrinfo
++socket.getaddrinfo = lambda *a, **k: sorted(_lookup(*a, **k), key=lambda q: q[0] != socket.AF_INET)
++
+ 
+ def init_utf8() -> None:
+     for stream in (sys.stdout, sys.stderr):
+diff --git a/tools/q.py b/tools/q.py
+index eb99c77..0e9f493 100644
+--- a/tools/q.py
++++ b/tools/q.py
+@@ -55,7 +55,18 @@ def _free_mem_gb(reserve_disk_gb: float = 18.0) -> tuple[float, float]:
+     return m.ap / 2**30, m.apf / 2**30 + grow
+ 
+ 
++def _free_card_gb() -> float:
++    """Free memory of the graphics card in GB (999 if there is no nvidia-smi)."""
++    try:
++        cmd = ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"]
++        return float(subprocess.run(cmd, capture_output=True, text=True, timeout=10).stdout.split()[0]) / 1024.0
++    except Exception:
++        return 999.0
++
++
+ def _roomy(kind: str, hw: dict) -> bool:
++    if kind == "gpu" and _free_card_gb() < float(os.environ.get("NEED_CARD_GB", hw.get("min_free_card_gb", 0))):
++        return False
+     min_ram = float(hw.get("min_free_ram_gb", {}).get(kind, 12 if kind == "gpu" else 6))
+     min_commit = float(hw.get("min_commit_gb", {}).get(kind, 20 if kind == "gpu" else 6))
+     reserve = float(hw.get("reserve_disk_gb", 20))

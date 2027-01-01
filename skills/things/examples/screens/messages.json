@@ -1,0 +1,19 @@
+{
+ "kind": "messages",
+ "name": "Anna",
+ "hour": 4,
+ "minute": 12,
+ "seconds": 30,
+ "charge": 71,
+ "list": [
+  {"t": -60, "who": "time", "text": "Today 9:02 AM"},
+  {"t": -50, "who": "you", "text": "Did you take the keys?", "typing": 0},
+  {"t": -40, "who": "me", "text": "Yes. They are in the blue coat, like always."},
+  {"t": -30, "who": "me", "text": "Back at four."},
+  {"t": 2.2, "who": "you", "text": "The soup is getting cold", "typing": 1.5},
+  {"t": 5.6, "who": "me", "text": "Five minutes!"}
+ ],
+ "write": [
+  {"t": 3.4, "text": "Five minutes!", "sent": 5.6}
+ ]
+}

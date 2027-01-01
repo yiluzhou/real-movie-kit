@@ -1,0 +1,1705 @@
+[
+ {
+  "id": "solbe",
+  "kind": "code",
+  "name": "SOLBE 1.0.1",
+  "by": "shibten",
+  "url": "https://github.com/shibten/SOLBE",
+  "licence": "GPL-3.0",
+  "took": "its rebuilding of spektrafilm in Swift: grain read off the data sheets, halo, softness, tables and test numbers",
+  "used_in": [
+   "skills/look/scripts/film/film.py",
+   "skills/look/scripts/film/stock.py",
+   "skills/look/tests/test_film.py"
+  ]
+ },
+ {
+  "id": "spektrafilm",
+  "kind": "code",
+  "name": "spektrafilm 0.3.3",
+  "by": "Andrea Volpato",
+  "url": "https://github.com/andreavolpato/spektrafilm",
+  "licence": "GPL-3.0 (program); CC BY-SA 4.0 (film profiles)",
+  "took": "the chain from light to negative, print and projector, rebuilt in own Python that stays GPL-3.0; its profiles are fetched, not contained",
+  "used_in": [
+   "skills/look/scripts/film/film.py",
+   "skills/look/scripts/film/stock.py",
+   "skills/look/tests/test_film.py",
+   "skills/look/references/cinema-film.md"
+  ]
+ },
+ {
+  "id": "splat-viewer",
+  "kind": "code",
+  "name": "splat",
+  "by": "Kevin Kwok (antimatter15)",
+  "url": "https://github.com/antimatter15/splat",
+  "licence": "MIT",
+  "took": "shader and sorter of the page in which one walks through a place",
+  "used_in": [
+   "skills/footage/scripts/splat_page.html",
+   "skills/footage/scripts/splat_page.py"
+  ]
+ },
+ {
+  "id": "cmu-mocap",
+  "kind": "data",
+  "name": "CMU Graphics Lab Motion Capture Database",
+  "by": "Carnegie Mellon University; funding NSF EIA-0196217",
+  "url": "http://mocap.cs.cmu.edu",
+  "licence": "free for every use",
+  "took": "strokes of real people measured for the movement shapes; Four recordings (walking, sitting down), three of them cut and prepared, lie in the kit.",
+  "used_in": [
+   "skills/edit/scripts/eases.py",
+   "skills/people/data/clips/ORIGIN.md",
+   "skills/people/scripts/moves.py",
+   "skills/people/scripts/soma_to_kit.py",
+   "skills/people/scripts/walking_kit.py"
+  ]
+ },
+ {
+  "id": "colour-science",
+  "kind": "data",
+  "name": "Colour",
+  "by": "Colour Developers",
+  "url": "https://github.com/colour-science/colour",
+  "licence": "BSD-3-Clause",
+  "took": "eye curves, lamps and colour spaces inside the fetched spectral tables",
+  "used_in": [
+   "skills/look/scripts/film/stock.py"
+  ]
+ },
+ {
+  "id": "hanatos",
+  "kind": "data",
+  "name": "Spectral upsampling data (hanatos2025)",
+  "by": "Hanatos (Johannes Hanika and others)",
+  "url": "https://github.com/hanatos",
+  "licence": "terms for handing on separately not settled: fetched, not contained",
+  "took": "turns three colours into a spectrum for the computed film",
+  "used_in": [
+   "skills/look/scripts/film/stock.py"
+  ]
+ },
+ {
+  "id": "sonniss",
+  "name": "#GameAudioGDC bundles",
+  "by": "Sonniss Ltd. and its sound recordists",
+  "url": "https://gdc.sonniss.com/",
+  "licence": "own licence 2.0 of 2026-08-27: films yes, files are never handed on, no AI training",
+  "took": "Nothing of it is in the kit; the tool reads the archives' tables of contents on the user's computer after their yes.",
+  "used_in": [
+   "skills/audio/scripts/sonniss.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "ai-video-prompting",
+  "name": "ai-video-prompting",
+  "by": "raphaelbgr",
+  "url": "https://github.com/raphaelbgr/ai-video-prompting",
+  "licence": "MIT",
+  "kind": "method",
+  "took": "One move a shot, questions of continuity between clips; feeling and technique, questions of continuity, the list KEEP / LOOK / AGAIN, one move a shot, reviewers with one question each; test of the first seconds without sound",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md",
+   "skills/camera/references/shots.md",
+   "skills/camera/references/cuts.md",
+   "skills/camera/scripts/shots_check.py",
+   "skills/check/references/fresh-eyes.md",
+   "skills/story/scripts/rhythm.py",
+   "skills/story/SKILL.md"
+  ]
+ },
+ {
+  "id": "anatomy-reveal-skill",
+  "kind": "method",
+  "name": "anatomy-reveal-skill",
+  "by": "Ann Nguyen",
+  "url": "https://github.com/annnguyentt/anatomy-reveal-skill",
+  "licence": "MIT",
+  "took": "how a thing is taken apart in the picture",
+  "used_in": [
+   "skills/edit/references/titles-numbers-motion.md"
+  ]
+ },
+ {
+  "id": "shiba",
+  "name": "Animated Dog, Shiba Inu",
+  "by": "quander (Sketchfab)",
+  "url": "https://sketchfab.com/3d-models/animated-dog-shiba-inu-9abfce885a834399b2c3ccaed51cd474",
+  "licence": "CC BY 4.0",
+  "took": "The body, skeleton and five movements of the dog; changed: true size, fur, eyes, nose, whiskers. Pictures of it are in the guide.",
+  "used_in": [
+   "skills/animals/scripts/build_shiba.py",
+   "skills/animals/scripts/dog.py",
+   "skills/animals/references/dog.jpg",
+   "skills/animals/references/dog_close.jpg"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "ashen-engine",
+  "name": "Ashen Engine (Ashen Core 0.1.0rc6)",
+  "by": "Nick (nkieswetter)",
+  "url": "https://github.com/nkieswetter/ashen-engine",
+  "licence": "Apache 2.0",
+  "kind": "method",
+  "took": "Shadow pictures that are compared along the planes of both, what receives and what throws the shadow; two shader passes adapted, the tolerance changed, measured against traced sunlight; keep every take, compare, choose between looks",
+  "used_in": [
+   "skills/browser/examples/shadow_two_planes.html",
+   "skills/browser/references/threejs-r188.md",
+   "skills/start/scripts/takes.py"
+  ]
+ },
+ {
+  "id": "astra-3d-studio",
+  "name": "Astra 3D Studio",
+  "by": "0xCodez",
+  "url": "https://github.com/0xCodez/astra-3d-studio",
+  "licence": "none given: ideas only",
+  "took": "The idea of a table of contacts against which the sound is checked; the grey picture under the film's own light; equal pictures mean the change did not arrive; rules for reviews; the bell with two bodies, how a soft hit sounds duller, loops with whole turns, numbers for worn paint, nail stains, relief and lamp shades",
+  "used_in": [
+   "skills/audio/scripts/sync.py",
+   "skills/start/scripts/clay.py",
+   "skills/check/references/fresh-eyes.md",
+   "skills/things/scripts/swing.py",
+   "skills/things/references/surfaces-and-wear.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "backyard-pov",
+  "kind": "method",
+  "name": "Backyard POV (agent-demos)",
+  "by": "RezAIT00",
+  "url": "https://github.com/RezAIT00/agent-demos/tree/main/prompts/backyard-pov",
+  "licence": "none given: ideas and numbers only, own code",
+  "took": "eyes that aim at a place while the body walks; single pictures made again out of their neighbours; rules for reviews by several helpers; air as a step after the render, calming the noise over time; what makes floors, glass, dirt, rugs, lawns, leaves, stains and wind look filmed; all code written anew from notes",
+  "used_in": [
+   "skills/camera/scripts/handheld.py",
+   "skills/check/scripts/mend.py",
+   "skills/check/references/fresh-eyes.md",
+   "skills/start/references/living-shot.md",
+   "skills/look/scripts/record.py",
+   "skills/look/scripts/develop.py",
+   "skills/places/scripts/floor.py",
+   "skills/places/scripts/pane.py",
+   "skills/places/scripts/dirt.py",
+   "skills/places/scripts/tufts.py",
+   "skills/places/scripts/lawn.py",
+   "skills/places/scripts/leaves.py",
+   "skills/places/scripts/stains.py",
+   "skills/places/scripts/breeze.py",
+   "skills/places/references/rooms.md",
+   "skills/places/references/gardens.md"
+  ]
+ },
+ {
+  "id": "blender-anything",
+  "kind": "method",
+  "name": "blender-anything",
+  "by": "TiElixir and contributors",
+  "url": "https://github.com/TiElixir/blender-anything",
+  "licence": "MIT",
+  "took": "marks set by hand, 3D scans as a check, the table that says of every size whether it is measured, estimated or guessed, the idea of reading a phone's exposure out of the film; its measuring scripts are fetched and used as they are",
+  "used_in": [
+   "skills/footage/scripts/place.py",
+   "skills/footage/scripts/over.py",
+   "skills/footage/references/marks-and-scans.md"
+  ]
+ },
+ {
+  "id": "blender-skills",
+  "kind": "method",
+  "name": "blender-skills",
+  "by": "EL4CTEO",
+  "url": "https://github.com/EL4CTEO/blender-skills",
+  "licence": "MIT",
+  "took": "how to find shells of glass that are open or look inward; rules for shape and surfaces",
+  "used_in": [
+   "skills/check/scripts/tells.py",
+   "skills/check/references/check-a-thing.md"
+  ]
+ },
+ {
+  "id": "cinecode",
+  "name": "cinecode",
+  "by": "sarpstar",
+  "url": "https://github.com/sarpstar/cinecode",
+  "licence": "MIT",
+  "took": "Ideas in own code and words: a voice in a place, the counted list of events, five layers of a hit, sound before the cut; the idea of one search over several free archives that judges the licence, and the list of archives; finding the beat of a piece of music (adapted), taking a film apart, tables of questions and of praise that is locked",
+  "used_in": [
+   "skills/audio/scripts/voice_place.py",
+   "skills/audio/references/mixing.md",
+   "skills/footage/scripts/find_footage.py",
+   "skills/story/scripts/like_this.py",
+   "skills/story/references/planning.md",
+   "skills/story/references/explaining-hard-things.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "cinematic-city",
+  "kind": "method",
+  "name": "Cinematic City Blender",
+  "by": "Prithvi-Web and contributors",
+  "url": "https://github.com/Prithvi-Web/cinematic-city-blender",
+  "licence": "MIT",
+  "took": "how a camera gets an up, a ground and metres out of upright edges and known lengths, the lens out of right angles, the sun out of shadows, a picture unrolled into a plan; parts of follow and place are adapted from its matchmove tools; roof and street things, cars, people, houses, trees, surfaces; driver model and steering of walkers, adapted",
+  "used_in": [
+   "skills/footage/scripts/follow.py",
+   "skills/footage/scripts/place.py",
+   "skills/footage/scripts/solve.py",
+   "skills/footage/references/lay-in.md",
+   "skills/places/scripts/citykit/city.py",
+   "skills/places/scripts/citykit/city_drive.py",
+   "skills/places/scripts/citykit/city_walk.py",
+   "skills/places/scripts/citykit/city_block.py",
+   "setup/patches/citykit.patch",
+   "skills/places/references/city.md",
+   "skills/places/examples/city_corner.py"
+  ]
+ },
+ {
+  "id": "cult-ui",
+  "kind": "method",
+  "name": "cult-ui",
+  "by": "nolly-studio",
+  "url": "https://github.com/nolly-studio/cult-ui",
+  "licence": "MIT",
+  "took": "spacing, round corners and soft springs of a calm screen; own code, no device of a real brand",
+  "used_in": [
+   "skills/things/scripts/screens.html",
+   "skills/things/scripts/screen_film.mjs",
+   "skills/things/scripts/screens.py"
+  ]
+ },
+ {
+  "id": "dmap",
+  "kind": "method",
+  "name": "DMap",
+  "by": "Computer Vision and Geometry Group, ETH Zurich, with Google and Microsoft",
+  "url": "https://github.com/cvg/dmap",
+  "licence": "Apache-2.0 (code); its models are for research only and were not used",
+  "took": "that the reading time of a sensor can be found by trying, and what spoils a solve (zoom, a clip made smaller, a lens without bending)",
+  "used_in": [
+   "skills/footage/scripts/rolling_shutter.py",
+   "skills/footage/references/lay-in.md"
+  ]
+ },
+ {
+  "id": "effectcraft",
+  "kind": "method",
+  "name": "EffectCraft",
+  "by": "storytold",
+  "url": "https://github.com/storytold/effectcraft",
+  "licence": "MIT or Apache-2.0",
+  "took": "read for its movement curves, no code; the formula of its Rolling Shutter Repair; its comparison of the sizes of SAM 2.1",
+  "used_in": [
+   "skills/edit/scripts/eases.py",
+   "skills/footage/scripts/rolling_shutter.py",
+   "skills/footage/references/filmed-person.md"
+  ]
+ },
+ {
+  "id": "ffmpeg-skill",
+  "name": "ffmpeg-skill",
+  "by": "kajisho5",
+  "url": "https://github.com/kajisho5/ffmpeg-skill",
+  "licence": "MIT",
+  "took": "Measured with its hint: which ffmpeg filters make a sound late, the hard part of a sound instead of its start; two cameras alike, two recordings laid together, hum and hiss, loops, the whole film as one picture; rebuilt and measured",
+  "used_in": [
+   "skills/audio/references/mixing.md",
+   "skills/edit/scripts/cutting.py",
+   "skills/edit/references/export-and-last-check.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "google-flow-scripting",
+  "name": "google-flow-scripting-skill",
+  "by": "agbelemi",
+  "url": "https://github.com/agbelemi/google-flow-scripting-skill",
+  "licence": "MIT",
+  "kind": "method",
+  "took": "Every request stands alone, a fixed description of every place, approve stills before video; one fixed description of every place, last picture of a shot and first of the next",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md",
+   "skills/ai-video/SKILL.md",
+   "skills/camera/references/cuts.md"
+  ]
+ },
+ {
+  "id": "guwen-cinema-studio",
+  "name": "guwen-cinema-studio",
+  "by": "10291124jcjc-dotcom",
+  "url": "https://github.com/10291124jcjc-dotcom/guwen-cinema-studio",
+  "licence": "MIT",
+  "kind": "method",
+  "took": "Hidden cuts and unordered music as the usual faults, and how to forbid them; work in gates, structure of a short film, recap and three key points",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md",
+   "skills/edit/scripts/recap.py",
+   "skills/story/SKILL.md",
+   "skills/story/scripts/rhythm.py"
+  ]
+ },
+ {
+  "id": "headless-cinema",
+  "name": "headless-cinema",
+  "by": "Zgh332358",
+  "url": "https://github.com/Zgh332358/headless-cinema",
+  "licence": "MIT",
+  "took": "Ideas: a sound comes from a place in the scene, many different real steps, each within 15 ms of the picture; the check of what the renderer gets (adapted code), what gives a place away, dust on scanned things, a queue for the card; the formula of one wind for trees, grass and sound",
+  "used_in": [
+   "skills/audio/references/mixing.md",
+   "skills/check/scripts/scene_check.py",
+   "skills/check/references/giveaways.md",
+   "skills/start/examples/bench.py",
+   "skills/start/examples/kitchen_after.py",
+   "skills/places/scripts/breeze.py",
+   "skills/render/scripts/render_film.py",
+   "skills/render/references/long-render-rules.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "zero-crew-studio",
+  "kind": "method",
+  "name": "How to Build a 3D Film Studio With Zero Crew",
+  "by": "Brucky (@danikkk_wqs)",
+  "url": "https://x.com/danikkk_wqs/status/2136977256043905199",
+  "licence": "none given: ideas only",
+  "took": "one change at a time in a row of four; six questions of the brief, five lines and the riskiest part, a person as ruler, three viewings, one change at a time, versions never overwritten",
+  "used_in": [
+   "skills/look/scripts/row.py",
+   "skills/start/SKILL.md",
+   "skills/start/scripts/clay.py",
+   "skills/check/scripts/tells.py",
+   "skills/check/scripts/viewings.py"
+  ]
+ },
+ {
+  "id": "hyperframes",
+  "name": "HyperFrames",
+  "by": "HeyGen",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "licence": "Apache 2.0",
+  "took": "Ideas in own code: music steps back only in the tones of the voice, every sound has an owner, Openverse as a source; movement across a cut, numbers for titles, comparing two films field by field, three stories before one; own words and code",
+  "used_in": [
+   "skills/audio/scripts/carve.py",
+   "skills/audio/scripts/find_sound.py",
+   "skills/audio/scripts/owners.py",
+   "skills/edit/scripts/cuts.py",
+   "skills/edit/scripts/two_versions.py",
+   "skills/edit/scripts/eases.py",
+   "skills/edit/references/titles-numbers-motion.md",
+   "skills/story/references/planning.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "img2threejs",
+  "kind": "method",
+  "name": "img2threejs",
+  "by": "img2threejs project",
+  "url": "https://github.com/img2threejs/img2threejs",
+  "licence": "Apache-2.0",
+  "took": "four tests that find a cause, cardboard look, compare inside the outline; segments of a round edge, when a part looks like cardboard, almost touching as a fault; rules in own words",
+  "used_in": [
+   "skills/start/references/first-experiment.md",
+   "skills/check/references/check-a-thing.md",
+   "skills/things/references/surfaces-and-wear.md"
+  ]
+ },
+ {
+  "id": "kimodo",
+  "name": "Kimodo",
+  "by": "NVIDIA (nv-tlabs)",
+  "url": "https://github.com/nv-tlabs/kimodo",
+  "licence": "code Apache 2.0; trained file NVIDIA Open Model License, no claim on outputs",
+  "took": "Makes new movements from key poses and a path, fetched and called without its text part; twelve movements made with it lie in the kit.",
+  "used_in": [
+   "skills/people/scripts/kimodo_notext.py",
+   "skills/people/scripts/keyposes.py",
+   "skills/people/scripts/movements.py",
+   "skills/people/scripts/soma_to_kit.py",
+   "skills/people/data/clips/ORIGIN.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "lemo-opuscar",
+  "kind": "method",
+  "name": "Lemo-Opuscar",
+  "by": "Lemomo (LemoLab)",
+  "url": "https://github.com/lemomo-ai/lemo-opuscar",
+  "licence": "code MIT; texts CC BY-NC 4.0 (ideas only, own words)",
+  "took": "order and numbers of the steps that make a picture look like tape or newsreel; the look card that keeps a series in one look",
+  "used_in": [
+   "skills/look/scripts/old_camera.py",
+   "skills/story/references/planning.md"
+  ]
+ },
+ {
+  "id": "mmaudio",
+  "name": "MMAudio",
+  "by": "Ho Kei Cheng and others (CVPR 2025)",
+  "url": "https://github.com/hkchengrex/MMAudio",
+  "licence": "code MIT, trained files CC BY-NC 4.0; needs Apple's DFN5B-CLIP (research only)",
+  "took": "The program that proposes sound for a silent clip; fetched, not copied.",
+  "used_in": [
+   "skills/audio/scripts/sound_for.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "ai4animation",
+  "name": "Mode-Adaptive Neural Networks for Quadruped Motion Control, recorded dog movements",
+  "by": "He Zhang, Sebastian Starke, Taku Komura, Jun Saito (SIGGRAPH 2018)",
+  "url": "https://github.com/sebastianstarke/AI4Animation",
+  "licence": "data CC BY-NC 4.0; their program for research only, not used",
+  "took": "51 recordings of a real dog, carried over to our dog by own code; fetched, never in the kit.",
+  "used_in": [
+   "skills/animals/scripts/dog.py",
+   "skills/animals/references/dog-recordings.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "motion-design-skill",
+  "kind": "method",
+  "name": "motion-design-skill",
+  "by": "LottieFiles",
+  "url": "https://github.com/LottieFiles/motion-design-skill",
+  "licence": "MIT",
+  "took": "numbers for overshoot, following parts and preparation",
+  "used_in": [
+   "skills/edit/references/titles-numbers-motion.md"
+  ]
+ },
+ {
+  "id": "mpfb",
+  "name": "MPFB 2 and the MakeHuman assets",
+  "by": "MakeHuman community, Joel Palmius",
+  "url": "https://github.com/makehumancommunity/mpfb2",
+  "licence": "program GPL-3.0; bodies, clothes, hair, skins CC0",
+  "took": "Makes the bodies, skeletons, clothes and hair; loaded from the store and driven by script, no code copied.",
+  "used_in": [
+   "skills/people/scripts/people.py",
+   "skills/people/scripts/kit_to_mpfb.py",
+   "skills/people/scripts/clean_logos.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "muse-realism-studio",
+  "name": "Muse Realism Studio",
+  "by": "masonmosen",
+  "url": "https://github.com/masonmosen/muse-realism-studio",
+  "licence": "MIT",
+  "kind": "method",
+  "took": "Ordinary beats pretty; a card for every try; judge a clip in motion, never by stills; realism comes from ordinary, not from pretty: dull greens, everyday weather, seven questions; measured here on own scenes; ordinary beats pretty, the question who recorded this and with what",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md",
+   "skills/ai-video/SKILL.md",
+   "skills/look/scripts/greens.py",
+   "skills/look/scripts/ordinary.py",
+   "skills/look/references/ordinary-not-pretty.md",
+   "skills/start/SKILL.md"
+  ]
+ },
+ {
+  "id": "muse-video-prompt-skill",
+  "name": "muse-video-prompt-skill",
+  "by": "masonmosen",
+  "url": "https://github.com/masonmosen/muse-video-prompt-skill",
+  "licence": "MIT",
+  "kind": "method",
+  "took": "State the length, same words for the same person, the last picture of a clip is no lock for a face, hands finger by finger.",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md",
+   "skills/ai-video/SKILL.md"
+  ]
+ },
+ {
+  "id": "nerfstudio",
+  "kind": "method",
+  "name": "Nerfstudio (splatfacto)",
+  "by": "Nerfstudio team, University of California, Berkeley",
+  "url": "https://github.com/nerfstudio-project/nerfstudio",
+  "licence": "Apache-2.0",
+  "took": "settings and step sizes for the learning of splats, a photo in eight kept aside as an exam, how to film for it",
+  "used_in": [
+   "skills/footage/scripts/splats.py",
+   "skills/footage/references/places-from-photos.md"
+  ]
+ },
+ {
+  "id": "night-train",
+  "kind": "method",
+  "name": "night train",
+  "by": "Lenny Enderle",
+  "url": "https://github.com/lennystepn-hue/night-train",
+  "licence": "MIT (code)",
+  "took": "the order in which a cheap camera spoils a picture, the two-size noise filter; the lean of a drone out of its thrust",
+  "used_in": [
+   "skills/look/scripts/small_camera.py",
+   "skills/camera/scripts/drone.py"
+  ]
+ },
+ {
+  "id": "objaverse",
+  "name": "Objaverse",
+  "by": "Allen Institute for AI",
+  "url": "https://huggingface.co/datasets/allenai/objaverse",
+  "licence": "collection ODC-By 1.0; every object its own licence",
+  "took": "The address from which the dog model comes without an account.",
+  "used_in": [
+   "skills/animals/scripts/build_shiba.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "openverse",
+  "name": "Openverse and Freesound",
+  "by": "WordPress; the recordists of Freesound",
+  "url": "https://openverse.org/",
+  "licence": "search: MIT; each sound its own (CC0, CC BY)",
+  "took": "The open search through which find_sound looks for recordings.",
+  "used_in": [
+   "skills/audio/scripts/find_sound.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "physika",
+  "name": "Physika",
+  "by": "voyager-so",
+  "url": "https://github.com/voyager-so/physika",
+  "licence": "engine and cloth library MIT or Apache 2.0; Blender add-on GPL-3.0 (not used)",
+  "took": "Its cloth library computes all clothes, flags and tablecloths; its pages gave the settings for Blender's own cloth and the idea of a hand that presses fur, which was built here in own code.",
+  "used_in": [
+   "skills/people/scripts/cloth.py",
+   "skills/people/scripts/cloth_solve.py",
+   "skills/people/scripts/cloth_look.py",
+   "skills/people/references/clothes.md",
+   "skills/animals/scripts/fur.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "pixelfx",
+  "kind": "method",
+  "name": "pixelfx",
+  "by": "Patch",
+  "url": "https://github.com/patch-gg/pixelfx",
+  "licence": "MIT",
+  "took": "the idea of dust motes that light up while they cross a beam, and of a picture that says when every point changes; own code; the idea of burn-away: one field that says when, divided by its own slope",
+  "used_in": [
+   "skills/light/scripts/motes.py",
+   "skills/things/scripts/front.py"
+  ]
+ },
+ {
+  "id": "qwen3-tts",
+  "name": "Qwen3-TTS",
+  "by": "Qwen team, Alibaba",
+  "url": "https://github.com/QwenLM/Qwen3-TTS",
+  "licence": "Apache 2.0",
+  "took": "Invents and speaks the narrator, and compares voices; fetched, not copied.",
+  "used_in": [
+   "skills/audio/scripts/narrate.py",
+   "skills/audio/scripts/narrate_audition.py",
+   "skills/audio/scripts/same_voice.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "rea-video",
+  "kind": "method",
+  "name": "rea-video",
+  "by": "JuneYaooo",
+  "url": "https://github.com/JuneYaooo/rea-video",
+  "licence": "Apache-2.0",
+  "took": "order in which a remake is compared, cuts between pictures that look alike, the camera in time, one line per shot; own code",
+  "used_in": [
+   "skills/edit/scripts/same_film.py",
+   "skills/edit/scripts/cuts.py",
+   "skills/story/scripts/like_this.py",
+   "skills/story/scripts/camera_path.py",
+   "skills/story/references/learning-from-a-film.md"
+  ]
+ },
+ {
+  "id": "itu-bt1359",
+  "name": "Recommendation ITU-R BT.1359",
+  "by": "International Telecommunication Union",
+  "url": "https://www.itu.int/rec/R-REC-BT.1359",
+  "licence": "a standard; two numbers used",
+  "took": "How early or late a sound may be before viewers notice.",
+  "used_in": [
+   "skills/audio/scripts/sync.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "rigel3d",
+  "name": "Rigel3D",
+  "by": "nchatzis and co-authors",
+  "url": "https://github.com/nchatzis/Rigel3D",
+  "licence": "code MIT; model files without a licence: not used",
+  "took": "From the paper, in own words: how to match names of joints and judge a skeleton.",
+  "used_in": [
+   "skills/animals/references/another-animal.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "sculta",
+  "kind": "method",
+  "name": "sculta",
+  "by": "wrong-nebula",
+  "url": "https://github.com/wrong-nebula/sculta",
+  "licence": "MIT",
+  "took": "the idea of trying the whole way of a door and a little beyond its end (swing_clear); own code",
+  "used_in": [
+   "skills/things/scripts/sweep.py"
+  ]
+ },
+ {
+  "id": "sfx-kit",
+  "name": "SFX Kit 1.0.0",
+  "by": "Wyzowl (found through a post by @RachidSettas on X)",
+  "url": "https://github.com/wyzowl/sfx-kit",
+  "licence": "CC0",
+  "took": "320 calculated sounds with their meeting points; fetched, not copied.",
+  "used_in": [
+   "skills/audio/scripts/sfxkit.py",
+   "skills/audio/scripts/sfx_listen.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "short-film-craft",
+  "kind": "method",
+  "name": "short-film-craft",
+  "by": "Braden Hartsell",
+  "url": "https://github.com/BradenHartsell/short-film-craft",
+  "licence": "MIT",
+  "took": "what a viewer's note means (four kinds of too bright, five kinds of blurry) and the advice to look at one light at a time",
+  "used_in": [
+   "skills/check/references/what-a-note-means.md",
+   "skills/light/scripts/lights_apart.py"
+  ]
+ },
+ {
+  "id": "krishamaze-skills",
+  "name": "skills (google-flow-prompting)",
+  "by": "krishamaze",
+  "url": "https://github.com/krishamaze/skills",
+  "licence": "MIT",
+  "kind": "method",
+  "took": "Order of a request and bans at its end.",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md"
+  ]
+ },
+ {
+  "id": "text-to-lottie",
+  "kind": "method",
+  "name": "text-to-lottie",
+  "by": "Diffusion Studio Inc.",
+  "url": "https://github.com/diffusionstudio/lottie",
+  "licence": "MIT",
+  "took": "order and rests of a graph",
+  "used_in": [
+   "skills/edit/scripts/graph.py"
+  ]
+ },
+ {
+  "id": "threejs-skills",
+  "name": "threejs-skills",
+  "by": "CloudAI-X",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "licence": "MIT",
+  "kind": "method",
+  "took": "What one gets wrong about Three.js 0.188 from memory; digested into one page in our own words, every point that is marked T was tested here.",
+  "used_in": [
+   "skills/browser/references/threejs-r188.md"
+  ]
+ },
+ {
+  "id": "video-shotcraft",
+  "name": "video-shotcraft",
+  "by": "Vincentwei1021",
+  "url": "https://github.com/Vincentwei1021/video-shotcraft",
+  "licence": "Apache 2.0; ideas only, no text or code taken",
+  "took": "The rule that every long sound gets a written end, and checking the sound against the plan; the idea to draw back on the way from one place to the next, and how slow it has to be; order of events in graphs, chapter signs, a border between two states; slowed down, own code",
+  "used_in": [
+   "skills/audio/scripts/owners.py",
+   "skills/audio/references/mixing.md",
+   "skills/camera/scripts/between.py",
+   "skills/edit/scripts/graph.py",
+   "skills/edit/references/titles-numbers-motion.md"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "video-use",
+  "kind": "method",
+  "name": "video-use",
+  "by": "Browser Use",
+  "url": "https://github.com/browser-use/video-use",
+  "licence": "MIT",
+  "took": "that clips of phones are HDR, and the filters of ffmpeg that turn them into ordinary colours; measured and set anew; cutting speech at words; its margins measured and widened",
+  "used_in": [
+   "skills/footage/scripts/phone.py",
+   "skills/story/references/learning-from-a-film.md"
+  ]
+ },
+ {
+  "id": "visual-skills",
+  "name": "visual-skills",
+  "by": "Serge Shima (smixs)",
+  "url": "https://github.com/smixs/visual-skills",
+  "licence": "CC BY 4.0",
+  "kind": "method",
+  "took": "Three physical facts in every shot, one camera move, feelings as signs of the body, no contradictions, a role for every reference picture, naming the last picture, what to cut first; digested in our own words (commit df65a20).",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md",
+   "skills/ai-video/SKILL.md"
+  ]
+ },
+ {
+  "id": "whisper",
+  "name": "Whisper large v3 turbo",
+  "by": "OpenAI",
+  "url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+  "licence": "MIT",
+  "took": "Writes down spoken words; fetched, not copied.",
+  "used_in": [
+   "skills/audio/scripts/spoken.py"
+  ],
+  "kind": "method"
+ },
+ {
+  "id": "ambientcg",
+  "name": "ambientCG",
+  "by": "Lennart Demes",
+  "url": "https://ambientcg.com",
+  "licence": "CC0",
+  "kind": "program",
+  "took": "The plaster wall in the comparison picture; surfaces, finger marks, smears, scratches, lint and leaf sheets",
+  "used_in": [
+   "skills/browser/references/blender_and_browser.jpg",
+   "skills/things/scripts/library.py",
+   "skills/places/scripts/dirt.py",
+   "skills/places/scripts/pane.py",
+   "skills/places/scripts/leaves.py"
+  ]
+ },
+ {
+  "id": "evermotion-rooms",
+  "kind": "program",
+  "name": "Archinteriors vol. 43 and 57 for Mitsuba 3",
+  "by": "Evermotion; converted by Arthur Herbette and Wenzel Jakob (Realistic Graphics Lab, EPFL)",
+  "url": "https://mitsuba.readthedocs.io/en/latest/src/gallery.html",
+  "licence": "CC BY 4.0",
+  "took": "twenty furnished rooms; the description of a film that shows one must name makers and converters",
+  "used_in": [
+   "skills/places/scripts/room.py",
+   "skills/places/scripts/room_list.py",
+   "skills/places/scripts/room_unpack.py",
+   "skills/places/scripts/room_clean.py",
+   "skills/places/scripts/room_plan.py",
+   "skills/places/examples/lounge.py",
+   "skills/places/examples/restaurant.py",
+   "skills/places/references/lounge.jpg"
+  ]
+ },
+ {
+  "id": "cadquery",
+  "kind": "program",
+  "name": "CadQuery",
+  "by": "CadQuery contributors",
+  "url": "https://github.com/CadQuery/cadquery",
+  "licence": "Apache-2.0",
+  "took": "parts with exact dimensions as Python code",
+  "used_in": [
+   "skills/things/examples/cadquery_part.py"
+  ]
+ },
+ {
+  "id": "camera-shakify",
+  "kind": "program",
+  "name": "Camera Shakify, the recorded shakes",
+  "by": "Ian Hubert and Nathan Vegdahl (EatTheFuture)",
+  "url": "https://github.com/EatTheFuture/camera_shakify",
+  "licence": "data CC0 1.0 (the add-on GPL-3.0, not used)",
+  "took": "nine shakes recorded with real cameras, as a small table",
+  "used_in": [
+   "skills/camera/data/shakes.npz",
+   "skills/camera/scripts/handheld.py"
+  ]
+ },
+ {
+  "id": "cloud-atlas",
+  "kind": "program",
+  "name": "Cloud Atlas",
+  "by": "Michalogene",
+  "url": "https://github.com/Michalogene/cloud-atlas",
+  "licence": "MIT; exported skies CC0",
+  "took": "draws the skies of sky.mjs",
+  "used_in": [
+   "skills/light/scripts/sky.mjs"
+  ]
+ },
+ {
+  "id": "colmap",
+  "kind": "program",
+  "name": "COLMAP",
+  "by": "Johannes L. Schönberger and contributors (ETH Zurich, UNC Chapel Hill)",
+  "url": "https://github.com/colmap/colmap",
+  "licence": "BSD-3-Clause; SiftGPU inside it: education, research, non-profit",
+  "took": "finds the cameras, points and surface for scan",
+  "used_in": [
+   "skills/footage/scripts/scan.py",
+   "skills/footage/references/walks-and-photos.md"
+  ]
+ },
+ {
+  "id": "esbuild",
+  "name": "esbuild 0.28.2",
+  "by": "Evan Wallace",
+  "url": "https://github.com/evanw/esbuild",
+  "licence": "MIT",
+  "kind": "program",
+  "took": "Packs a page and Three.js into one file.",
+  "used_in": [
+   "skills/browser/scripts/build.mjs"
+  ]
+ },
+ {
+  "id": "gary-hometown-3d",
+  "kind": "program",
+  "name": "gary-hometown-3d",
+  "by": "Gary (曹淦, garycaogan)",
+  "url": "https://github.com/garycaogan/gary-hometown-3d",
+  "licence": "code MIT; texts and photo numbers CC BY 4.0",
+  "took": "camera out of one picture (adapted code); first count how close and how long a thing is seen; what gives a place away; exposure that comes late; the photo ruler, the numbers of 52 measured photos and what they show; room reflections and two microphones of a hand-held camera (space.py, toolbox.py), fetched, unchanged",
+  "used_in": [
+   "skills/camera/scripts/camera_from_picture.py",
+   "skills/camera/scripts/screen_time.py",
+   "skills/camera/references/shots.md",
+   "skills/check/references/giveaways.md",
+   "skills/look/scripts/ruler.py",
+   "skills/look/scripts/row.py",
+   "skills/look/data/photo_stats.csv",
+   "skills/look/references/real-photo-numbers.md",
+   "skills/places/examples/lounge_sound.py",
+   "skills/render/scripts/render_film.py",
+   "skills/render/references/engines-and-time.md",
+   "skills/render/references/long-render-rules.md"
+  ]
+ },
+ {
+  "id": "libmv",
+  "kind": "program",
+  "name": "libmv, the camera solver inside Blender",
+  "by": "libmv authors, Sergey Sharybin and the Blender contributors",
+  "url": "https://github.com/libmv/libmv",
+  "licence": "MIT (libmv), GPL (Blender)",
+  "took": "solves the camera for solve",
+  "used_in": [
+   "skills/footage/scripts/solve.py"
+  ]
+ },
+ {
+  "id": "luxcore",
+  "kind": "program",
+  "name": "LuxCore",
+  "by": "LuxCoreRender project",
+  "url": "https://github.com/LuxCoreRender/LuxCore",
+  "licence": "Apache-2.0",
+  "took": "independent judge for the light patterns; prism example",
+  "used_in": [
+   "skills/light/tests/caustics_truth_luxcore.py",
+   "skills/light/examples/luxcore_prism.py"
+  ]
+ },
+ {
+  "id": "mitsuba",
+  "kind": "program",
+  "name": "Mitsuba 3",
+  "by": "EPFL Realistic Graphics Lab (Wenzel Jakob and others)",
+  "url": "https://github.com/mitsuba-renderer/mitsuba3",
+  "licence": "BSD-3-Clause",
+  "took": "shoots the sun's rays through glass and water; the published description of its .packed files; own reader",
+  "used_in": [
+   "skills/light/scripts/photons.py",
+   "skills/places/scripts/room_packed.py",
+   "skills/places/scripts/room_unpack.py"
+  ]
+ },
+ {
+  "id": "moge",
+  "kind": "program",
+  "name": "MoGe-3",
+  "by": "Lingyu Kong, Ruicheng Wang, Jiaolong Yang and others, Microsoft Research and University of Science and Technology of China",
+  "url": "https://github.com/microsoft/MoGe",
+  "licence": "MIT (code), CC BY-NC-SA 4.0 (trained file)",
+  "took": "distances and lens out of one photo",
+  "used_in": [
+   "skills/footage/scripts/photo3d.py",
+   "skills/footage/references/one-photo.md"
+  ]
+ },
+ {
+  "id": "nanolize",
+  "kind": "program",
+  "name": "nanolize (nano-code2video)",
+  "by": "NVIDIA, NVlabs",
+  "url": "https://github.com/NVlabs/nanolize",
+  "licence": "Apache-2.0",
+  "took": "nine photos of fields, parks and forests whose greens were measured; Its movement pipeline (mocap.py: reading recordings, turning them onto a simple skeleton, pinning the feet) is fetched and called unchanged; the dressed figure serves for previews; loader and converter of the object library, surfaces in real size without a UV map, and the cards on nature, water, sky and realism",
+  "used_in": [
+   "skills/look/scripts/greens.py",
+   "skills/look/references/ordinary-not-pretty.md",
+   "skills/people/scripts/walking_kit.py",
+   "skills/people/scripts/soma_to_kit.py",
+   "skills/people/scripts/kit_to_mpfb.py",
+   "skills/people/scripts/moves.py",
+   "skills/people/scripts/move_preview.py",
+   "skills/things/scripts/library.py",
+   "skills/things/scripts/objects.py",
+   "skills/things/scripts/nv_convert.py",
+   "skills/nature/references/ready-code.md",
+   "skills/nature/examples/ravine_clip.py"
+  ]
+ },
+ {
+  "id": "simready",
+  "name": "NVIDIA SimReady Assets",
+  "by": "NVIDIA",
+  "url": "https://huggingface.co/datasets/nvidia/simready-assets",
+  "licence": "CC BY 4.0",
+  "kind": "program",
+  "took": "The beaker in the comparison picture; about 3,300 objects with true size, weight, friction and bounce; the description of a film that shows one must name them",
+  "used_in": [
+   "skills/browser/references/blender_and_browser.jpg",
+   "skills/things/scripts/library.py",
+   "skills/things/scripts/nv_convert.py",
+   "skills/things/scripts/objects.py"
+  ]
+ },
+ {
+  "id": "oidn",
+  "name": "Open Image Denoise",
+  "by": "Intel",
+  "url": "https://github.com/RenderKit/oidn",
+  "licence": "Apache 2.0",
+  "kind": "program",
+  "took": "The noise filter inside Blender, called directly to clean pictures that another card has drawn.",
+  "used_in": [
+   "skills/render/scripts/farm_clean.py"
+  ]
+ },
+ {
+  "id": "openstreetmap",
+  "kind": "program",
+  "name": "OpenStreetMap",
+  "by": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licence": "ODbL 1.0",
+  "took": "roads and outlines of houses; its line must stand in the description of the film",
+  "used_in": [
+   "skills/places/scripts/land_fetch.py",
+   "skills/places/scripts/land.py"
+  ]
+ },
+ {
+  "id": "motion-graphics-skill",
+  "kind": "program",
+  "name": "Opus-5.6 Blender motion graphics skill",
+  "by": "Seif Hashish (Hash-7777)",
+  "url": "https://github.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+  "licence": "MIT",
+  "took": "counting of dangerous flashes (adapted), equal steps in a dive through scales, what starts to move takes the eye; physics.py: how real things move, as functions of the second; fetched, unchanged",
+  "used_in": [
+   "skills/story/scripts/like_this.py",
+   "skills/story/references/explaining-hard-things.md",
+   "skills/story/references/planning.md",
+   "skills/things/SKILL.md",
+   "skills/things/references/surfaces-and-wear.md"
+  ]
+ },
+ {
+  "id": "physicallybased",
+  "kind": "program",
+  "name": "Physically Based database",
+  "by": "Anton Palmqvist and contributors",
+  "url": "https://physicallybased.info",
+  "licence": "CC0 1.0",
+  "took": "measured values of 122 materials and the sensors of 125 cameras; measured colour, gloss, refraction and absorption of 122 substances",
+  "used_in": [
+   "skills/things/scripts/real_materials.py",
+   "skills/camera/scripts/real_cameras.py",
+   "skills/things/data/materials.json"
+  ]
+ },
+ {
+  "id": "playwright",
+  "name": "Playwright core 1.66.1",
+  "by": "Microsoft",
+  "url": "https://github.com/microsoft/playwright",
+  "licence": "Apache 2.0",
+  "kind": "program",
+  "took": "Starts and steers the invisible browser.",
+  "used_in": [
+   "lib/moviekit.mjs",
+   "skills/browser/scripts/frames.mjs",
+   "skills/browser/scripts/page_look.mjs",
+   "skills/browser/scripts/page_look_gpu.mjs"
+  ]
+ },
+ {
+  "id": "polyhaven",
+  "name": "Poly Haven",
+  "by": "Poly Haven and its makers",
+  "url": "https://polyhaven.com",
+  "licence": "CC0",
+  "kind": "program",
+  "took": "Microscope, chemistry set and table in the comparison picture; scanned objects, photographed surfaces and skies, fetched by library.py",
+  "used_in": [
+   "skills/browser/references/blender_and_browser.jpg",
+   "skills/things/scripts/library.py",
+   "skills/things/scripts/objects.py",
+   "skills/places/scripts/floor.py",
+   "skills/places/scripts/lawn.py",
+   "skills/places/scripts/stains.py"
+  ]
+ },
+ {
+  "id": "ravine",
+  "name": "Ravine (procedural WebGPU vegetation)",
+  "by": "Diffusion Studio Inc.",
+  "url": "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+  "licence": "MIT",
+  "kind": "program",
+  "took": "The filmed gorge with which browser graphics and Blender were compared; the gorge itself, filmed; its generator, run without a browser and brought into Blender; its rules for rock, plants, litter and wind",
+  "used_in": [
+   "skills/browser/references/blender-or-browser.md",
+   "skills/nature/scripts/ravine_film.mjs",
+   "skills/nature/scripts/ravine_build.py",
+   "skills/nature/scripts/ravine_to_blender.py",
+   "skills/nature/scripts/ravine_page/film.js",
+   "skills/nature/scripts/ravine_export/main.rs",
+   "skills/nature/references/how-plants-grow.md",
+   "skills/nature/references/ravine.jpg"
+  ]
+ },
+ {
+  "id": "pixar-ies",
+  "kind": "program",
+  "name": "RenderMan IES profiles",
+  "by": "Pixar (Dylan Sisson, Leif Pedersen)",
+  "url": "https://renderman.pixar.com/ies-profiles",
+  "licence": "Public Domain Mark 1.0",
+  "took": "19 measured light shapes, fetched at setup",
+  "used_in": [
+   "skills/light/scripts/real_light.py"
+  ]
+ },
+ {
+  "id": "three",
+  "name": "Three.js 0.188.0",
+  "by": "Ricardo Cabello (mrdoob) and contributors",
+  "url": "https://github.com/mrdoob/three.js",
+  "licence": "MIT",
+  "kind": "program",
+  "took": "Draws every page of the browser tools; its source and migration guide are the basis of the page threejs-r188.md.",
+  "used_in": [
+   "skills/browser/scripts/src/picture.js",
+   "skills/browser/scripts/src/picture_gpu.js",
+   "skills/browser/scripts/src/wander.js",
+   "skills/browser/scripts/src/walk.js",
+   "skills/browser/references/threejs-r188.md",
+   "skills/browser/examples/still_life.js"
+  ]
+ },
+ {
+  "id": "usgs-3dep",
+  "kind": "program",
+  "name": "USGS 3DEP heights and USDA NAIP photos",
+  "by": "U.S. Geological Survey; U.S. Department of Agriculture",
+  "url": "https://www.usgs.gov/3d-elevation-program",
+  "licence": "public domain",
+  "took": "ground heights and photos from above of the USA",
+  "used_in": [
+   "skills/places/scripts/land_fetch.py",
+   "skills/places/scripts/land.py"
+  ]
+ },
+ {
+  "id": "3dgs-mcmc",
+  "kind": "text",
+  "name": "3D Gaussian Splatting as Markov Chain Monte Carlo",
+  "by": "Shakiba Kheradmand and others",
+  "url": "https://arxiv.org/abs/2404.09591",
+  "licence": "paper, ideas only",
+  "took": "spots that nobody sees are put where much is seen, and wander until they are needed",
+  "used_in": [
+   "skills/footage/scripts/splats.py"
+  ]
+ },
+ {
+  "id": "3dgs",
+  "kind": "text",
+  "name": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+  "by": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, George Drettakis",
+  "url": "https://arxiv.org/abs/2308.04079",
+  "licence": "paper, ideas only (its program is for research only and was not used)",
+  "took": "the idea: a place as soft coloured spots that are learned from photos",
+  "used_in": [
+   "skills/footage/scripts/splats.py"
+  ]
+ },
+ {
+  "id": "3dworldbuilding",
+  "kind": "text",
+  "name": "3DWorldBuilding.skill",
+  "by": "Newzil, adapted from 数字生命卡兹克 with the original author's permission",
+  "url": "https://mp.weixin.qq.com/s/S6P9gXTWy1r9B7qc46KfTQ",
+  "licence": "MIT",
+  "took": "gates and records for larger projects; what is known, concluded, imagined; a small sample first; what to freeze before a long render; in own words",
+  "used_in": [
+   "skills/check/references/check-a-thing.md",
+   "skills/places/references/historical-places.md"
+  ]
+ },
+ {
+  "id": "ddjcxx-post",
+  "kind": "text",
+  "name": "Article on three-minute films about classical texts",
+  "by": "@DDJCXX on X",
+  "url": "https://x.com/DDJCXX/status/2136310975338889533",
+  "licence": "article, ideas only",
+  "took": "the thinking behind guwen-cinema-studio",
+  "used_in": [
+   "skills/story/SKILL.md"
+  ]
+ },
+ {
+  "id": "awesome-opus5-5-videos",
+  "kind": "text",
+  "name": "awesome-opus5-5-videos",
+  "by": "yihui-dev",
+  "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+  "licence": "MIT (list); films and prompts belong to their makers",
+  "took": "one rule that carries a film, sounds that come back; ideas only",
+  "used_in": [
+   "skills/story/references/planning.md"
+  ]
+ },
+ {
+  "id": "awesome-opus-videos",
+  "kind": "text",
+  "name": "awesome-opus5-6-videos",
+  "by": "yihui-dev",
+  "url": "https://github.com/yihui-dev/awesome-opus5-6-videos",
+  "licence": "MIT (list)",
+  "took": "pointed to films made by agents and their prompts",
+  "used_in": [
+   "skills/start/references/films-made-by-agents.md"
+  ]
+ },
+ {
+  "id": "backgroundmattingv2",
+  "kind": "text",
+  "name": "Background Matting V2",
+  "by": "Shanchuan Lin and others, University of Washington",
+  "url": "https://github.com/PeterL1n/BackgroundMattingV2",
+  "licence": "MIT",
+  "took": "read only: the idea of filming the empty place first",
+  "used_in": [
+   "skills/footage/references/filmed-person.md"
+  ]
+ },
+ {
+  "id": "blender-open-data",
+  "name": "Blender Open Data",
+  "by": "Blender Foundation and its testers",
+  "url": "https://opendata.blender.org",
+  "licence": "free of licence by its own page",
+  "kind": "text",
+  "took": "Points of graphics cards, to guess what an old computer adds.",
+  "used_in": [
+   "skills/render/references/engines-and-time.md",
+   "skills/render/references/farm.md"
+  ]
+ },
+ {
+  "id": "afterlight",
+  "kind": "text",
+  "name": "Building a photorealistic browser game with GPT-6.3 Astra",
+  "by": "Thomas Ricouard, OpenAI",
+  "url": "https://developers.openai.com/blog/building-afterlight-with-astra",
+  "licence": "none given: ideas only",
+  "took": "a version to walk in early; compare with a fixed exposure",
+  "used_in": [
+   "skills/start/scripts/walk.py"
+  ]
+ },
+ {
+  "id": "code2video-rally",
+  "kind": "text",
+  "name": "code2video-rally",
+  "by": "NVIDIA (NVlabs)",
+  "url": "https://github.com/NVlabs/nanolize/tree/code2video-rally",
+  "licence": "Apache-2.0",
+  "took": "how a complete film made by agents is organised",
+  "used_in": [
+   "skills/start/references/films-made-by-agents.md"
+  ]
+ },
+ {
+  "id": "comfyui",
+  "name": "ComfyUI",
+  "by": "Comfy Org and contributors",
+  "url": "https://github.com/Comfy-Org/ComfyUI",
+  "licence": "GPL-3.0",
+  "kind": "text",
+  "took": "Read: how an agent starts a workflow without a window.",
+  "used_in": [
+   "skills/ai-video/references/models-and-licences.md"
+  ]
+ },
+ {
+  "id": "wikipedia-light",
+  "kind": "text",
+  "name": "Exposure value, Lux, Orders of magnitude (illuminance)",
+  "by": "Wikipedia authors",
+  "url": "https://en.wikipedia.org/wiki/Exposure_value",
+  "licence": "CC BY-SA 4.0 (only numbers taken)",
+  "took": "how bright typical places are",
+  "used_in": [
+   "skills/light/references/real-numbers.md"
+  ]
+ },
+ {
+  "id": "filament",
+  "kind": "text",
+  "name": "Filament documents",
+  "by": "Google (Romain Guy, Mathias Agopian and others)",
+  "url": "https://github.com/google/filament",
+  "licence": "Apache-2.0",
+  "took": "light in lux, lumen and nits, exposure from stop, shutter and ISO, colours of metals, measured sun and sky",
+  "used_in": [
+   "skills/light/scripts/real_light.py",
+   "skills/light/references/real-numbers.md"
+  ]
+ },
+ {
+  "id": "film-realism-workflow",
+  "kind": "text",
+  "name": "film-realism-workflow",
+  "by": "mizunoreisuke",
+  "url": "https://github.com/mizunoreisuke/film-realism-workflow",
+  "licence": "none: ideas only",
+  "took": "one experiment before the repair, three risky seconds first, straight pieces in round outlines",
+  "used_in": [
+   "skills/start/references/first-experiment.md",
+   "skills/check/scripts/tells.py"
+  ]
+ },
+ {
+  "id": "flamenco",
+  "name": "Flamenco",
+  "by": "Blender Studio",
+  "url": "https://flamenco.blender.org",
+  "licence": "GPL-3.0",
+  "kind": "text",
+  "took": "Read and named as the way for larger farms.",
+  "used_in": [
+   "skills/render/references/farm.md"
+  ]
+ },
+ {
+  "id": "gsap",
+  "kind": "text",
+  "name": "GSAP 3.15",
+  "by": "GreenSock, Webflow",
+  "url": "https://github.com/greensock/GSAP",
+  "licence": "own free licence, not open source: no code taken",
+  "took": "names and mathematics of common movement curves",
+  "used_in": [
+   "skills/edit/scripts/eases.py"
+  ]
+ },
+ {
+  "id": "teddyaisi",
+  "name": "How to Make Realistic 3D Scenes",
+  "by": "Teddy (@teddyaisi)",
+  "url": "https://x.com/teddyaisi/status/2132481408660623437",
+  "licence": "none given: ideas only",
+  "kind": "text",
+  "took": "The idea that every picture is the mean of many looks through the open shutter, and that one time variable moves everything; words of the trade instead of words of a program; the camera where a real person stands",
+  "used_in": [
+   "skills/browser/scripts/frames.mjs",
+   "skills/browser/scripts/src/picture.js",
+   "skills/start/SKILL.md"
+  ]
+ },
+ {
+  "id": "kandinsky",
+  "name": "Kandinsky 6.0 Video",
+  "by": "Kandinsky Lab",
+  "url": "https://github.com/kandinskylab/kandinsky-6",
+  "licence": "MIT",
+  "kind": "text",
+  "took": "Read: what it does and its measured times.",
+  "used_in": [
+   "skills/ai-video/references/models-and-licences.md"
+  ]
+ },
+ {
+  "id": "lieflat-less-ai-tone",
+  "kind": "text",
+  "name": "Lieflat Less AI Tone",
+  "by": "shiujan",
+  "url": "https://github.com/larashero3-dotcom/lieflat-less-ai-tone",
+  "licence": "CC BY-NC 4.0: findings in own words, no text taken",
+  "took": "which signs in a text come from machines and which do not",
+  "used_in": [
+   "skills/story/scripts/plain_voice.py",
+   "skills/story/references/words-that-sound-human.md"
+  ]
+ },
+ {
+  "id": "ltx",
+  "name": "LTX-2.5 and its add-ons",
+  "by": "Lightricks",
+  "url": "https://github.com/Lightricks/LTX-2",
+  "licence": "Apache 2.0 (code); LTX-2.x Community License (weights)",
+  "kind": "text",
+  "took": "Read: sizes, numbers of pictures, guide videos, duties of the licence.",
+  "used_in": [
+   "skills/ai-video/references/models-and-licences.md",
+   "skills/ai-video/references/steer-with-a-grey-preview.md"
+  ]
+ },
+ {
+  "id": "matanyone-e",
+  "kind": "text",
+  "name": "MatAnyone-E",
+  "by": "Shuyun Wang, Shangchen Zhou and others, S-Lab, Nanyang Technological University",
+  "url": "https://github.com/Shuyun-Wang/MatAnyone-E",
+  "licence": "S-Lab License 1.0: non-commercial",
+  "took": "read only: how well a person can be cut out of a clip today, speed and memory as its makers measured them",
+  "used_in": [
+   "skills/footage/references/filmed-person.md"
+  ]
+ },
+ {
+  "id": "mip-splatting",
+  "kind": "text",
+  "name": "Mip-Splatting: Alias-free 3D Gaussian Splatting",
+  "by": "Zehao Yu and others",
+  "url": "https://arxiv.org/abs/2311.16493",
+  "licence": "paper, ideas only",
+  "took": "no spot finer than what the nearest photo could see",
+  "used_in": [
+   "skills/footage/scripts/splats.py"
+  ]
+ },
+ {
+  "id": "oklab",
+  "kind": "text",
+  "name": "Oklab, a perceptual colour space",
+  "by": "Björn Ottosson",
+  "url": "https://bottosson.github.io/posts/oklab/",
+  "licence": "article; only its published matrices taken",
+  "took": "pulls colours no screen can show softly into range",
+  "used_in": [
+   "skills/look/scripts/film/stock.py"
+  ]
+ },
+ {
+  "id": "post-dimmensck",
+  "name": "Post about Rigel3D",
+  "by": "@DimmensCK on X",
+  "url": "https://x.com/dimmensck/status/2137790727115686290",
+  "licence": "none given: a pointer only",
+  "took": "Started the search that found the dog model and the recorded movements.",
+  "used_in": [
+   "skills/animals/references/another-animal.md"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "post-facaishijia",
+  "name": "Post about SAM 3D Body",
+  "by": "@facaishijia on X",
+  "url": "https://x.com/facaishijia/status/2137889369331540211",
+  "licence": "none given: a pointer only",
+  "took": "Showed the way from a filmed person to a BVH file; read, not tried.",
+  "used_in": [
+   "skills/people/references/movement.md"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "dimmensck-colmap-post",
+  "kind": "text",
+  "name": "Post on COLMAP",
+  "by": "@DimmensCK on X",
+  "url": "https://x.com/DimmensCK/status/2137815884723032504",
+  "licence": "post, ideas only",
+  "took": "pointed to COLMAP",
+  "used_in": []
+ },
+ {
+  "id": "dimmensck-dmap-post",
+  "kind": "text",
+  "name": "Post on DMap",
+  "by": "@DimmensCK on X",
+  "url": "https://x.com/DimmensCK/status/2137654829677953042",
+  "licence": "post, ideas only",
+  "took": "pointed to DMap",
+  "used_in": []
+ },
+ {
+  "id": "four-renderers-post",
+  "kind": "text",
+  "name": "Post on four free renderers",
+  "by": "@akhomssi on X",
+  "url": "https://x.com/akhomssi/status/2137691565443420666",
+  "licence": "post, ideas only",
+  "took": "pointed to Mitsuba, LuxCore, appleseed and OSPRay; the way to Mitsuba and its twenty furnished rooms",
+  "used_in": [
+   "skills/places/scripts/room.py"
+  ]
+ },
+ {
+  "id": "jackmudr-post",
+  "kind": "text",
+  "name": "Post on HyperFrames",
+  "by": "@Jackmudr on X",
+  "url": "https://x.com/Jackmudr/status/2137721764805517584",
+  "licence": "post, ideas only",
+  "took": "pointed to HyperFrames",
+  "used_in": [
+   "skills/edit/references/titles-numbers-motion.md"
+  ]
+ },
+ {
+  "id": "juzi6869-post",
+  "name": "Post on realism skills",
+  "by": "@juzi6869",
+  "url": "https://x.com/juzi6869/status/2137430596108292358",
+  "licence": "none given: links only",
+  "kind": "text",
+  "took": "Led to the two Muse skills; pointed to Muse Realism Studio and Lieflat Less AI Tone",
+  "used_in": [
+   "skills/ai-video/references/how-to-ask.md",
+   "skills/look/references/ordinary-not-pretty.md",
+   "skills/story/references/words-that-sound-human.md"
+  ]
+ },
+ {
+  "id": "post-ravisparikh",
+  "name": "Post that led to Physika",
+  "by": "@ravisparikh on X",
+  "url": "https://x.com/ravisparikh/status/2137637143711531039",
+  "licence": "none given: a pointer only",
+  "took": "Showed the way to Physika; its speed claims did not hold, the maker's own page is more modest.",
+  "used_in": [
+   "skills/people/references/clothes.md"
+  ],
+  "kind": "text"
+ },
+ {
+  "id": "shoumya23-post",
+  "kind": "text",
+  "name": "Post with five projects for agents that build 3D",
+  "by": "@Shoumya23 on X",
+  "url": "https://x.com/Shoumya23/status/2137845541711253776",
+  "licence": "post",
+  "took": "pointed to blender-skills, img2threejs and sculta",
+  "used_in": [
+   "skills/check/references/check-a-thing.md"
+  ]
+ },
+ {
+  "id": "ainne-queen-post",
+  "kind": "text",
+  "name": "Post with free tools for 3D films",
+  "by": "@Ainne_Queen on X",
+  "url": "https://x.com/Ainne_Queen/status/2137288856588165269",
+  "licence": "post, ideas only",
+  "took": "pointed to MoGe; the way to open data for American landscapes",
+  "used_in": [
+   "skills/places/scripts/land_fetch.py"
+  ]
+ },
+ {
+  "id": "ignora-post",
+  "name": "Post with ten projects round Three.js",
+  "by": "@ignora_xyz",
+  "url": "https://x.com/ignora_xyz/status/2137624815083332086",
+  "licence": "none given: links only",
+  "kind": "text",
+  "took": "Led to threejs-skills, Spark and the projects that were judged and left out.",
+  "used_in": [
+   "skills/browser/references/blender-or-browser.md",
+   "skills/browser/references/threejs-r188.md"
+  ]
+ },
+ {
+  "id": "hgg1668-post",
+  "kind": "text",
+  "name": "Post with thirteen repositories",
+  "by": "@hgg1668 on X",
+  "url": "https://x.com/hgg1668/status/2137899435682095165",
+  "licence": "post, ideas only",
+  "took": "pointed to EffectCraft; pointed to Lemo-Opuscar, rea-video and others",
+  "used_in": [
+   "skills/look/scripts/old_camera.py",
+   "skills/story/scripts/camera_path.py"
+  ]
+ },
+ {
+  "id": "0xclayo-post",
+  "kind": "text",
+  "name": "Post with twenty projects",
+  "by": "@0xclayo on X",
+  "url": "https://x.com/0xclayo/status/2137549253555666976",
+  "licence": "post, ideas only",
+  "took": "pointed to cinecode and video-use; Showed the way to Kimodo; one change per shot, done when; pointed to cinecode and video-use",
+  "used_in": [
+   "skills/people/scripts/kimodo_notext.py",
+   "skills/story/references/planning.md"
+  ]
+ },
+ {
+  "id": "xfunbox-post",
+  "kind": "text",
+  "name": "Post with twenty tools",
+  "by": "@xfunbox on X",
+  "url": "https://x.com/xfunbox/status/2137828719775625377",
+  "licence": "post, ideas only",
+  "took": "led to the tools that cut a person out of a clip",
+  "used_in": []
+ },
+ {
+  "id": "pymatting",
+  "kind": "text",
+  "name": "PyMatting",
+  "by": "Thomas Germer and others",
+  "url": "https://github.com/pymatting/pymatting",
+  "licence": "MIT",
+  "took": "read only: takes the old wall's colour out of hair",
+  "used_in": [
+   "skills/footage/references/filmed-person.md"
+  ]
+ },
+ {
+  "id": "sam2",
+  "kind": "text",
+  "name": "SAM 2.1",
+  "by": "Meta AI",
+  "url": "https://github.com/facebookresearch/sam2",
+  "licence": "Apache-2.0",
+  "took": "read only: one click, and the outline of a thing follows it through a clip",
+  "used_in": [
+   "skills/footage/references/filmed-person.md"
+  ]
+ },
+ {
+  "id": "van-wijk-nuij",
+  "kind": "text",
+  "name": "Smooth and efficient zooming and panning (2003)",
+  "by": "Jarke J. van Wijk and Wim A. A. Nuij",
+  "url": "https://doi.org/10.1109/INFVIS.2003.1249004",
+  "licence": "paper; only the formula, own code",
+  "took": "the path that draws back until both places are in the picture",
+  "used_in": [
+   "skills/camera/scripts/between.py"
+  ]
+ },
+ {
+  "id": "spark",
+  "name": "Spark 2.5.0",
+  "by": "World Labs and contributors (sparkjsdev)",
+  "url": "https://github.com/sparkjsdev/spark",
+  "licence": "MIT",
+  "kind": "text",
+  "took": "Read: what Gaussian splats can and cannot do in a film.",
+  "used_in": [
+   "skills/browser/references/blender-or-browser.md"
+  ]
+ },
+ {
+  "id": "video-director",
+  "kind": "text",
+  "name": "video-director",
+  "by": "UniqAI",
+  "url": "https://github.com/uniqaiapp/video-director",
+  "licence": "MIT; its references CC BY 4.0, changed here",
+  "took": "words for camera, light and the movement of materials",
+  "used_in": [
+   "skills/camera/references/shots.md"
+  ]
+ },
+ {
+  "id": "wan",
+  "name": "Wan2.2, Wan2.2-Fun (VideoX-Fun) and VACE",
+  "by": "Alibaba: Wan team, PAI, Tongyi Lab",
+  "url": "https://github.com/Wan-Video/Wan2.2",
+  "licence": "Apache 2.0",
+  "kind": "text",
+  "took": "Read: sizes, memory, guides by depth, pose and edges.",
+  "used_in": [
+   "skills/ai-video/references/models-and-licences.md",
+   "skills/ai-video/references/steer-with-a-grey-preview.md"
+  ]
+ },
+ {
+  "id": "wcag-flashes",
+  "kind": "text",
+  "name": "WCAG 2.3.1, three flashes or below threshold",
+  "by": "W3C",
+  "url": "https://www.w3.org/TR/WCAG21/#three-flashes-or-below-threshold",
+  "licence": "W3C document licence; one number taken",
+  "took": "the limit for flashing light",
+  "used_in": [
+   "skills/check/references/find-glitches.md"
+  ]
+ },
+ {
+  "id": "webgpu-claude-skill",
+  "name": "webgpu-claude-skill",
+  "by": "dgreenheck",
+  "url": "https://github.com/dgreenheck/webgpu-claude-skill",
+  "licence": "MIT by its README, no licence file: ideas only",
+  "kind": "text",
+  "took": "Two warnings about WebGPU pages, in our own words.",
+  "used_in": [
+   "skills/browser/references/threejs-r188.md"
+  ]
+ },
+ {
+  "id": "dkundel",
+  "kind": "text",
+  "name": "What it is like to direct a launch video",
+  "by": "Dominik Kundel (@dkundel on X)",
+  "url": "https://x.com/dkundel/status/2131522632688291959",
+  "licence": "none given: ideas only",
+  "took": "parts that move with 24 pictures a second in a film of 60 are only seen in motion",
+  "used_in": [
+   "skills/check/scripts/viewings.py"
+  ]
+ }
+]

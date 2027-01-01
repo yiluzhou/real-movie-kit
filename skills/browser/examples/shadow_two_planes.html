@@ -1,0 +1,433 @@
+<!doctype html><meta charset="utf-8" />
+<body style="margin: 0; background: #2b2b2b">
+  <canvas id="c" width="1744" height="1030"></canvas>
+  <script>
+    /* Shadow pictures that need no hand-set bias: seven methods in six scenes, measured against exactly traced sunlight.
+
+   Red = falsely dark, blue = falsely lit. Runs on the processor in 4 s:
+     python kit.py run page_look skills/browser/examples/shadow_two_planes.html OUT.png --size 1744x1030 --js "RESULT"
+   RESULT = percent of the lit and of the shaded points that are wrong; the soft rim of 1.9 texels is left out.
+
+   For pages with shaders of your own copy from here: the program `deep` (writes the slope of whatever throws the shadow beside
+   the depth), `seen()` in `surf` with mode 2, and FINE = 2 ** -gl.getParameter(gl.SUBPIXEL_BITS).
+   Three.js itself does not store that slope; there a normalBias of 1.5 texels is the best of the simple ways.
+
+   The two passes `deep` and `seen()` are adapted from Ashen Core 0.1.0rc6 (shaders/depth.frag, surface.frag), Copyright 2026 Nick,
+   Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), https://github.com/nkieswetter/ashen-engine , commit 5a0eb6f.
+   Changed: WebGL 2 instead of OpenGL 3.3; the tolerance follows the raster of the machine (1.5 steps, at most .004) instead of the
+   fixed 1/128 and .00008, which fails wherever the raster is coarser than 8 bits. The other methods, the scenes and the measuring
+   are our own. */
+    const W = 360,
+      H = 240,
+      N = 1024,
+      cv = document.createElement('canvas');
+    cv.width = W;
+    cv.height = H;
+    const gl = cv.getContext('webgl2', { antialias: false });
+    if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw Error('no float targets');
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+      dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+      cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+      unit = a => {
+        const l = Math.hypot(...a);
+        return a.map(v => v / l);
+      };
+    class S {
+      constructor() {
+        this.p = [];
+        this.n = [];
+      }
+      tri(a, b, c, na, nb, nc) {
+        const n = unit(cross(sub(b, a), sub(c, a)));
+        this.p.push(...a, ...b, ...c);
+        this.n.push(...(na || n), ...(nb || n), ...(nc || n));
+        return this;
+      }
+      quad(a, b, c, d) {
+        return this.tri(a, b, c).tri(a, c, d);
+      }
+      box(x, y, z, w, d, h) {
+        const X = x - w / 2,
+          Y = y - d / 2,
+          A = [X, Y, z],
+          B = [X + w, Y, z],
+          C = [X + w, Y + d, z],
+          D = [X, Y + d, z],
+          u = v => [v[0], v[1], z + h];
+        return this.quad(u(A), u(B), u(C), u(D))
+          .quad(A, B, u(B), u(A))
+          .quad(B, C, u(C), u(B))
+          .quad(C, D, u(D), u(C))
+          .quad(D, A, u(A), u(D))
+          .quad(D, C, B, A);
+      }
+      floor(s) {
+        return this.quad([-s, -s, 0], [s, -s, 0], [s, s, 0], [-s, s, 0]);
+      }
+      ball(x, y, r, m = 14, k = 22) {
+        const P = (i, j) => {
+            const a = (Math.PI * i) / m,
+              b = (2 * Math.PI * j) / k;
+            return [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), -Math.cos(a)];
+          },
+          Q = v => [x + r * v[0], y + r * v[1], r + r * v[2]];
+        for (let i = 0; i < m; i++)
+          for (let j = 0; j < k; j++) {
+            const a = P(i, j),
+              b = P(i, j + 1),
+              c = P(i + 1, j + 1),
+              d = P(i + 1, j);
+            if (i) this.tri(Q(a), Q(b), Q(c), a, b, c);
+            if (i < m - 1) this.tri(Q(a), Q(c), Q(d), a, c, d);
+          }
+        return this;
+      }
+      trough() {
+        const X = [...Array(11)].map((_, i) => -2 + 0.4 * i),
+          n = v => unit([-0.44 * v, 0, 1]);
+        for (let i = 0; i < 10; i++) {
+          const a = X[i],
+            b = X[i + 1],
+            f = (v, y) => [v, y, 0.22 * v * v];
+          this.tri(f(a, -2), f(b, -2), f(b, 2), n(a), n(b), n(b)).tri(f(a, -2), f(b, 2), f(a, 2), n(a), n(b), n(a));
+        }
+        return this;
+      }
+    }
+    const SC = [
+      [
+        'box on a floor, sun 36 degrees high',
+        new S().floor(4.5).box(0, 0, 0, 2, 2, 2),
+        [-1, -0.5, 0.8],
+        [5, -7, 4],
+        [0, 0, 0.7],
+        36,
+      ],
+      [
+        'the same, sun 9 degrees high',
+        new S().floor(4.5).box(0, 0, 0, 1, 1, 0.6),
+        [-1, -0.35, 0.17],
+        [4, -6, 3],
+        [0.6, 0, 0.2],
+        36,
+      ],
+      ['ball touching a floor', new S().floor(3).ball(0, 0, 0.6), [-1, -0.5, 0.9], [1.6, -3, 1.5], [0.15, 0, 0.3], 34],
+      [
+        'thin walls with a gap',
+        new S().floor(3).box(0, -0.9, 0, 0.1, 1.15, 0.32).box(0, 0.9, 0, 0.1, 1.15, 0.32),
+        [-1, -0.02, 0.5],
+        [1.5, -3.6, 3.4],
+        [0.2, 0, 0],
+        40,
+      ],
+      ['bent sheet of ten flat strips', new S().trough(), [-1, -0.35, 1.2], [0, -5, 4], [0, 0, 0.2], 45],
+      [
+        'a leaf 3 cm above the floor',
+        new S().floor(3).box(-0.5, 0, 0.03, 0.8, 1.2, 0.004).box(0.9, 0, 0.03, 0.5, 0.8, 0.004),
+        [-1, -0.3, 0.9],
+        [1.2, -3.2, 2.6],
+        [0.2, 0, 0],
+        40,
+      ],
+    ];
+    const mul = (A, B) => {
+        const R = new Array(16).fill(0);
+        for (let i = 0; i < 4; i++)
+          for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) R[4 * i + j] += A[4 * i + k] * B[4 * k + j];
+        return R;
+      },
+      T = A => [...Array(16)].map((_, i) => A[4 * (i % 4) + (i >> 2)]);
+    function view(e, t) {
+      const f = unit(sub(t, e)),
+        r = unit(cross(f, Math.abs(f[2]) > 0.999 ? [0, 1, 0] : [0, 0, 1])),
+        u = cross(r, f);
+      return [...r, -dot(r, e), ...u, -dot(u, e), -f[0], -f[1], -f[2], dot(f, e), 0, 0, 0, 1];
+    }
+    function sun(P, d) {
+      const lo = [9, 9, 9],
+        hi = [-9, -9, -9];
+      for (let i = 0; i < P.length; i++) {
+        lo[i % 3] = Math.min(lo[i % 3], P[i]);
+        hi[i % 3] = Math.max(hi[i % 3], P[i]);
+      }
+      const c = lo.map((v, i) => (v + hi[i]) / 2),
+        s = Math.max(Math.hypot(...sub(hi, lo)), 1),
+        V = view(
+          c.map((v, i) => v + d[i] * (s + 1)),
+          c,
+        ),
+        L = [1e9, 1e9, 1e9],
+        U = [-1e9, -1e9, -1e9];
+      for (let k = 0; k < 8; k++) {
+        const q = [k & 1 ? hi[0] : lo[0], k & 2 ? hi[1] : lo[1], k & 4 ? hi[2] : lo[2]];
+        for (let i = 0; i < 3; i++) {
+          const v = V[4 * i] * q[0] + V[4 * i + 1] * q[1] + V[4 * i + 2] * q[2] + V[4 * i + 3];
+          L[i] = Math.min(L[i], v);
+          U[i] = Math.max(U[i], v);
+        }
+      }
+      const pad = Math.max(0.12, s * 0.025);
+      for (let i = 0; i < 3; i++) {
+        L[i] -= pad;
+        U[i] += pad;
+      }
+      const O = [
+        2 / (U[0] - L[0]),
+        0,
+        0,
+        -(U[0] + L[0]) / (U[0] - L[0]),
+        0,
+        2 / (U[1] - L[1]),
+        0,
+        -(U[1] + L[1]) / (U[1] - L[1]),
+        0,
+        0,
+        -2 / (U[2] - L[2]),
+        (U[2] + L[2]) / (U[2] - L[2]),
+        0,
+        0,
+        0,
+        1,
+      ];
+      return { m: mul(O, V), texel: Math.max(U[0] - L[0], U[1] - L[1]) / N, deep: U[2] - L[2] };
+    }
+    const prog = (v, f) => {
+      const p = gl.createProgram();
+      [
+        [gl.VERTEX_SHADER, v],
+        [gl.FRAGMENT_SHADER, f],
+      ].forEach(([k, s]) => {
+        const o = gl.createShader(k);
+        gl.shaderSource(o, '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\n' + s);
+        gl.compileShader(o);
+        if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o));
+        gl.attachShader(p, o);
+      });
+      gl.bindAttribLocation(p, 0, 'point');
+      gl.bindAttribLocation(p, 1, 'normal');
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+      return p;
+    };
+    const deep = prog(
+      'in vec3 point;uniform mat4 S;void main(){gl_Position=S*vec4(point,1.);}',
+      'out vec4 o;void main(){o=vec4(clamp(vec2(dFdx(gl_FragCoord.z),dFdy(gl_FragCoord.z)),vec2(-1.),vec2(1.)),0,1);}',
+    );
+    const surf = prog(
+      'in vec3 point,normal;uniform mat4 S,C;uniform float push;out vec3 w,n;out vec4 l;void main(){w=point;n=normal;l=S*vec4(point+push*normal,1.);gl_Position=C*vec4(point,1.);}',
+      `in vec3 w,n;in vec4 l;uniform sampler2D D,K;uniform int mode;uniform float bias,snap,cap;layout(location=0)out vec4 a;layout(location=1)out vec4 b;
+float seen(){vec3 uv=l.xyz/l.w*.5+.5;vec3 pl=cross(dFdx(uv),dFdy(uv));if(any(lessThan(uv,vec3(0)))||any(greaterThan(uv,vec3(1))))return 1.;ivec2 z=textureSize(D,0);vec2 tp=uv.xy*vec2(z);ivec2 c=ivec2(floor(tp));vec2 slope=vec2(0);if(abs(pl.z)>1e-6*length(pl))slope=-pl.xy/pl.z/vec2(z);
+ float tol=.000002+min(dot(abs(slope),vec2(snap)),cap),sum=0.;for(int j=-1;j<=1;++j)for(int i=-1;i<=1;++i){ivec2 t=c+ivec2(i,j);if(any(lessThan(t,ivec2(0)))||any(greaterThanEqual(t,z))){sum+=1.;continue;}float d=texelFetch(D,t,0).r,r=uv.z-bias;if(mode>0){vec2 e=vec2(t)+.5-tp;float off=dot(slope,e);if(mode>1)off=min(off,dot(texelFetch(K,t,0).rg,e));r=clamp(uv.z+off,0.,1.)-tol;}sum+=step(r,d);}return sum/9.;}
+void main(){a=vec4(w,seen());b=vec4(normalize(n),1);}`,
+    );
+    const tex = (i, f, t, w, h) => {
+      const x = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, x);
+      gl.texImage2D(gl.TEXTURE_2D, 0, i, w, h, 0, f, t, null);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST));
+      return x;
+    };
+    const D = tex(gl.DEPTH_COMPONENT32F, gl.DEPTH_COMPONENT, gl.FLOAT, N, N),
+      K = tex(gl.RG16F, gl.RG, gl.HALF_FLOAT, N, N),
+      A = tex(gl.RGBA32F, gl.RGBA, gl.FLOAT, W, H),
+      B = tex(gl.RGBA32F, gl.RGBA, gl.FLOAT, W, H),
+      Z = tex(gl.DEPTH_COMPONENT32F, gl.DEPTH_COMPONENT, gl.FLOAT, W, H);
+    const fbo = (c, z) => {
+      const f = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+      c.forEach((t, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0));
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, z, 0);
+      gl.drawBuffers(c.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw Error('fbo');
+      return f;
+    };
+    const FD = fbo([K], D),
+      FS = fbo([A, B], Z);
+    gl.enable(gl.DEPTH_TEST);
+    const BITS = gl.getParameter(gl.SUBPIXEL_BITS),
+      FINE = 2 ** -BITS;
+    window.BITS = BITS;
+    const METHODS = [
+      ['bias .0005', 0, 0.0005, 0],
+      ['bias .003', 0, 0.003, 0],
+      ['bias .01', 0, 0.01, 0],
+      ['push along normal, 1.5 texels', 0, 0.0002, 1.5],
+      ['own plane only, tolerance from the raster', 1, 0, 0, FINE * 1.5, 0.004],
+      ['both planes, fixed tolerance', 2, 0, 0, 1 / 128, 0.00008],
+      ['both planes, tolerance from the raster', 2, 0, 0, FINE * 1.5, 0.004],
+    ];
+    function traced(P, o, d) {
+      for (let i = 0; i < P.length; i += 9) {
+        const e1x = P[i + 3] - P[i],
+          e1y = P[i + 4] - P[i + 1],
+          e1z = P[i + 5] - P[i + 2],
+          e2x = P[i + 6] - P[i],
+          e2y = P[i + 7] - P[i + 1],
+          e2z = P[i + 8] - P[i + 2],
+          hx = d[1] * e2z - d[2] * e2y,
+          hy = d[2] * e2x - d[0] * e2z,
+          hz = d[0] * e2y - d[1] * e2x,
+          a = e1x * hx + e1y * hy + e1z * hz;
+        if (Math.abs(a) < 1e-12) continue;
+        const f = 1 / a,
+          sx = o[0] - P[i],
+          sy = o[1] - P[i + 1],
+          sz = o[2] - P[i + 2],
+          u = f * (sx * hx + sy * hy + sz * hz);
+        if (u < 0 || u > 1) continue;
+        const qx = sy * e1z - sz * e1y,
+          qy = sz * e1x - sx * e1z,
+          qz = sx * e1y - sy * e1x,
+          v = f * (d[0] * qx + d[1] * qy + d[2] * qz);
+        if (v < 0 || u + v > 1) continue;
+        if (f * (e2x * qx + e2y * qy + e2z * qz) > 1e-4) return 0;
+      }
+      return 1;
+    }
+    const out = document.getElementById('c').getContext('2d');
+    out.fillStyle = '#ddd';
+    out.font = '15px system-ui';
+    const R = [];
+    SC.forEach(([name, s, dir, eye, aim, fov], row) => {
+      const P = s.p,
+        d = unit(dir),
+        L = sun(P, d),
+        f = 1 / Math.tan((fov * Math.PI) / 360),
+        n = 0.08,
+        F = 60,
+        C = mul(
+          [(f * H) / W, 0, 0, 0, 0, f, 0, 0, 0, 0, -(F + n) / (F - n), (-2 * F * n) / (F - n), 0, 0, -1, 0],
+          view(eye, aim),
+        ),
+        vb = [P, s.n].map((x, i) => {
+          const b = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, b);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(x), gl.STATIC_DRAW);
+          gl.enableVertexAttribArray(i);
+          gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 0, 0);
+          return b;
+        }),
+        k = P.length / 3,
+        U = (p, n) => gl.getUniformLocation(p, n);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, FD);
+      gl.viewport(0, 0, N, N);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(deep);
+      gl.uniformMatrix4fv(U(deep, 'S'), false, T(L.m));
+      gl.drawArrays(gl.TRIANGLES, 0, k);
+      let core = null;
+      const a = new Float32Array(4 * W * H),
+        b = new Float32Array(4 * W * H);
+      // two directions across the sun, for the ring of a texel and a half in which every filtered edge is allowed to be soft
+      const x1 = unit(cross(d, [0, 0, 1])),
+        x2 = cross(x1, d);
+      METHODS.forEach(([label, mode, bias, push, snap = 0, cap = 0], col) => {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, FS);
+        gl.viewport(0, 0, W, H);
+        gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, -1]);
+        gl.clearBufferfv(gl.COLOR, 1, [0, 0, 0, 0]);
+        gl.clearBufferfv(gl.DEPTH, 0, [1]);
+        gl.useProgram(surf);
+        gl.uniformMatrix4fv(U(surf, 'S'), false, T(L.m));
+        gl.uniformMatrix4fv(U(surf, 'C'), false, T(C));
+        gl.uniform1f(U(surf, 'push'), push * L.texel);
+        gl.uniform1f(U(surf, 'bias'), bias);
+        gl.uniform1i(U(surf, 'mode'), mode);
+        gl.uniform1f(U(surf, 'snap'), snap);
+        gl.uniform1f(U(surf, 'cap'), cap);
+        gl.uniform1i(U(surf, 'D'), 0);
+        gl.uniform1i(U(surf, 'K'), 1);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, D);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, K);
+        gl.drawArrays(gl.TRIANGLES, 0, k);
+        gl.readBuffer(gl.COLOR_ATTACHMENT0);
+        gl.readPixels(0, 0, W, H, gl.RGBA, gl.FLOAT, a);
+        gl.readBuffer(gl.COLOR_ATTACHMENT1);
+        gl.readPixels(0, 0, W, H, gl.RGBA, gl.FLOAT, b);
+        if (!core) {
+          core = new Int8Array(W * H).fill(-1);
+          for (let i = 0; i < W * H; i++) {
+            if (b[4 * i + 3] < 0.5) continue;
+            const w = [a[4 * i], a[4 * i + 1], a[4 * i + 2]],
+              nn = [b[4 * i], b[4 * i + 1], b[4 * i + 2]];
+            if (dot(nn, d) < 0.04) continue;
+            const o = w.map((v, j) => v + 2e-4 * nn[j]);
+            let v = traced(P, o, d),
+              same = true;
+            for (const [p, q] of [
+              [1, 0],
+              [-1, 0],
+              [0, 1],
+              [0, -1],
+            ]) {
+              const m = 1.9 * L.texel,
+                e = x1.map((v, j) => m * (p * v + q * x2[j])),
+                dn = dot(e, nn) / dot(d, nn);
+              if (
+                traced(
+                  P,
+                  o.map((v, j) => v + e[j] - dn * d[j]),
+                  d,
+                ) !== v
+              ) {
+                same = false;
+                break;
+              }
+            }
+            core[i] = same ? v : 2;
+          }
+        }
+        let lit = 0,
+          dark = 0,
+          acne = 0,
+          leak = 0;
+        const im = new ImageData(W, H);
+        for (let i = 0; i < W * H; i++) {
+          const g = a[4 * i + 3],
+            c = core[i],
+            q = 4 * ((H - 1 - ((i / W) | 0)) * W + (i % W));
+          let v = g < 0 ? 60 : 60 + 165 * Math.max(g, 0) * Math.max(0.15, dot([b[4 * i], b[4 * i + 1], b[4 * i + 2]], d)),
+            r = v,
+            gg = v,
+            bb = v;
+          if (c === 1) {
+            lit++;
+            if (g < 0.99) {
+              acne++;
+              r = 255;
+              gg = 40;
+              bb = 40;
+            }
+          }
+          if (c === 0) {
+            dark++;
+            if (g > 0.01) {
+              leak++;
+              r = 60;
+              gg = 150;
+              bb = 255;
+            }
+          }
+          im.data.set([r, gg, bb, 255], q);
+        }
+        R.push({
+          scene: name,
+          method: label,
+          false_shadow: +((100 * acne) / Math.max(lit, 1)).toFixed(2),
+          light_leak: +((100 * leak) / Math.max(dark, 1)).toFixed(2),
+          lit,
+          dark,
+        });
+        createImageBitmap(im).then(x => {
+          out.drawImage(x, 8 + col * 248, 24 + row * 168, 240, 160);
+          out.fillText(row ? '' : label, 10 + col * 248, 16);
+        });
+      });
+    });
+    window.RESULT = R;
+    setTimeout(() => (window.READY = true), 400);
+  </script>
+</body>

@@ -1,0 +1,396 @@
+<!doctype html>
+<!-- Filled by splat_page.py: every word in capitals that begins with KIT and an underscore.
+     Shader and sorter adapted from splat, https://github.com/antimatter15/splat (MIT, Copyright (c) 2023 Kevin Kwok). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <title>KIT_TITLE</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1b1b1b;
+        color: #eee;
+        font:
+          16px/1.35 system-ui,
+          sans-serif;
+        overflow: hidden;
+        color-scheme: dark;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #say {
+        position: fixed;
+        left: 14px;
+        top: 12px;
+        max-width: min(30em, 78vw);
+        background: rgba(20, 20, 20, 0.62);
+        padding: 8px 13px;
+        border-radius: 8px;
+        transition: opacity 0.6s;
+      }
+      #say b {
+        font-weight: 600;
+        display: block;
+      }
+      nav {
+        position: fixed;
+        right: 14px;
+        bottom: 16px;
+        display: grid;
+        grid-template-columns: repeat(3, 58px);
+        gap: 8px;
+      }
+      button {
+        font: inherit;
+        font-size: 22px;
+        height: 58px;
+        color: #eee;
+        background: rgba(30, 30, 30, 0.72);
+        border: 1px solid #777;
+        border-radius: 10px;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      button:active,
+      button.on {
+        background: #eee;
+        color: #111;
+      }
+      #tour {
+        position: fixed;
+        left: 14px;
+        bottom: 16px;
+        padding: 0 18px;
+        font-size: 17px;
+      }
+      :focus-visible {
+        outline: 3px solid #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <div id="say"><b>KIT_TITLE</b>KIT_TEXT</div>
+    <button id="tour">Show me round</button>
+    <nav>
+      <button data-k="l" aria-label="left">&#8592;</button><button data-k="f" aria-label="forward">&#8593;</button
+      ><button data-k="r" aria-label="right">&#8594;</button><span></span
+      ><button data-k="b" aria-label="back">&#8595;</button>
+    </nav>
+    <script>
+      const I = KIT_INFO,
+        D = Uint8Array.from(atob('KIT_DATA'), c => c.charCodeAt(0)).buffer,
+        N = I.n,
+        C = document.querySelector('canvas'),
+        g = C.getContext('webgl2', { antialias: false });
+      if (!g) document.getElementById('say').textContent = 'This browser cannot draw in 3D (WebGL 2 is missing).';
+      // places (16 bit in a box), shapes (6 half numbers), colours
+      const P16 = new Uint16Array(D, 0, 3 * N),
+        S16 = new Uint16Array(D, 6 * N, 6 * N),
+        K8 = new Uint8Array(D, 18 * N, 4 * N),
+        pos = new Float32Array(3 * N);
+      for (let i = 0; i < 3 * N; i++) pos[i] = I.lo[i % 3] + (P16[i] / 65535) * (I.hi[i % 3] - I.lo[i % 3]);
+      const TW = 2048,
+        TH = Math.ceil((2 * N) / TW),
+        tex = new Uint32Array(TW * TH * 4),
+        tf = new Float32Array(tex.buffer),
+        K32 = new Uint32Array(K8.slice().buffer);
+      for (let i = 0; i < N; i++) {
+        const o = 8 * i;
+        tf[o] = pos[3 * i];
+        tf[o + 1] = pos[3 * i + 1];
+        tf[o + 2] = pos[3 * i + 2];
+        for (let j = 0; j < 3; j++) tex[o + 4 + j] = S16[6 * i + 2 * j] | (S16[6 * i + 2 * j + 1] << 16);
+        tex[o + 7] = K32[i];
+      }
+      // place, size and turning of a spot become an ellipse on the picture; drawn from front to back
+      const VS = `#version 300 es
+        precision highp float;
+        precision highp int;
+        uniform highp usampler2D t; // two texels for each spot: its place; its shape and colour
+        uniform mat4 V; // world -> camera
+        uniform vec2 F, W; // focal length and size of the picture, in pixels
+        in vec2 p;
+        in int i;
+        out vec4 c;
+        out vec2 q;
+        void main() {
+          uvec4 a = texelFetch(t, ivec2((uint(i) & 1023u) << 1, uint(i) >> 10), 0);
+          vec4 m = V * vec4(uintBitsToFloat(a.xyz), 1.);
+          float z = -m.z;
+          gl_Position = vec4(0., 0., 2., 1.);
+          if (z < KIT_NEAR) return;
+          vec2 s = vec2(F.x * m.x, F.y * m.y) / z / (W * .5);
+          if (abs(s.x) > 1.35 || abs(s.y) > 1.35) return;
+          uvec4 b = texelFetch(t, ivec2(((uint(i) & 1023u) << 1) | 1u, uint(i) >> 10), 0);
+          vec2 u = unpackHalf2x16(b.x), v = unpackHalf2x16(b.y), w = unpackHalf2x16(b.z);
+          mat3 S = mat3(u.x, u.y, v.x, u.y, v.y, w.x, v.x, w.x, w.y) * KIT_SHAPE;
+          mat3 R = mat3(V);
+          vec3 x = vec3(F.x / z, 0., F.x * m.x / (z * z)) * R;
+          vec3 y = vec3(0., F.y / z, F.y * m.y / (z * z)) * R;
+          float A = dot(x, S * x) + .1, B = dot(x, S * y), E = dot(y, S * y) + .1;
+          float h = .5 * (A + E), r = length(vec2(.5 * (A - E), B)), l = h + r, k = max(h - r, .1);
+          vec2 d = abs(B) < 1e-5 ? (A >= E ? vec2(1., 0.) : vec2(0., 1.)) : normalize(vec2(B, l - A));
+          q = p * 3.;
+          c = vec4(uvec4(b.w, b.w >> 8, b.w >> 16, b.w >> 24) & 255u) / 255.;
+          vec2 o = q.x * min(sqrt(l), 900.) * d + q.y * min(sqrt(k), 900.) * vec2(d.y, -d.x);
+          gl_Position = vec4(s + o / (W * .5), 0., 1.);
+        }`;
+      const FS = `#version 300 es
+        precision highp float;
+        in vec4 c;
+        in vec2 q;
+        out vec4 o;
+        void main() {
+          float e = dot(q, q);
+          if (e > 9.) discard;
+          float a = c.a * exp(-.5 * e);
+          o = vec4(c.rgb * a, a);
+        }`;
+      const sh = (k, s) => {
+          const o = g.createShader(k);
+          g.shaderSource(o, s);
+          g.compileShader(o);
+          if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw g.getShaderInfoLog(o);
+          return o;
+        },
+        pr = g.createProgram();
+      g.attachShader(pr, sh(g.VERTEX_SHADER, VS));
+      g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS));
+      g.linkProgram(pr);
+      g.useProgram(pr);
+      const U = n => g.getUniformLocation(pr, n),
+        b0 = g.createBuffer(),
+        b1 = g.createBuffer(),
+        lp = g.getAttribLocation(pr, 'p'),
+        li = g.getAttribLocation(pr, 'i');
+      g.bindBuffer(g.ARRAY_BUFFER, b0);
+      g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]), g.STATIC_DRAW);
+      g.enableVertexAttribArray(lp);
+      g.vertexAttribPointer(lp, 2, g.FLOAT, false, 0, 0);
+      g.bindBuffer(g.ARRAY_BUFFER, b1);
+      g.enableVertexAttribArray(li);
+      g.vertexAttribIPointer(li, 1, g.INT, 0, 0);
+      g.vertexAttribDivisor(li, 1);
+      g.activeTexture(g.TEXTURE0);
+      g.bindTexture(g.TEXTURE_2D, g.createTexture());
+      for (const k of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, k, g.CLAMP_TO_EDGE);
+      for (const k of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, k, g.NEAREST);
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGBA32UI, TW, TH, 0, g.RGBA_INTEGER, g.UNSIGNED_INT, tex);
+      g.uniform1i(U('t'), 0);
+      g.disable(g.DEPTH_TEST);
+      g.enable(g.BLEND);
+      g.blendFuncSeparate(g.ONE_MINUS_DST_ALPHA, g.ONE, g.ONE_MINUS_DST_ALPHA, g.ONE);
+      g.clearColor(0, 0, 0, 0);
+      // nearest first, sorted in the background: distances in 65,536 steps, counted, laid out in order
+      const sorter = `
+        let p, n;
+        onmessage = e => {
+          if (e.data.p) {
+            p = e.data.p;
+            n = p.length / 3;
+            return;
+          }
+          const d = e.data.d, o = e.data.o;
+          const z = new Int32Array(n), c = new Uint32Array(65537), r = new Uint32Array(n);
+          let a = 1e9, b = -1e9;
+          for (let i = 0; i < n; i++) {
+            const x = p[3 * i] - o[0], y = p[3 * i + 1] - o[1], h = p[3 * i + 2] - o[2];
+            const v = ((x * d[0] + y * d[1] + h * d[2]) * 4096) | 0;
+            z[i] = v;
+            if (v < a) a = v;
+            if (v > b) b = v;
+          }
+          const k = 65535 / Math.max(1, b - a);
+          for (let i = 0; i < n; i++) c[(z[i] = (z[i] - a) * k | 0) + 1]++;
+          for (let i = 0; i < 65536; i++) c[i + 1] += c[i];
+          for (let i = 0; i < n; i++) r[c[z[i]]++] = i;
+          postMessage(r, [r.buffer]);
+        };`;
+      const wk = new Worker(URL.createObjectURL(new Blob([sorter])));
+      wk.postMessage({ p: pos });
+      let have = 0,
+        busy = false,
+        last = null;
+      wk.onmessage = e => {
+        g.bindBuffer(g.ARRAY_BUFFER, b1);
+        g.bufferData(g.ARRAY_BUFFER, e.data, g.DYNAMIC_DRAW);
+        have = N;
+        busy = false;
+        need = true;
+      };
+      let at = I.at.slice(),
+        yaw = I.yaw,
+        pitch = I.pitch,
+        need = true,
+        tour = -1,
+        K = {};
+      const lim = (v, i) => Math.min(I.wb[i], Math.max(I.wa[i], v)),
+        look = () => [Math.cos(yaw) * Math.cos(pitch), Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch)];
+      function draw() {
+        const d = Math.min(devicePixelRatio || 1, I.dense),
+          w = Math.round(innerWidth * d),
+          h = Math.round(innerHeight * d);
+        if (C.width !== w || C.height !== h) {
+          C.width = w;
+          C.height = h;
+        }
+        const f = Math.max(h * 0.72, w * 0.62),
+          l = look(),
+          r = [Math.sin(yaw), -Math.cos(yaw), 0],
+          u = [-Math.cos(yaw) * Math.sin(pitch), -Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch)],
+          t = v => -(v[0] * at[0] + v[1] * at[1] + v[2] * at[2]),
+          n = l.map(v => -v);
+        g.viewport(0, 0, w, h);
+        // prettier-ignore
+        g.uniformMatrix4fv(U('V'), false, [
+          r[0], u[0], n[0], 0,
+          r[1], u[1], n[1], 0,
+          r[2], u[2], n[2], 0,
+          t(r), t(u), t(n), 1,
+        ]);
+        g.uniform2f(U('F'), f, f);
+        g.uniform2f(U('W'), w, h);
+        g.clear(g.COLOR_BUFFER_BIT);
+        if (have) g.drawArraysInstanced(g.TRIANGLE_FAN, 0, 4, have);
+        const s = [...l, ...at];
+        if (!busy && (!last || s.reduce((q, v, i) => q + Math.abs(v - last[i]), 0) > 0.02)) {
+          busy = true;
+          last = s;
+          wk.postMessage({ d: l, o: at.slice() });
+        }
+      }
+      const ease = u => u * u * (3 - 2 * u);
+      let t0 = 0;
+      function step(t) {
+        const dt = Math.min(0.05, (t - t0) / 1000);
+        t0 = t;
+        if (tour >= 0 && I.way.length > 1) {
+          tour += dt / 2.6;
+          if (tour >= I.way.length - 1) tour = 0;
+          const i = Math.floor(tour),
+            a = I.way[i],
+            b = I.way[i + 1],
+            k = tour - i;
+          let y = b[3] - a[3];
+          y -= 2 * Math.PI * Math.round(y / (2 * Math.PI));
+          at = [0, 1, 2].map(j => a[j] + (b[j] - a[j]) * k);
+          yaw = a[3] + y * k;
+          pitch = a[4] + (b[4] - a[4]) * k;
+          need = true;
+        }
+        const v = I.pace * dt,
+          fw = (K.f ? 1 : 0) - (K.b ? 1 : 0),
+          sd = (K.r ? 1 : 0) - (K.l ? 1 : 0);
+        if (fw || sd) {
+          at[0] = lim(at[0] + v * (fw * Math.cos(yaw) + sd * Math.sin(yaw)), 0);
+          at[1] = lim(at[1] + v * (fw * Math.sin(yaw) - sd * Math.cos(yaw)), 1);
+          need = true;
+        }
+        if (need) {
+          need = false;
+          draw();
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      const hush = () => {
+        document.getElementById('say').style.opacity = 0;
+      };
+      const tb = document.getElementById('tour'); // stays usable when the button is taken off a page without a tour
+      function own() {
+        tour = -1;
+        tb.classList.remove('on');
+      }
+      let m = null;
+      C.onpointerdown = e => {
+        own();
+        m = [e.clientX, e.clientY];
+        C.setPointerCapture(e.pointerId);
+      };
+      C.onpointermove = e => {
+        if (!m) return;
+        const k = 1.9 / Math.max(innerHeight, 500);
+        yaw += (e.clientX - m[0]) * k;
+        pitch = Math.max(-1.3, Math.min(1.3, pitch + (e.clientY - m[1]) * k));
+        m = [e.clientX, e.clientY];
+        need = true;
+        hush();
+      };
+      C.onpointerup = C.onpointercancel = () => {
+        m = null;
+      };
+      for (const b of document.querySelectorAll('nav button')) {
+        const k = b.dataset.k;
+        b.onpointerdown = e => {
+          own();
+          K[k] = 1;
+          b.setPointerCapture(e.pointerId);
+          hush();
+        };
+        b.onpointerup = b.onpointercancel = () => {
+          K[k] = 0;
+        };
+        b.oncontextmenu = e => e.preventDefault();
+      }
+      const keys = {
+        ArrowUp: 'f',
+        KeyW: 'f',
+        ArrowDown: 'b',
+        KeyS: 'b',
+        ArrowLeft: 'l',
+        KeyA: 'l',
+        ArrowRight: 'r',
+        KeyD: 'r',
+      };
+      onkeydown = e => {
+        if (keys[e.code]) {
+          own();
+          K[keys[e.code]] = 1;
+          hush();
+          e.preventDefault();
+        }
+      };
+      onkeyup = e => {
+        if (keys[e.code]) K[keys[e.code]] = 0;
+      };
+      onresize = () => {
+        need = true;
+      };
+      if (I.way.length < 2) tb.remove();
+      tb.onclick = () => {
+        if (tour >= 0) {
+          own();
+          return;
+        }
+        tour = 0;
+        tb.classList.add('on');
+        hush();
+      };
+      window.place = {
+        go: (a, y, p) => {
+          own();
+          at = a;
+          yaw = y;
+          pitch = p;
+          need = true;
+          last = null;
+        },
+        state: () => ({ at, yaw, pitch, have, busy }),
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+ "kind": "terminal",
+ "lines": [
+  {"t": 0.3, "type": true, "text": "measure --all samples"},
+  {"t": 3.6, "text": "reading 128 files ..."},
+  {"t": 4.6, "text": "done. 3 need a second look"}
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "kind": "viewer",
+ "app": "Sample viewer",
+ "file": "section_0412.tif",
+ "title": "Measured",
+ "status": "example, no real measurement",
+ "scale": "50 µm",
+ "scale_px": 190,
+ "rows": [
+  {"label": "Cells", "value": 128, "digits": 0, "t": 1, "for": 1.4},
+  {"label": "Mean area", "value": 212.4, "unit": "µm²", "t": 1.6},
+  {"label": "Brightness", "value": 37.5, "unit": "%", "t": 2.2}
+ ],
+ "plot": {
+  "x": [0, 60],
+  "y": [0, 4],
+  "yticks": [0, 1, 2, 3, 4],
+  "xlabel": "seconds",
+  "t": 1,
+  "for": 4,
+  "points": [
+   [0, 1],
+   [6, 1.02],
+   [12, 0.98],
+   [15, 1.1],
+   [17, 2.4],
+   [19, 3.5],
+   [22, 3.1],
+   [27, 2.1],
+   [33, 1.5],
+   [40, 1.2],
+   [50, 1.05],
+   [60, 1.0]
+  ]
+ },
+ "run": [1, 5],
+ "mouse": [
+  {"t": 0, "x": 900, "y": 640},
+  {"t": 0.9, "x": 112, "y": 22, "click": true},
+  {"t": 3, "x": 620, "y": 410}
+ ],
+ "picture": "cells.jpg"
+}

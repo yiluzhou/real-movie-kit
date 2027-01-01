@@ -1,0 +1,13 @@
+[package]
+name = "ravine_export"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Runs the plant and rock generator of Ravine (MIT, Diffusion Studio Inc.) on this computer and writes its shapes for Blender"
+
+[dependencies]
+glam = "0.30.10"
+bytemuck = { version = "1.25", features = ["derive"] }
+
+[profile.release]
+opt-level = 3

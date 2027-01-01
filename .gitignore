@@ -1,0 +1,11 @@
+# nothing big, nothing private
+/store/
+settings.local.json
+__pycache__/
+*.pyc
+node_modules/
+*.blend
+*.blend1
+*.part
+.DS_Store
+Thumbs.db

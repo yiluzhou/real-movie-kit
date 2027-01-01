@@ -1,0 +1,15 @@
+{
+  "name": "real-movie-kit-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Packages of the browser tools of the Real Movie Kit, exactly the versions that were tested",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "three": "0.188.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,2792 @@
+[
+ {
+  "name": "clay",
+  "skill": "start",
+  "file": "skills/start/scripts/clay.py",
+  "does": "Shows a scene as a grey model with a grown-up of 1.75 m in it, as three pictures of the shot and as a small film.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_clay",
+  "sources": [
+   "zero-crew-studio",
+   "mpfb",
+   "nanolize",
+   "astra-3d-studio"
+  ],
+  "for": [
+   "shape or surface? did my change arrive?",
+   "the size is wrong size",
+   "3 grey model with a person of 1.75 m: first, middle, last picture and the camera move; then the true patch of sun with the actors moving, .2 s a picture",
+   "a round thing with corners"
+  ]
+ },
+ {
+  "name": "takes",
+  "skill": "start",
+  "file": "skills/start/scripts/takes.py",
+  "does": "Keeps every try of a picture, says what really changed between two, and makes a page to choose from by tapping.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [
+   "ashen-engine"
+  ],
+  "for": [
+   "shape or surface? did my change arrive?",
+   "\"better\", but nobody can say what changed several changes at once, exposure set to \"meter\""
+  ]
+ },
+ {
+  "name": "walk",
+  "skill": "start",
+  "file": "skills/start/scripts/walk.py",
+  "does": "Turns a Blender set into one HTML file in which the user walks around and chooses camera positions.",
+  "runs": "blender",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "no",
+  "test": "test_walk",
+  "sources": [
+   "three",
+   "afterlight"
+  ],
+  "for": [
+   "walk, straight, 9 m",
+   "a filmed gorge, a set to walk through, skies, screens",
+   "model-viewer 4.4 Apache 2.0",
+   "walks on the spot at the end the path is shorter than speed times seconds",
+   "looks like a doll, arms away from the body no movement at all",
+   "4 walk through the set, choose lens and place of the camera"
+  ]
+ },
+ {
+  "name": "camera_path",
+  "skill": "story",
+  "file": "skills/story/scripts/camera_path.py",
+  "does": "Writes down what the camera does inside every shot of a film, second by second, and a sheet with one line per shot to fill in by eye.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "rea-video"
+  ],
+  "for": [
+   "hidden cuts, a jump in the camera",
+   "every camera move inside a shot with its times; a sheet with one line per shot"
+  ]
+ },
+ {
+  "name": "like_this",
+  "skill": "story",
+  "file": "skills/story/scripts/like_this.py",
+  "does": "Takes a film apart that somebody likes, shot by shot, into lengths, camera moves, light, colours and tempo.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "cinecode",
+   "motion-graphics-skill",
+   "rea-video"
+  ],
+  "for": [
+   "a shot whose sentence explains something, but only the camera moves first, middle, last picture side by side: the thing itself must have changed",
+   "to take a film apart: shot lengths, camera, what moves by itself, light, colours, tempo, flashing",
+   "a walk through a dead set"
+  ]
+ },
+ {
+  "name": "plain_voice",
+  "skill": "story",
+  "file": "skills/story/scripts/plain_voice.py",
+  "does": "Reads a narrator's text (English) and names the sentences that sound written by a machine or are hard to follow by ear.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "lieflat-less-ai-tone"
+  ],
+  "for": [
+   "sentences that sound written by a machine, or too long for the ear",
+   "a sentence sounds like a machine \"It's not X. It's Y.\", \"The key is:\", a new name for the same thing each time"
+  ]
+ },
+ {
+  "name": "rhythm",
+  "skill": "story",
+  "file": "skills/story/scripts/rhythm.py",
+  "does": "Shows what the first seconds of a film say without sound, where it stands still, and where viewers leave.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_rhythm",
+  "sources": [
+   "guwen-cinema-studio",
+   "ai-video-prompting"
+  ],
+  "for": [
+   "the film stands still, a weak beginning",
+   "the film stands still, a weak beginning rhythm with the preview (story)",
+   "\"boring\", \"long\" nothing new for 10 to 15 seconds",
+   "the first seconds as a silent viewer sees them; stretches without anything new; where viewers leave"
+  ]
+ },
+ {
+  "name": "between",
+  "skill": "camera",
+  "file": "skills/camera/scripts/between.py",
+  "does": "Flies the camera from one place to the next without losing the viewer, drawing back until both are in the picture.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [
+   "van-wijk-nuij",
+   "video-shotcraft"
+  ],
+  "for": [
+   "to show where the second place lies, seen from the first",
+   "a flight between two places",
+   "a place cannot be found again after a dive into detail straight glide or a jump",
+   "\"there it is, and this is where it lies\" 10 s for one picture width, 18 for two, 26 for four (T)"
+  ]
+ },
+ {
+  "name": "camera_from_picture",
+  "skill": "camera",
+  "file": "skills/camera/scripts/camera_from_picture.py",
+  "does": "Finds where the camera stood, where it looked and how wide its lens was, from ONE photo or video frame.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_camera_from_picture",
+  "sources": [
+   "gary-hometown-3d"
+  ],
+  "for": [
+   "the camera of a photo or video frame"
+  ]
+ },
+ {
+  "name": "drone",
+  "skill": "camera",
+  "file": "skills/camera/scripts/drone.py",
+  "does": "A camera on a real drone: give the places it passes and the seconds, the lean follows from physics.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_drone",
+  "sources": [
+   "night-train"
+  ],
+  "for": [
+   "a drone with a gimbal, or a racing drone that leans into the curve",
+   "\"like a robot\", \"like a drone in a game\" camera on a smooth curve, equal speed, no weight"
+  ]
+ },
+ {
+  "name": "film_pages",
+  "skill": "camera",
+  "file": "skills/camera/scripts/film_pages.py",
+  "does": "Makes pages for looking at a finished film, with both sides of every cut, every shot in a row or pieces in full size.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_shots",
+  "sources": [],
+  "for": [
+   "pages of a finished film: cuts, shots, pieces in full size",
+   "covered faces, jump cuts, people or things that vanish",
+   "everything or much of it has vanished, no error main memory: Blender drops shapes silently when little can be reserved. Look at the first picture of every program that starts"
+  ]
+ },
+ {
+  "name": "handheld",
+  "skill": "camera",
+  "file": "skills/camera/scripts/handheld.py",
+  "does": "Puts a camera into the hands of a real person, standing, walking or as in a filmed clip, in any Blender scene.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_handheld",
+  "sources": [
+   "camera-shakify",
+   "backyard-pov"
+  ],
+  "for": [
+   "a hand that holds the camera; somebody who walks and looks at things; the hand of a filmed clip",
+   "\"like a robot\", \"like a drone in a game\" camera on a smooth curve, equal speed, no weight",
+   "the thing one looks at dances in the picture while walking the camera keeps its angles while it goes up and down",
+   "our own camera shall tremble like that of a real clip",
+   "hand-held camera with one step"
+  ]
+ },
+ {
+  "name": "real_cameras",
+  "skill": "camera",
+  "file": "skills/camera/scripts/real_cameras.py",
+  "does": "Makes Blender's camera exactly a certain real camera: 125 phones, drones, photo and cinema cameras, film formats.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_real_cameras",
+  "sources": [
+   "physicallybased"
+  ],
+  "for": [
+   "the sensor and lens of an iPhone, a cinema camera, a drone, Super 16 (125 cameras)",
+   "a phone shot looks like cinema large sensor, soft background"
+  ]
+ },
+ {
+  "name": "screen_time",
+  "skill": "camera",
+  "file": "skills/camera/scripts/screen_time.py",
+  "does": "Lists how near each thing comes to the camera, how large and how long it is seen, so that work goes where it pays.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_screen_time",
+  "sources": [
+   "gary-hometown-3d"
+  ],
+  "for": [
+   "to know where detail pays: how near, how large, how long is each thing seen"
+  ]
+ },
+ {
+  "name": "shots_check",
+  "skill": "camera",
+  "file": "skills/camera/scripts/shots_check.py",
+  "does": "Says in plain words what a viewer could stumble over in a film, from the numbers that shots_measure wrote.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_shots",
+  "sources": [
+   "ai-video-prompting"
+  ],
+  "for": [
+   "faults of framing and continuity in a whole film, without rendering",
+   "everything works, nothing is felt always eye level, always medium size",
+   "covered faces, jump cuts, people or things that vanish",
+   "camera too fast, blurred background",
+   "\"I got lost\" the next shot began somewhere else without a hint",
+   "\"restless\" the camera turns faster than .14 picture widths a second, or two things move at once"
+  ]
+ },
+ {
+  "name": "shots_measure",
+  "skill": "camera",
+  "file": "skills/camera/scripts/shots_measure.py",
+  "does": "Measures every shot of a Blender film without rendering it, so that shots_check can say what a viewer stumbles over.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_shots",
+  "sources": [
+   "ai-video-prompting"
+  ],
+  "for": [
+   "faults of framing and continuity in a whole film, without rendering",
+   "somebody is gone for five seconds, a bag jumps at a cut the shot was made or corrected alone"
+  ]
+ },
+ {
+  "name": "caustics",
+  "skill": "light",
+  "file": "skills/light/scripts/caustics.py",
+  "does": "Light patterns behind glass and water (caustics) for Blender's Cycles, which draws only a dull shadow there.",
+  "runs": "module",
+  "needs": [
+   "env-optics"
+  ],
+  "card": "yes",
+  "test": "test_photons",
+  "sources": [
+   "mitsuba",
+   "luxcore"
+  ],
+  "for": [
+   "bright patterns behind a glass, a bottle, water",
+   "a drinking glass has a dull grey or black shadow Cycles does not find the paths through glass",
+   "sparkling dots beside a glass Cycles' own caustics are on as well"
+  ]
+ },
+ {
+  "name": "lights_apart",
+  "skill": "light",
+  "file": "skills/light/scripts/lights_apart.py",
+  "does": "Shows what every single lamp contributes to a picture, in one render: which light ruins the shot, which does nothing? \"Too bright\", \"too white\", \"flat\" are felt, the cause is mostly ONE light that hits ONE surface.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_lights_apart",
+  "sources": [
+   "short-film-craft"
+  ],
+  "for": [
+   "which light is it that is too bright?",
+   "\"too bright\", \"too white\" are the brightest places white without any detail, or is everything milky? one light on one surface. Burnt out: lower that light. Milky: blacks are grey, take away haze, fill light, glow. Pale colour: strong colours turn pastel when very bright, start with a darker surface. Glare: a smooth thing mirrors a large light, move or shrink it",
+   "one render, every lamp kept apart: brighter, warmer, off, without rendering again"
+  ]
+ },
+ {
+  "name": "motes",
+  "skill": "light",
+  "file": "skills/light/scripts/motes.py",
+  "does": "Dust that glitters in a sunbeam, for shots that were kept as pure light by record.py (skill look).",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "pixelfx"
+  ],
+  "for": [
+   "glittering dust in a beam",
+   "single glittering grains of dust"
+  ]
+ },
+ {
+  "name": "photons",
+  "skill": "light",
+  "file": "skills/light/scripts/photons.py",
+  "does": "Shoots the sun's rays through glass and water onto a flat thing and counts them there.",
+  "runs": "optics",
+  "needs": [],
+  "card": "yes",
+  "test": "test_photons",
+  "sources": [
+   "mitsuba"
+  ],
+  "for": []
+ },
+ {
+  "name": "real_light",
+  "skill": "light",
+  "file": "skills/light/scripts/real_light.py",
+  "does": "Light and camera in the units of the real world (lux, lumen, nits, kelvin, EV, f-stop, ISO) for any Blender scene.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_real_light",
+  "sources": [
+   "filament"
+  ],
+  "for": [
+   "23 118 178 208 244 255",
+   "\"I see nothing\", \"gloomy\" is the thing that matters lit at all? the meter was fooled by a window; light comes from behind; screen of a phone in daylight",
+   "\"flat\", \"like an advertisement\", \"like 3D\" can you point to where the light comes from? no main light, sky too strong, no light from below",
+   "sun, sky, lamps, windows, screens in real units; a light meter; exposure like a camera",
+   "a downlight, wall lamp or street lamp with its real pattern on the wall",
+   "everything a little wrong, nothing findable lamps in invented watts",
+   "everything dark, brown, \"cinematic\" too little light, grain as a substitute for realism",
+   "skin or walls yellow white balance follows the warm lamp halfway",
+   "cards/sky.md sky above clouds, sea, horizon, space"
+  ]
+ },
+ {
+  "name": "sky",
+  "skill": "light",
+  "file": "skills/light/scripts/sky.mjs",
+  "does": "Skies of 360 degrees with real clouds, for any height of the sun, as pure light (.hdr) for Blender.",
+  "runs": "node",
+  "needs": [
+   "node-modules",
+   "cloud-atlas"
+  ],
+  "card": "optional",
+  "test": "",
+  "sources": [
+   "cloud-atlas"
+  ],
+  "for": [
+   "a filmed gorge, a set to walk through, skies, screens",
+   "a sky with clouds for a given height of the sun, also moving",
+   "a sky with clouds for your sun",
+   "cards/sky.md sky above clouds, sea, horizon, space"
+  ]
+ },
+ {
+  "name": "sky_for_sun",
+  "skill": "light",
+  "file": "skills/light/scripts/sky_for_sun.py",
+  "does": "A photographed or drawn sky that obeys our sun, in real numbers (1 unit of light on a surface = 1000 lux).",
+  "runs": "module",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "test_garden",
+  "sources": [],
+  "for": [
+   "a photographed or drawn sky turned to your sun, in real lux",
+   "a sky with clouds for your sun"
+  ]
+ },
+ {
+  "name": "sunplan",
+  "skill": "light",
+  "file": "skills/light/scripts/sunplan.py",
+  "does": "Any scene as a moving grey model with its true sun: where the patch of sun lies, where shadows fall, who stands in light.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_sunplan",
+  "sources": [],
+  "for": [
+   "to see where sun and shadow fall before lighting anything, at any hour",
+   "no patch of sun at all roof or wall missing in the preview, or the window looks the wrong way",
+   "3 grey model with a person of 1.75 m: first, middle, last picture and the camera move; then the true patch of sun with the actors moving, .2 s a picture"
+  ]
+ },
+ {
+  "name": "develop",
+  "skill": "look",
+  "file": "skills/look/scripts/develop.py",
+  "does": "Develops a film that `record` kept as pure light, with air and light beams, calmer walls, exposure and the look of a camera.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_develop",
+  "sources": [
+   "backyard-pov"
+  ],
+  "for": [
+   "walls crawl enough",
+   "beams of light in the air, haze, fog",
+   "the picture crawls although every still looks clean too few samples for the soft light",
+   "exposure, air, beams, fog, calm walls, slight camera look, film file",
+   "dull greens in a finished picture or film / in the light / in the materials",
+   "cinema film: negative, print, projector, grain",
+   "",
+   "a hard line at the horizon a plane as the end of the world",
+   "walls crawl although every still is clean too few samples for the soft light",
+   "patches crawl over a calm wall too few samples for the soft light"
+  ]
+ },
+ {
+  "name": "film",
+  "skill": "look",
+  "file": "skills/look/scripts/film/film.py",
+  "does": "Puts recorded light on real cinema film, computed from the makers' data sheets, fast enough for whole films in 4K.",
+  "runs": "python",
+  "needs": [
+   "film-profiles"
+  ],
+  "card": "no",
+  "test": "test_film",
+  "sources": [
+   "spektrafilm",
+   "solbe"
+  ],
+  "for": [
+   "cinema film: negative, print, projector, grain"
+  ]
+ },
+ {
+  "name": "stock",
+  "skill": "look",
+  "file": "skills/look/scripts/film/stock.py",
+  "does": "Computes what a colour film does to light, step by step as in the laboratory; exact and slow, the fast way is `film`.",
+  "runs": "module-python",
+  "needs": [
+   "film-profiles"
+  ],
+  "card": "no",
+  "test": "test_film",
+  "sources": [
+   "spektrafilm",
+   "solbe"
+  ],
+  "for": []
+ },
+ {
+  "name": "greens",
+  "skill": "look",
+  "file": "skills/look/scripts/greens.py",
+  "does": "Measures whether the greens of a picture or film are as dull as in real life, and takes colour out of the greens only.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "muse-realism-studio",
+   "nanolize"
+  ],
+  "for": [
+   "advertisement colours, light from everywhere",
+   "like a real photo?",
+   "an advertisement: too green, too blue, too clean",
+   "\"the colours are wrong\" skin, grass and sky beside a photo greens a third too strong; lamp light and daylight mixed without intention",
+   "dull greens in a finished picture or film / in the light / in the materials",
+   "sky too perfect, trees too green sun + full colour",
+   "green like an advertisement contrast and warm white balance",
+   "a green carpet, neon yellow was put into the green"
+  ]
+ },
+ {
+  "name": "old_camera",
+  "skill": "look",
+  "file": "skills/look/scripts/old_camera.py",
+  "does": "Turns finished pictures or a clip into a passage \"filmed by an old camera\", a home video of the 1990s or a newsreel of the 1920s.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "lemo-opuscar"
+  ],
+  "for": [
+   "it is softer than your own shots",
+   "a home video of the 1990s, a newsreel of the 1920s, and its sound",
+   "scratches on a sharp picture old film is SOFT first"
+  ]
+ },
+ {
+  "name": "ordinary",
+  "skill": "look",
+  "file": "skills/look/scripts/ordinary.py",
+  "does": "Turns a sunny, rich-coloured scene into an everyday day, with greens as dull as they really are and a grey sky, and draws it before and after.",
+  "runs": "blender",
+  "needs": [],
+  "card": "optional",
+  "test": "test_ordinary",
+  "sources": [
+   "muse-realism-studio"
+  ],
+  "for": [
+   "dull greens in a finished picture or film / in the light / in the materials",
+   "a pretty scene as an everyday grey day"
+  ]
+ },
+ {
+  "name": "record",
+  "skill": "look",
+  "file": "skills/look/scripts/record.py",
+  "does": "Renders a film inside Blender as pure light instead of finished pictures, with all that `develop` needs to finish it later in seconds.",
+  "runs": "module",
+  "needs": [],
+  "card": "optional",
+  "test": "test_develop",
+  "sources": [
+   "backyard-pov"
+  ],
+  "for": [
+   "glittering dust in a beam",
+   "to keep a film as light, with distance, camera and what the sun sees",
+   "9 long render as pure light: how many samples, scene check, every sixth picture first, look, then the rest"
+  ]
+ },
+ {
+  "name": "row",
+  "skill": "look",
+  "file": "skills/look/scripts/row.py",
+  "does": "Puts the same view after every single change into one row, with a piece in full size and the numbers of real photos under it.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_ruler",
+  "sources": [
+   "gary-hometown-3d",
+   "zero-crew-studio"
+  ],
+  "for": [
+   "like a real photo?",
+   "something floats, razor edges, one flat gloss, flat light, wrong size tells",
+   "\"it looks fake, I don't know why\" three real photos of such a place",
+   "to compare several tries in one sheet",
+   "two tries look exactly alike"
+  ]
+ },
+ {
+  "name": "ruler",
+  "skill": "look",
+  "file": "skills/look/scripts/ruler.py",
+  "does": "Measures pictures with the same ruler as real photos, so that \"it looks fake\" becomes a number one can correct.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_ruler",
+  "sources": [
+   "gary-hometown-3d"
+  ],
+  "for": [
+   "advertisement colours, light from everywhere",
+   "like a real photo?",
+   "\"the colours are wrong\" skin, grass and sky beside a photo greens a third too strong; lamp light and daylight mixed without intention",
+   "to know what is wrong in numbers; how dark and blue a shadow is",
+   "burnt out % nearly black % middle brightness colour strength, middle %",
+   "7 what gives it away? Correct the list, then look at one 4K picture, pieces at full size, beside a real photo"
+  ]
+ },
+ {
+  "name": "small_camera",
+  "skill": "look",
+  "file": "skills/look/scripts/small_camera.py",
+  "does": "Makes a clean film look recorded by a small real camera: phone, action camera, drone, doorbell, dash camera.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "night-train"
+  ],
+  "for": [
+   "a phone shot looks like cinema large sensor, soft background",
+   "a phone, action camera, drone, doorbell, dash camera"
+  ]
+ },
+ {
+  "name": "front",
+  "skill": "things",
+  "file": "skills/things/scripts/front.py",
+  "does": "Draws when every point of a surface changes, for concrete that dries, water that soaks in, frost, rust, fire.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "pixelfx"
+  ],
+  "for": [
+   "something that dries, soaks, rusts, burns or is eaten away, with an exact share",
+   "burning paper looks like a graphic real paper curls"
+  ]
+ },
+ {
+  "name": "library",
+  "skill": "things",
+  "file": "skills/things/scripts/library.py",
+  "does": "Finds, fetches and credits free 3D objects, photographed surfaces and skies (Poly Haven, ambientCG, NVIDIA).",
+  "runs": "python",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "test_library",
+  "sources": [
+   "polyhaven",
+   "ambientcg",
+   "simready",
+   "nanolize"
+  ],
+  "for": [
+   "one plant, trunk or rock within 2 m of the camera",
+   "11 look through the finished film; names into the description; publish only after a yes",
+   "objects, surfaces, skies: find, fetch, credit"
+  ]
+ },
+ {
+  "name": "nv_convert",
+  "skill": "things",
+  "file": "skills/things/scripts/nv_convert.py",
+  "does": "Converts one object of NVIDIA's SimReady collection (USD) for the object library; started by library.py only.",
+  "runs": "blender",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "",
+  "sources": [
+   "simready",
+   "nanolize"
+  ],
+  "for": [
+   "glass arrives black or like plastic wrap its surface description was not understood"
+  ]
+ },
+ {
+  "name": "objects",
+  "skill": "things",
+  "file": "skills/things/scripts/objects.py",
+  "does": "Puts library objects, surfaces and skies into a Blender scene, and lets things really fall, bounce and rest.",
+  "runs": "module",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "test_fall",
+  "sources": [
+   "nanolize",
+   "polyhaven",
+   "ambientcg",
+   "simready"
+  ],
+  "for": [
+   "to put them into a scene; to let them fall, bounce, come to rest",
+   "a fallen thing rights itself like a tumbler toy Blender takes the origin for the centre of mass"
+  ]
+ },
+ {
+  "name": "real_materials",
+  "skill": "things",
+  "file": "skills/things/scripts/real_materials.py",
+  "does": "Measured materials for Blender, 122 metals, glasses, wines and other liquids, foods, stones, skins, plastics.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_real_materials",
+  "sources": [
+   "physicallybased"
+  ],
+  "for": [
+   "a drinking glass has a dull grey or black shadow Cycles does not find the paths through glass",
+   "a metal, a glass, a drink, a stone with measured values; tea or juice by its colour; glass that lets the sun through"
+  ]
+ },
+ {
+  "name": "screen_film",
+  "skill": "things",
+  "file": "skills/things/scripts/screen_film.mjs",
+  "does": "Films the screen of a phone with messages, a laboratory computer, a terminal or a lit sign out of a text file.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "no",
+  "test": "test_screen_film",
+  "sources": [
+   "cult-ui"
+  ],
+  "for": [
+   "a phone, a laboratory computer, a terminal, a lit sign"
+  ]
+ },
+ {
+  "name": "screen_lay",
+  "skill": "things",
+  "file": "skills/things/scripts/screen_lay.py",
+  "does": "Lays the film on a screen, as light, into ONE picture of the scene: a minute of film in seconds instead of hours.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_screen_lay",
+  "sources": [],
+  "for": [
+   "a phone, a laboratory computer, a terminal, a lit sign"
+  ]
+ },
+ {
+  "name": "screens",
+  "skill": "things",
+  "file": "skills/things/scripts/screens.py",
+  "does": "A phone, a monitor or a lit sign in the scene with a film on it, as bright as a real one, behind real glass.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_screens",
+  "sources": [
+   "cult-ui"
+  ],
+  "for": [
+   "a filmed gorge, a set to walk through, skies, screens",
+   "a phone, a laboratory computer, a terminal, a lit sign",
+   "a screen looks painted on too bright or too dark for the room, no reflections"
+  ]
+ },
+ {
+  "name": "sweep",
+  "skill": "things",
+  "file": "skills/things/scripts/sweep.py",
+  "does": "Does a door, a lid, a drawer, the arm of a machine hit something on its way? Tries the whole way, not only open and shut.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_sweep",
+  "sources": [
+   "sculta"
+  ],
+  "for": [
+   "does a door, lid or arm hit something on its way?",
+   "something goes through something",
+   "\"it goes through\" the path, not the end of the movement; the thing beside it, too",
+   "a mesh dips through another one in ten pictures only nobody looked there",
+   "a door or drawer that must not hit anything on its way",
+   "the door is fine open and shut, and scrapes in between only the ends were looked at"
+  ]
+ },
+ {
+  "name": "swing",
+  "skill": "things",
+  "file": "skills/things/scripts/swing.py",
+  "does": "Things that hang or turn on a hinge and hit something, computed with weight and friction, written as plain keyframes.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_swing",
+  "sources": [
+   "astra-3d-studio"
+  ],
+  "for": [
+   "door that somebody pulls shut",
+   "a lamp on a cord, a gate, a lid, a bell",
+   "a lid floats down is missing: it does not know where its weight pulls",
+   "hits sound alike a soft hit is not only quieter, it is duller"
+  ]
+ },
+ {
+  "name": "breeze",
+  "skill": "places",
+  "file": "skills/places/scripts/breeze.py",
+  "does": "Cheap wind for grass, branches and shrubs out of shape keys and plain keyframes that motion blur sees.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_garden",
+  "sources": [
+   "headless-cinema",
+   "backyard-pov"
+  ],
+  "for": [
+   "a garden: lawn, leaves at arm's length, a neighbour's tree, fallen leaves, a breeze",
+   "everything wobbles in step each plant has its own sine",
+   "a house from outside, garden",
+   "wind for grass, branches, any mesh, without simulation"
+  ]
+ },
+ {
+  "name": "city",
+  "skill": "places",
+  "file": "skills/places/scripts/citykit/city.py",
+  "does": "American city for any Blender scene, with streets, cars that drive, people who walk, houses, trees and steam.",
+  "runs": "module",
+  "needs": [
+   "citykit"
+  ],
+  "card": "no",
+  "test": "test_city",
+  "sources": [
+   "cinematic-city"
+  ],
+  "for": [
+   "streets, cars, crowds, houses"
+  ]
+ },
+ {
+  "name": "city_block",
+  "skill": "places",
+  "file": "skills/places/scripts/citykit/city_block.py",
+  "does": "Ready roads, crossings with traffic lights and brick buildings of an American town, used through city.py.",
+  "runs": "module",
+  "needs": [
+   "citykit"
+  ],
+  "card": "no",
+  "test": "test_city",
+  "sources": [
+   "cinematic-city"
+  ],
+  "for": []
+ },
+ {
+  "name": "city_drive",
+  "skill": "places",
+  "file": "skills/places/scripts/citykit/city_drive.py",
+  "does": "Cars in traffic that keep their distance on any lanes, with wheels, springs and brake lights; for city.py.",
+  "runs": "module",
+  "needs": [
+   "citykit"
+  ],
+  "card": "no",
+  "test": "test_city",
+  "sources": [
+   "cinematic-city"
+  ],
+  "for": []
+ },
+ {
+  "name": "city_walk",
+  "skill": "places",
+  "file": "skills/places/scripts/citykit/city_walk.py",
+  "does": "People who walk along any paths or cross any place without bumping into each other (citykit; steering, manners and the quality gate follow the film's people.py).",
+  "runs": "module",
+  "needs": [
+   "citykit"
+  ],
+  "card": "no",
+  "test": "test_city",
+  "sources": [
+   "cinematic-city"
+  ],
+  "for": []
+ },
+ {
+  "name": "dirt",
+  "skill": "places",
+  "file": "skills/places/scripts/dirt.py",
+  "does": "Dirt and wear for any material, as finger marks, scratches, dust with lint, grime at a handle, chipped paint.",
+  "runs": "module",
+  "needs": [
+   "surfaces-rooms"
+  ],
+  "card": "no",
+  "test": "test_rooms",
+  "sources": [
+   "backyard-pov",
+   "ambientcg"
+  ],
+  "for": [
+   "a special room, close to floor, window, things",
+   "finger marks, dust, chipped paint, grease at the handle, doors a little off",
+   "the wall looks like stained paper too much mottling",
+   "dirt, finger marks, chipped paint on any material",
+   "cabinet doors after ten years"
+  ]
+ },
+ {
+  "name": "floor",
+  "skill": "places",
+  "file": "skills/places/scripts/floor.py",
+  "does": "A wooden floor of single worn boards on which the light of a window breaks from board to board.",
+  "runs": "module",
+  "needs": [
+   "surfaces-rooms"
+  ],
+  "card": "no",
+  "test": "test_rooms",
+  "sources": [
+   "backyard-pov",
+   "polyhaven",
+   "ambientcg"
+  ],
+  "for": [
+   "6 heart leaves, 8 vein pairs .27–.57",
+   "Roots up to 83 of .64–2, radius .013–.043; height above sand = radius·(R(.1,2)·sin(11.7t+φ)+.48+.69N−2.4·S(.71,1,t)): they surface and dive; 2.8 forks a metre",
+   "a special room, close to floor, window, things",
+   "a floor whose window light breaks from board to board; crumbs, lint",
+   "the floor is a mirror with a picture one flat plane with a photo"
+  ]
+ },
+ {
+  "name": "garden_base",
+  "skill": "places",
+  "file": "skills/places/scripts/garden_base.py",
+  "does": "Shared small things of lawn, leaves, stains, breeze and sky_for_sun (seeded chance, meshes, copies, nodes).",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_garden",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "land",
+  "skill": "places",
+  "file": "skills/places/scripts/land.py",
+  "does": "A real landscape in Blender with mountains from laser heights, rock, forest, houses, roads and horizon.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_land",
+  "sources": [
+   "usgs-3dep",
+   "openstreetmap"
+  ],
+  "for": [
+   "true sun for a real place and date",
+   "a real mountain, valley, horizon",
+   "a real valley, mountain, town from the air in the USA",
+   "real heights, aerial photo, roads, houses; where the sun stood"
+  ]
+ },
+ {
+  "name": "land_fetch",
+  "skill": "places",
+  "file": "skills/places/scripts/land_fetch.py",
+  "does": "Fetches heights, aerial photo, roads and buildings of a real place in the USA, and says where the sun stood.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_land",
+  "sources": [
+   "usgs-3dep",
+   "openstreetmap"
+  ],
+  "for": [
+   "a real valley, mountain, town from the air in the USA",
+   "real heights, aerial photo, roads, houses; where the sun stood"
+  ]
+ },
+ {
+  "name": "lawn",
+  "skill": "places",
+  "file": "skills/places/scripts/lawn.py",
+  "does": "A mown home lawn of real grass with cut blades, straw, clover, weeds and longer grass at every edge.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_garden",
+  "sources": [
+   "backyard-pov",
+   "polyhaven"
+  ],
+  "for": [
+   "a garden: lawn, leaves at arm's length, a neighbour's tree, fallen leaves, a breeze",
+   "a house from outside, garden",
+   "a mown lawn that knows what stands on it"
+  ]
+ },
+ {
+  "name": "leaves",
+  "skill": "places",
+  "file": "skills/places/scripts/leaves.py",
+  "does": "Leaves cut out of scanned sheets as solid meshes, a branch that carries them, far crowns, fallen leaves on the ground.",
+  "runs": "module",
+  "needs": [
+   "surfaces-garden"
+  ],
+  "card": "no",
+  "test": "test_garden",
+  "sources": [
+   "backyard-pov",
+   "ambientcg"
+  ],
+  "for": [
+   "a garden: lawn, leaves at arm's length, a neighbour's tree, fallen leaves, a breeze",
+   "a house from outside, garden",
+   "leaves at arm's length, branches, far trees, fallen leaves",
+   "leaves like scraps of white paper the usual shine against a low sun"
+  ]
+ },
+ {
+  "name": "pane",
+  "skill": "places",
+  "file": "skills/places/scripts/pane.py",
+  "does": "Window glass that somebody has touched, half wiped and rained on.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_rooms",
+  "sources": [
+   "backyard-pov",
+   "ambientcg"
+  ],
+  "for": [
+   "a special room, close to floor, window, things",
+   "window glass, door glass; an American double-hung window",
+   "the window is a hole no pane"
+  ]
+ },
+ {
+  "name": "room",
+  "skill": "places",
+  "file": "skills/places/scripts/room.py",
+  "does": "Furnished rooms by professionals (lounge, restaurant) in Blender, with lamps, cameras, seats for people, credit.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_room",
+  "sources": [
+   "evermotion-rooms"
+  ],
+  "for": [
+   "a furnished room: list, plan, seats, tables, credit",
+   "a person floats or sinks in the chair the movement was made for another seat height"
+  ]
+ },
+ {
+  "name": "room_clean",
+  "skill": "places",
+  "file": "skills/places/scripts/room_clean.py",
+  "does": "Takes real names, makers' signs and foreign words out of the pictures of a furnished room; once, after room_unpack.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "",
+  "sources": [
+   "evermotion-rooms"
+  ],
+  "for": [
+   "another of the 20 rooms: unpack, clean"
+  ]
+ },
+ {
+  "name": "room_film",
+  "skill": "places",
+  "file": "skills/places/scripts/room_film.py",
+  "does": "Films a finished scene as pure light for some minutes, then gives the graphics card back; go on by starting it again.",
+  "runs": "blender",
+  "needs": [],
+  "card": "yes",
+  "test": "",
+  "sources": [],
+  "for": [
+   "a quick picture; a film in turns on a shared card"
+  ]
+ },
+ {
+  "name": "room_list",
+  "skill": "places",
+  "file": "skills/places/scripts/room_list.py",
+  "does": "Lists the 20 furnished rooms that can be fetched (kitchens, living rooms, bars, cafes), their size and folder.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "",
+  "sources": [
+   "evermotion-rooms"
+  ],
+  "for": [
+   "a furnished room: list, plan, seats, tables, credit"
+  ]
+ },
+ {
+  "name": "room_look",
+  "skill": "places",
+  "file": "skills/places/scripts/room_look.py",
+  "does": "Draws one picture of a scene that is ready to render, for looking: any camera, size, number of samples.",
+  "runs": "blender",
+  "needs": [],
+  "card": "optional",
+  "test": "",
+  "sources": [],
+  "for": [
+   "a quick picture; a film in turns on a shared card"
+  ]
+ },
+ {
+  "name": "room_packed",
+  "skill": "places",
+  "file": "skills/places/scripts/room_packed.py",
+  "does": "Reads the .packed files of Mitsuba 3.10: the shapes and pictures of a whole scene in one file.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_room_packed",
+  "sources": [
+   "mitsuba"
+  ],
+  "for": [
+   "another of the 20 rooms: unpack, clean"
+  ]
+ },
+ {
+  "name": "room_plan",
+  "skill": "places",
+  "file": "skills/places/scripts/room_plan.py",
+  "does": "Draws the floor plan of a furnished room with the names of its things, seen from above, 1 m grid, cameras in green.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "",
+  "sources": [
+   "evermotion-rooms"
+  ],
+  "for": [
+   "a furnished room: list, plan, seats, tables, credit"
+  ]
+ },
+ {
+  "name": "room_unpack",
+  "skill": "places",
+  "file": "skills/places/scripts/room_unpack.py",
+  "does": "Turns a fetched furnished room (.packed, .xml of Mitsuba) into plain files that Blender reads: pictures, shapes, one list.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_room_packed",
+  "sources": [
+   "evermotion-rooms",
+   "mitsuba"
+  ],
+  "for": [
+   "another of the 20 rooms: unpack, clean"
+  ]
+ },
+ {
+  "name": "rooms_base",
+  "skill": "places",
+  "file": "skills/places/scripts/rooms_base.py",
+  "does": "Shared small things of floor, pane, dirt and tufts (pictures out of numbers, nodes in short words, stored maps).",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_rooms",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "stains",
+  "skill": "places",
+  "file": "skills/places/scripts/stains.py",
+  "does": "Paints house walls, concrete slabs and fences with stains that all have a cause (rain, rust, pots, feet, tap).",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_garden",
+  "sources": [
+   "backyard-pov",
+   "polyhaven"
+  ],
+  "for": [
+   "a house from outside, garden",
+   "a wall, a slab, a fence with stains that have a cause"
+  ]
+ },
+ {
+  "name": "touch",
+  "skill": "places",
+  "file": "skills/places/scripts/touch.py",
+  "does": "Do people stick in furniture, and does anything jump from one picture to the next? For every scene with people in it.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_touch",
+  "sources": [],
+  "for": [
+   "do people stick in furniture?",
+   "something goes through something",
+   "\"it goes through\" the path, not the end of the movement; the thing beside it, too",
+   "whether somebody sticks in a table, a chair, a door",
+   "do people stick in furniture, does a cup jump? (any scene)",
+   "a person floats or sinks in the chair the movement was made for another seat height",
+   "a mesh dips through another one in ten pictures only nobody looked there"
+  ]
+ },
+ {
+  "name": "tufts",
+  "skill": "places",
+  "file": "skills/places/scripts/tufts.py",
+  "does": "Rugs, door mats and bath mats out of real tufts that stand, lean, are trodden down or pressed flat by furniture.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_rooms",
+  "sources": [
+   "backyard-pov"
+  ],
+  "for": [
+   "a special room, close to floor, window, things",
+   "rug, door mat, bath mat, towel"
+  ]
+ },
+ {
+  "name": "ravine_build",
+  "skill": "nature",
+  "file": "skills/nature/scripts/ravine_build.py",
+  "does": "Builds the rainforest gorge once, as a page that ravine_film films and as a program that grows it for Blender.",
+  "runs": "python",
+  "needs": [
+   "ravine",
+   "cargo"
+  ],
+  "card": "no",
+  "test": "",
+  "sources": [
+   "ravine"
+  ],
+  "for": []
+ },
+ {
+  "name": "ravine_film",
+  "skill": "nature",
+  "file": "skills/nature/scripts/ravine_film.mjs",
+  "does": "Films a rainforest gorge with waterfall and water, any camera, real 4K, with the motion blur of a real shutter.",
+  "runs": "node",
+  "needs": [
+   "ravine",
+   "node-modules"
+  ],
+  "card": "yes",
+  "test": "",
+  "sources": [
+   "ravine"
+  ],
+  "for": [
+   "a filmed gorge, a set to walk through, skies, screens",
+   "a rainforest gorge, a waterfall, under water, any camera"
+  ]
+ },
+ {
+  "name": "ravine_memory",
+  "skill": "nature",
+  "file": "skills/nature/scripts/ravine_memory.py",
+  "does": "Prints every two seconds how much main memory is left for all programs and how much the browser of ravine_film has taken.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "ravine_to_blender",
+  "skill": "nature",
+  "file": "skills/nature/scripts/ravine_to_blender.py",
+  "does": "The rainforest gorge in Blender, its plants, moss, rock, water and wind, thinned to what the camera sees.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_ravine_to_blender",
+  "sources": [
+   "ravine"
+  ],
+  "for": [
+   "the same place at night, in other weather, with things or animals of your own"
+  ]
+ },
+ {
+  "name": "clean_logos",
+  "skill": "people",
+  "file": "skills/people/scripts/clean_logos.py",
+  "does": "Takes the MakeHuman signs off the shirts of the wardrobe, so that no foreign name stands in a film.",
+  "runs": "python",
+  "needs": [
+   "makehuman-assets"
+  ],
+  "card": "no",
+  "test": "test_people",
+  "sources": [
+   "mpfb"
+  ],
+  "for": []
+ },
+ {
+  "name": "cloth",
+  "skill": "people",
+  "file": "skills/people/scripts/cloth.py",
+  "does": "Lets shirt and trousers fall over a moving person by themselves, and flags, curtains, tablecloths and laundry hang.",
+  "runs": "module",
+  "needs": [
+   "mpfb",
+   "makehuman-assets",
+   "nanolize",
+   "physika"
+  ],
+  "card": "optional",
+  "test": "test_cloth",
+  "sources": [
+   "physika"
+  ],
+  "for": [
+   "shirt, trousers, flag, curtain, tablecloth that move by themselves",
+   "shirt like a diving suit, folds painted on the wardrobe is made for games",
+   "what sign"
+  ]
+ },
+ {
+  "name": "cloth_look",
+  "skill": "people",
+  "file": "skills/people/scripts/cloth_look.py",
+  "does": "Finds what is wrong with computed clothes when the last line of cloth_solve.py says LOOK.",
+  "runs": "python",
+  "needs": [
+   "physika"
+  ],
+  "card": "no",
+  "test": "test_cloth",
+  "sources": [
+   "physika"
+  ],
+  "for": [
+   "shirt, trousers, flag, curtain, tablecloth that move by themselves"
+  ]
+ },
+ {
+  "name": "cloth_solve",
+  "skill": "people",
+  "file": "skills/people/scripts/cloth_solve.py",
+  "does": "Computes how the clothes and cloths prepared by cloth.py fall, outside of Blender, with the cloth library of Physika.",
+  "runs": "python",
+  "needs": [
+   "physika"
+  ],
+  "card": "optional",
+  "test": "test_cloth",
+  "sources": [
+   "physika"
+  ],
+  "for": [
+   "shirt, trousers, flag, curtain, tablecloth that move by themselves"
+  ]
+ },
+ {
+  "name": "keyposes",
+  "skill": "people",
+  "file": "skills/people/scripts/keyposes.py",
+  "does": "Says without words what a person shall do, as key poses and a path for NVIDIA's motion generator Kimodo.",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [
+   "kimodo"
+  ],
+  "for": [
+   "a movement that no library has: open this gate, sit exactly there"
+  ]
+ },
+ {
+  "name": "kimodo_notext",
+  "skill": "people",
+  "file": "skills/people/scripts/kimodo_notext.py",
+  "does": "Makes new human movements with NVIDIA's Kimodo without its locked text part (Meta's Llama 3).",
+  "runs": "kimodo",
+  "needs": [
+   "kimodo",
+   "kimodo-weights"
+  ],
+  "card": "optional",
+  "test": "self:--selftest",
+  "sources": [
+   "kimodo"
+  ],
+  "for": []
+ },
+ {
+  "name": "kit_to_mpfb",
+  "skill": "people",
+  "file": "skills/people/scripts/kit_to_mpfb.py",
+  "does": "Puts a movement with pinned feet onto the skeleton of a person made with MPFB, as keys on its bones, inside Blender.",
+  "runs": "module",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "test_people",
+  "sources": [
+   "nanolize",
+   "mpfb"
+  ],
+  "for": []
+ },
+ {
+  "name": "move_preview",
+  "skill": "people",
+  "file": "skills/people/scripts/move_preview.py",
+  "does": "Draws one movement as a row of figures, the same man at several moments side by side, before it goes into a film.",
+  "runs": "blender",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "",
+  "sources": [
+   "nanolize"
+  ],
+  "for": [
+   "a movement as one picture before it goes into the film"
+  ]
+ },
+ {
+  "name": "movements",
+  "skill": "people",
+  "file": "skills/people/scripts/movements.py",
+  "does": "Makes movements that no library has (open this gate, sit on that chair, drink) from key poses, with NVIDIA's Kimodo.",
+  "runs": "kimodo",
+  "needs": [
+   "kimodo",
+   "kimodo-weights"
+  ],
+  "card": "optional",
+  "test": "test_people",
+  "sources": [
+   "kimodo"
+  ],
+  "for": [
+   "a movement that no library has: open this gate, sit exactly there"
+  ]
+ },
+ {
+  "name": "moves",
+  "skill": "people",
+  "file": "skills/people/scripts/moves.py",
+  "does": "Lets the people of people.py walk any path, sit, reach, hold and drink, with recorded movement and planted feet.",
+  "runs": "module",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "test_people",
+  "sources": [
+   "nanolize",
+   "cmu-mocap",
+   "kimodo"
+  ],
+  "for": [
+   "walk any path, sit, take a cup, hold a rail, lay a hand on a table",
+   "a recording of your own (BVH)",
+   "a free hand goes through a swinging door nobody told it"
+  ]
+ },
+ {
+  "name": "people",
+  "skill": "people",
+  "file": "skills/people/scripts/people.py",
+  "does": "Makes people of every age for a film scene, dressed and with a skeleton, for the middle distance of the picture.",
+  "runs": "module",
+  "needs": [
+   "mpfb",
+   "makehuman-assets"
+  ],
+  "card": "no",
+  "test": "test_people",
+  "sources": [
+   "mpfb"
+  ],
+  "for": [
+   "people at middle distance, walking, sitting, working",
+   "a person of any age and build, dressed, with a skeleton",
+   "people who walk, sit, talk, drink, carry",
+   "6 surfaces and things with a past: scanned first, by hand only what is missing",
+   "dressed people with recorded movement, a dog, fur"
+  ]
+ },
+ {
+  "name": "soma_to_kit",
+  "skill": "people",
+  "file": "skills/people/scripts/soma_to_kit.py",
+  "does": "Turns a recorded or computed movement (BVH) into an action with pinned feet that our people can wear.",
+  "runs": "module-python",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "test_clips",
+  "sources": [
+   "nanolize",
+   "kimodo",
+   "cmu-mocap"
+  ],
+  "for": [
+   "a recording of your own (BVH)",
+   "GEM-X (NVIDIA)"
+  ]
+ },
+ {
+  "name": "walking_kit",
+  "skill": "people",
+  "file": "skills/people/scripts/walking_kit.py",
+  "does": "Reaches NVIDIA's movement pipeline (mocap.py, fetched as \"nanolize\") and our own movement files.",
+  "runs": "module-python",
+  "needs": [
+   "nanolize"
+  ],
+  "card": "no",
+  "test": "test_clips",
+  "sources": [
+   "nanolize",
+   "cmu-mocap",
+   "kimodo"
+  ],
+  "for": []
+ },
+ {
+  "name": "build_shiba",
+  "skill": "animals",
+  "file": "skills/animals/scripts/build_shiba.py",
+  "does": "Builds the furred Shiba for dog.py out of the free model \"Animated Dog, Shiba Inu\" by quander (CC BY 4.0).",
+  "runs": "blender",
+  "needs": [
+   "shiba"
+  ],
+  "card": "no",
+  "test": "test_dog",
+  "sources": [
+   "shiba"
+  ],
+  "for": [
+   "another coat, other colours"
+  ]
+ },
+ {
+  "name": "dog",
+  "skill": "animals",
+  "file": "skills/animals/scripts/dog.py",
+  "does": "Makes a furry Shiba dog that walks, trots, lies down, sleeps and greets people like a real dog, for a Blender scene.",
+  "runs": "module",
+  "needs": [
+   "shiba",
+   "dog-motion"
+  ],
+  "card": "no",
+  "test": "test_dog",
+  "sources": [
+   "shiba",
+   "ai4animation"
+  ],
+  "for": [
+   "the dog, its movement, collar, leash",
+   "sits, gets up, walks off"
+  ]
+ },
+ {
+  "name": "fur",
+  "skill": "animals",
+  "file": "skills/animals/scripts/fur.py",
+  "does": "Gives any animal mesh real hairs that lie like a real coat, follow the moving skin and give way under a hand.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_fur",
+  "sources": [
+   "physika"
+  ],
+  "for": [
+   "real hairs on any animal mesh; fur under a hand",
+   "bald patch on the neck when it lifts its head the skin folds, a hair knows only its root"
+  ]
+ },
+ {
+  "name": "see_move",
+  "skill": "animals",
+  "file": "skills/animals/scripts/see_move.py",
+  "does": "Shows a movement of the dog before it goes into a film, as a quick clip without fur on a floor with 10 cm squares.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "",
+  "sources": [],
+  "for": [
+   "to see a movement without fur on a floor with squares"
+  ]
+ },
+ {
+  "name": "camfile",
+  "skill": "footage",
+  "file": "skills/footage/scripts/camfile.py",
+  "does": "The camera of a filmed clip as solve, scan and place write it, with lens, bending and its place in every picture.",
+  "runs": "module",
+  "needs": [],
+  "card": "no",
+  "test": "test_footage",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "find_footage",
+  "skill": "footage",
+  "file": "skills/footage/scripts/find_footage.py",
+  "does": "Looks for real film and photos that may be used in a film, with licence, maker and page.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "cinecode"
+  ],
+  "for": []
+ },
+ {
+  "name": "follow",
+  "skill": "footage",
+  "file": "skills/footage/scripts/follow.py",
+  "does": "Follows a few hundred small spots through a clip, step 1 of laying 3D things into it (camera tracking).",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_footage",
+  "sources": [
+   "cinematic-city"
+  ],
+  "for": [
+   "a calm shot of some seconds, and something 3D shall stand in it"
+  ]
+ },
+ {
+  "name": "footage",
+  "skill": "footage",
+  "file": "skills/footage/scripts/footage.py",
+  "does": "Makes a filmed clip the stage for 3D things inside Blender, with camera, shadows and light, steps 5 and 7.",
+  "runs": "module",
+  "needs": [],
+  "card": "optional",
+  "test": "test_footage",
+  "sources": [],
+  "for": [
+   "an impossible thing in a real place",
+   "a still photo that lives for five seconds",
+   "the camera of a photo or video frame",
+   "a calm shot of some seconds, and something 3D shall stand in it",
+   "a place that exists and can be visited",
+   "a place that exists, and only the impossible thing is 3D",
+   "a photo as a place; photos or a slow walk as a set",
+   "faces, hands, talking people close up not from code",
+   "real clips and photos: camera, sizes, sun out of the picture; laying things in; free footage"
+  ]
+ },
+ {
+  "name": "over",
+  "skill": "footage",
+  "file": "skills/footage/scripts/over.py",
+  "does": "Learns the light from a clip and lays the rendered 3D things over it with shadow and grain, steps 4, 6 and 8.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_footage",
+  "sources": [
+   "blender-anything"
+  ],
+  "for": [
+   "a calm shot of some seconds, and something 3D shall stand in it",
+   "a shadow inside a shadow the thing stands in the shade"
+  ]
+ },
+ {
+  "name": "phone",
+  "skill": "footage",
+  "file": "skills/footage/scripts/phone.py",
+  "does": "Makes an ordinary clip out of what a phone hands over (HDR, uneven picture rate, lying on its side), step 0.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "video-use"
+  ],
+  "for": [
+   "the clip is pale and dark HDR opened as an ordinary clip"
+  ]
+ },
+ {
+  "name": "photo3d",
+  "skill": "footage",
+  "file": "skills/footage/scripts/photo3d.py",
+  "does": "One photo becomes a place with the distance of everything in metres, the lens, the floor and the camera height.",
+  "runs": "torch",
+  "needs": [
+   "moge"
+  ],
+  "card": "yes",
+  "test": "test_photo3d",
+  "sources": [
+   "moge"
+  ],
+  "for": [
+   "a still photo that lives for five seconds",
+   "the camera of a photo or video frame",
+   "one photo: the camera shall move in it, or one wants distances",
+   "up, ground and metres for a solved clip, without reading pixels by hand"
+  ]
+ },
+ {
+  "name": "photo_in_blender",
+  "skill": "footage",
+  "file": "skills/footage/scripts/photo_in_blender.py",
+  "does": "A photo stands in Blender as a relief in true size and the camera really moves in it, where the photographer stood.",
+  "runs": "blender",
+  "needs": [],
+  "card": "optional",
+  "test": "test_photo_in_blender",
+  "sources": [],
+  "for": [
+   "one photo: the camera shall move in it, or one wants distances",
+   "a photo that lives: the camera really moves some centimetres in a photograph, near things pass before far ones"
+  ]
+ },
+ {
+  "name": "photo_layers",
+  "skill": "footage",
+  "file": "skills/footage/scripts/photo_layers.py",
+  "does": "Cuts a photo where near things stand before far ones and paints what a small camera move uncovers, for photo3d.",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "test_photo3d",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "place",
+  "skill": "footage",
+  "file": "skills/footage/scripts/place.py",
+  "does": "Gives the found camera of a clip an up, a ground, metres, and measures in its pictures (sizes, sun, plans), step 3.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_footage",
+  "sources": [
+   "cinematic-city",
+   "blender-anything"
+  ],
+  "for": [
+   "a door is only quieter when shut high tones must go, not only loudness",
+   "a calm shot of some seconds, and something 3D shall stand in it",
+   "the thing slides over the floor wrong camera, or metres that do not fit",
+   "LENS NOT FIRM the camera went straight without turning",
+   "LENS NOT FIRM",
+   "wrong lens in the solve, or a scene that the net misreads place lens, then solve again",
+   "THEY DO NOT AGREE from place wrong lens in the solve, or a scene that the net misreads",
+   "everything right, but ten times too large metres not set"
+  ]
+ },
+ {
+  "name": "rolling_shutter",
+  "skill": "footage",
+  "file": "skills/footage/scripts/rolling_shutter.py",
+  "does": "Takes the skew out of phone clips that comes from reading a picture row by row, step 1b before solve.",
+  "runs": "python",
+  "needs": [
+   "blender"
+  ],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "effectcraft",
+   "dmap"
+  ],
+  "for": []
+ },
+ {
+  "name": "scan",
+  "skill": "footage",
+  "file": "skills/footage/scripts/scan.py",
+  "does": "A walk through a place, or a handful of photos, becomes cameras, points and a model (COLMAP behind four commands).",
+  "runs": "python",
+  "needs": [
+   "colmap"
+  ],
+  "card": "optional",
+  "test": "test_scan",
+  "sources": [
+   "colmap"
+  ],
+  "for": [
+   "a walk through a room, round a house or a table",
+   "a walk or photos, and another camera shall move there",
+   "camera found out of the clip alone (80 of 80 pictures; lens 29.3 mm, true 30.0). 18 minutes at 640 x 360, 2,563 steps, 94,000 spots: photos it never saw are met with 34.1 dB, likeness .969. A move that nobody filmed, from 7 cm left to 4 cm right of the way and 15 cm nearer than the clip ever came: believable, softer than the clip. 10 cm to the side a chair frays, 15 cm: shreds",
+   "everything right, but ten times too large metres not set"
+  ]
+ },
+ {
+  "name": "solve",
+  "skill": "footage",
+  "file": "skills/footage/scripts/solve.py",
+  "does": "Finds the camera of a filmed clip, its lens and its place in every picture (matchmove), step 2 after follow.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_footage",
+  "sources": [
+   "cinematic-city"
+  ],
+  "for": [
+   "a calm shot of some seconds, and something 3D shall stand in it",
+   "LENS NOT FIRM the camera went straight without turning",
+   "LENS NOT FIRM",
+   "calm kitchen clip: one slow step, turns only 4 degrees 80 of 240, way .4 m"
+  ]
+ },
+ {
+  "name": "splat_exam",
+  "skill": "footage",
+  "file": "skills/footage/scripts/splat_exam.py",
+  "does": "How good is a learned place where the phone never was? Twelve control views against a room whose truth is known.",
+  "runs": "torch",
+  "needs": [],
+  "card": "no",
+  "test": "",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "splat_exam_make",
+  "skill": "footage",
+  "file": "skills/footage/scripts/splat_exam_make.py",
+  "does": "Draws the exam for splats: a walk through the workshop of the kit as a phone would film it, with its true cameras, and twelve control views from places where the phone never was.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "splat_page",
+  "skill": "footage",
+  "file": "skills/footage/scripts/splat_page.py",
+  "does": "Writes one web page, without internet, in which one walks through a place of splats, on a PC or a phone (WebGL 2).",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "test_splat_page",
+  "sources": [
+   "splat-viewer"
+  ],
+  "for": []
+ },
+ {
+  "name": "splats",
+  "skill": "footage",
+  "file": "skills/footage/scripts/splats.py",
+  "does": "A real place out of photos, as a scene in which our camera can move.",
+  "runs": "torch",
+  "needs": [],
+  "card": "optional",
+  "test": "test_splats",
+  "sources": [
+   "3dgs",
+   "3dgs-mcmc",
+   "mip-splatting",
+   "nerfstudio"
+  ],
+  "for": [
+   "a walk or photos, and another camera shall move there"
+  ]
+ },
+ {
+  "name": "carve",
+  "skill": "audio",
+  "file": "skills/audio/scripts/carve.py",
+  "does": "Clears the way for a voice in the music under it: while somebody speaks, only those tones of the music step back that cover the voice.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "hyperframes"
+  ],
+  "for": [
+   "music that makes room for the voice, tone by tone",
+   "finer mixing, a voice in a place, recorded sounds"
+  ]
+ },
+ {
+  "name": "find_sound",
+  "skill": "audio",
+  "file": "skills/audio/scripts/find_sound.py",
+  "does": "Finds real recordings that may be used (CC0 and CC BY, mostly from freesound.org) through the open search of Openverse.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_find_sound",
+  "sources": [
+   "openverse",
+   "hyperframes"
+  ],
+  "for": [
+   "Freesound and others, CC0 and CC BY"
+  ]
+ },
+ {
+  "name": "listen_page",
+  "skill": "audio",
+  "file": "skills/audio/scripts/listen_page.py",
+  "does": "Makes one page on which the user hears sounds by tapping and marks what does not fit: for an agent that cannot listen, the only real ears are theirs.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_listen_page",
+  "sources": [],
+  "for": [
+   "the user to hear sounds, voices, versions by tapping"
+  ]
+ },
+ {
+  "name": "mixlib",
+  "skill": "audio",
+  "file": "skills/audio/scripts/mixlib.py",
+  "does": "The mixing desk: lays recordings on the seconds of a film, puts them into one place, and writes a finished soundtrack.",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "test_mixlib",
+  "sources": [],
+  "for": [
+   "to lay sounds on seconds, place them in a room, set levels, write the finished file"
+  ]
+ },
+ {
+  "name": "my_sounds",
+  "skill": "audio",
+  "file": "skills/audio/scripts/my_sounds.py",
+  "does": "Finds a recording on your own shelf with everyday words and gives the right piece of it ready for a film: cut, faded, cleaned below, as loud as wanted, fit for a phone, with the moment that has to meet the picture.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [],
+  "for": [
+   "a sound you have: cut, faded, as loud as asked, with the moment it hits; an even sound of any length",
+   "CC BY yes",
+   "finer mixing, a voice in a place, recorded sounds"
+  ]
+ },
+ {
+  "name": "narrate",
+  "skill": "audio",
+  "file": "skills/audio/scripts/narrate.py",
+  "does": "Records the narration of a whole film with ONE narrator (Qwen3-TTS): every line goes on from the same reference recording.",
+  "runs": "voice",
+  "needs": [
+   "qwen3-tts-voicedesign"
+  ],
+  "card": "yes",
+  "test": "test_narrate",
+  "sources": [
+   "qwen3-tts"
+  ],
+  "for": [
+   "a narrator: choose a voice, record, prove that it is one person",
+   "lines sound like different people voice described anew for every take"
+  ]
+ },
+ {
+  "name": "narrate_audition",
+  "skill": "audio",
+  "file": "skills/audio/scripts/narrate_audition.py",
+  "does": "Lets several invented narrators speak the same sentences, so that the user can choose a voice (Qwen3-TTS VoiceDesign).",
+  "runs": "voice",
+  "needs": [
+   "qwen3-tts-voicedesign"
+  ],
+  "card": "yes",
+  "test": "test_narrate",
+  "sources": [
+   "qwen3-tts"
+  ],
+  "for": [
+   "a narrator: choose a voice, record, prove that it is one person"
+  ]
+ },
+ {
+  "name": "owners",
+  "skill": "audio",
+  "file": "skills/audio/scripts/owners.py",
+  "does": "Checks that every sound has an owner and an end: finds what the ear calls \"there is always something grinding\".",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "video-shotcraft",
+   "hyperframes"
+  ],
+  "for": [
+   "is every sound on its picture? does one run on, is one buried?",
+   "\"always something grinding\" a glide that runs on after its action (ours once ran 4 min 42 s too long)",
+   "is the sound in time, whole, owned?",
+   "a hole, click or hum in the sound; a sound too late; a sound that runs on after its action",
+   "a hole, click or hum in the sound; a sound too late; a sound that runs on after its action owners (audio)"
+  ]
+ },
+ {
+  "name": "same_voice",
+  "skill": "audio",
+  "file": "skills/audio/scripts/same_voice.py",
+  "does": "Measures whether recordings are the same person: voice print and pitch of every line against a reference.",
+  "runs": "voice",
+  "needs": [
+   "qwen3-tts-base"
+  ],
+  "card": "no",
+  "test": "test_same_voice",
+  "sources": [
+   "qwen3-tts"
+  ],
+  "for": [
+   "a narrator: choose a voice, record, prove that it is one person",
+   "lines sound like different people voice described anew for every take"
+  ]
+ },
+ {
+  "name": "scratch_voice",
+  "skill": "audio",
+  "file": "skills/audio/scripts/scratch_voice.py",
+  "does": "Speaks a text with the voice that the computer has built in, for the first timing of a film and for tests.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [],
+  "for": [
+   "a first timing of a text, before anybody has recorded it"
+  ]
+ },
+ {
+  "name": "sfx_listen",
+  "skill": "audio",
+  "file": "skills/audio/scripts/sfx_listen.py",
+  "does": "Makes a short clip that plays a dozen sounds of the SFX Kit with their names, for the user's ears.",
+  "runs": "python",
+  "needs": [
+   "sfx-kit"
+  ],
+  "card": "no",
+  "test": "test_sfxkit",
+  "sources": [
+   "sfx-kit"
+  ],
+  "for": [
+   "pops, ticks, chimes, pages for titles and drawings"
+  ]
+ },
+ {
+  "name": "sfxkit",
+  "skill": "audio",
+  "file": "skills/audio/scripts/sfxkit.py",
+  "does": "Finds one of 320 short free sounds (SFX Kit by Wyzowl, CC0) for titles, labels, numbers and drawings, and lays a whole list of them exactly in time and in level, quieter while somebody speaks.",
+  "runs": "python",
+  "needs": [
+   "sfx-kit"
+  ],
+  "card": "no",
+  "test": "test_sfxkit",
+  "sources": [
+   "sfx-kit"
+  ],
+  "for": [
+   "pops, ticks, chimes, pages for titles and drawings"
+  ]
+ },
+ {
+  "name": "sonniss",
+  "skill": "audio",
+  "file": "skills/audio/scripts/sonniss.py",
+  "does": "Searches 7,500 real sound recordings by professionals in a second (the free #GameAudioGDC bundles of Sonniss, 2015 to 2026, 214 GB) and fetches single files out of the big archives.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [
+   "sonniss"
+  ],
+  "for": [
+   "7,500 recordings by professionals, free for films"
+  ]
+ },
+ {
+  "name": "sound_card",
+  "skill": "audio",
+  "file": "skills/audio/scripts/sound_card.py",
+  "does": "Says what is in a sound file, for somebody who cannot listen: numbers in one line, the seconds at which something happens, and a picture of many sounds on one sheet.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [],
+  "for": [
+   "to know what is in a file: moments, noise, hum, emptiness, a picture"
+  ]
+ },
+ {
+  "name": "sound_faults",
+  "skill": "audio",
+  "file": "skills/audio/scripts/sound_faults.py",
+  "does": "Finds faults in a finished sound file and says when they happen: clicks, holes, missing highs, mains hum.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_sound_faults",
+  "sources": [],
+  "for": [
+   "clicks, holes, missing highs, hum in the finished file",
+   "is the sound in time, whole, owned?",
+   "a hole, click or hum in the sound; a sound too late; a sound that runs on after its action owners (audio)"
+  ]
+ },
+ {
+  "name": "sound_for",
+  "skill": "audio",
+  "file": "skills/audio/scripts/sound_for.py",
+  "does": "Makes a sound for a silent clip: the program watches the clip and proposes the sound that belongs to it, at roughly the right moment (MMAudio).",
+  "runs": "torch",
+  "needs": [
+   "mmaudio",
+   "mmaudio-weights",
+   "mmaudio-clip"
+  ],
+  "card": "optional",
+  "test": "test_sound_for",
+  "sources": [
+   "mmaudio"
+  ],
+  "for": [
+   "ideas what a silent clip could sound like"
+  ]
+ },
+ {
+  "name": "spoken",
+  "skill": "audio",
+  "file": "skills/audio/scripts/spoken.py",
+  "does": "Writes down which words are spoken in a recording, and how sure it is of them: before a street, a crowd or playing children come into a film, and to check a narration against its text.",
+  "runs": "voice",
+  "needs": [
+   "whisper-turbo"
+  ],
+  "card": "no",
+  "test": "self:test",
+  "sources": [
+   "whisper"
+  ],
+  "for": [
+   "to know whether somebody speaks in it, and what",
+   "a stranger's words in the crowd nobody listened"
+  ]
+ },
+ {
+  "name": "sync",
+  "skill": "audio",
+  "file": "skills/audio/scripts/sync.py",
+  "does": "Measures in the finished film whether every sound starts when the picture shows its cause.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_sync",
+  "sources": [
+   "astra-3d-studio"
+  ],
+  "for": [
+   "is every sound on its picture? does one run on, is one buried?",
+   "is the sound in time, whole, owned?",
+   "a hole, click or hum in the sound; a sound too late; a sound that runs on after its action owners (audio)",
+   "\"the sound is late\" the picture of the hit and the sound's first loud moment"
+  ]
+ },
+ {
+  "name": "voice_place",
+  "skill": "audio",
+  "file": "skills/audio/scripts/voice_place.py",
+  "does": "Puts a dry voice into a real place: the next room behind a closed door, a telephone, a hall, a bathroom, a car, a yard, a loudspeaker in a station.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "cinecode"
+  ],
+  "for": [
+   "a spoken line behind a door, on the phone, in a hall",
+   "a door is only quieter when shut high tones must go, not only loudness",
+   "finer mixing, a voice in a place, recorded sounds"
+  ]
+ },
+ {
+  "name": "zip_from_afar",
+  "skill": "audio",
+  "file": "skills/audio/scripts/zip_from_afar.py",
+  "does": "Looks into a zip on the net without downloading it, and fetches only the files one wants out of it.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [],
+  "for": [
+   "single files out of a large zip on the net"
+  ]
+ },
+ {
+  "name": "cuts",
+  "skill": "edit",
+  "file": "skills/edit/scripts/cuts.py",
+  "does": "Looks at every cut of a finished film or a preview, and at the whole film as small as on a phone.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "hyperframes",
+   "rea-video"
+  ],
+  "for": [
+   "hidden cuts, a jump in the camera",
+   "\"I got lost\" the next shot began somewhere else without a hint",
+   "every cut as a strip, movement before and after, one picture of each shot as large as on a phone"
+  ]
+ },
+ {
+  "name": "cutting",
+  "skill": "edit",
+  "file": "skills/edit/scripts/cutting.py",
+  "does": "Repairs and measures filmed clips and finished films, from the colours of two cameras to hum, loops and loudness.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:test",
+  "sources": [
+   "ffmpeg-skill"
+  ],
+  "for": [
+   "it is softer than your own shots",
+   "music that makes room for the voice, tone by tone",
+   "late after cleaning ffmpeg's afftdn (25 ms), alimiter (5 ms)",
+   "black, missing, doubled pictures a file much smaller than its neighbours",
+   "black, frozen, silent stretches, loudness, true peak",
+   "the whole film as one small picture",
+   "two cameras alike; two recordings of one moment laid together",
+   "hum and hiss out of a voice; a sound that loops; music that steps back"
+  ]
+ },
+ {
+  "name": "eases",
+  "skill": "edit",
+  "file": "skills/edit/scripts/eases.py",
+  "does": "Says how a movement starts, travels and stops, with shapes for hands, titles, slow cameras and shoved things, for Blender keys and ffmpeg.",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "test_eases",
+  "sources": [
+   "effectcraft",
+   "gsap",
+   "hyperframes",
+   "cmu-mocap"
+  ],
+  "for": [
+   "how a movement starts, travels and stops; starting times that are not a machine's"
+  ]
+ },
+ {
+  "name": "graph",
+  "skill": "edit",
+  "file": "skills/edit/scripts/graph.py",
+  "does": "Draws graphs that grow and cannot lie, because line, dot, bar, mark and number all come from the same value.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "video-shotcraft",
+   "text-to-lottie"
+  ],
+  "for": [
+   "a graph that grows, over a film or on a plain ground"
+  ]
+ },
+ {
+  "name": "recap",
+  "skill": "edit",
+  "file": "skills/edit/scripts/recap.py",
+  "does": "Makes a recap and a card with the key points for the end of a film out of pictures that already exist, without rendering anything.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_recap",
+  "sources": [
+   "guwen-cinema-studio"
+  ],
+  "for": [
+   "a recap and a card with key points without rendering"
+  ]
+ },
+ {
+  "name": "same_film",
+  "skill": "edit",
+  "file": "skills/edit/scripts/same_film.py",
+  "does": "Answers whether a new version is still the film that was approved, and names every place where the two differ.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "rea-video"
+  ],
+  "for": [
+   "is the new version still the film that was approved?",
+   "is the new version still the approved film? seconds gone or new, other shots, other light"
+  ]
+ },
+ {
+  "name": "titles",
+  "skill": "edit",
+  "file": "skills/edit/scripts/titles.py",
+  "does": "Draws words, lines and rings into a picture, exact to a fraction of a pixel, so that nothing shimmers when it glides.",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [],
+  "for": [
+   "words and lines that glide without trembling",
+   "a slow title trembles ffmpeg moves in whole pixels"
+  ]
+ },
+ {
+  "name": "two_versions",
+  "skill": "edit",
+  "file": "skills/edit/scripts/two_versions.py",
+  "does": "Lists every difference between two versions of the same film of equal length, in the picture and in the sound.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "self:--test",
+  "sources": [
+   "hyperframes"
+  ],
+  "for": [
+   "is the new version still the film that was approved?",
+   "every picture and the sound of two films of equal length: single bad pictures, small words, 45 ms late"
+  ]
+ },
+ {
+  "name": "enough",
+  "skill": "check",
+  "file": "skills/check/scripts/enough.py",
+  "does": "Finds how many samples are enough, by rendering small pieces of ONE picture twice with different noise.",
+  "runs": "blender",
+  "needs": [],
+  "card": "optional",
+  "test": "test_enough",
+  "sources": [
+   "cinematic-city"
+  ],
+  "for": [
+   "how many samples, so that walls do not crawl?",
+   "walls crawl",
+   "the picture crawls although every still looks clean too few samples for the soft light",
+   "one spoiled picture made out of its neighbours; how many samples",
+   "walls crawl although every still is clean too few samples for the soft light",
+   "patches crawl over a calm wall too few samples for the soft light",
+   "9 long render as pure light: how many samples, scene check, every sixth picture first, look, then the rest",
+   "grain that crawls nothing moves, ten pictures with the same seed, ten with changing seeds"
+  ]
+ },
+ {
+  "name": "film_vs_pictures",
+  "skill": "check",
+  "file": "skills/check/scripts/film_vs_pictures.py",
+  "does": "Compares every picture of a finished film with the one it was made from, and names black, missing and doubled ones.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_pictures",
+  "sources": [],
+  "for": [
+   "does the finished film hold every picture, in order?",
+   "black, missing, doubled pictures a file much smaller than its neighbours"
+  ]
+ },
+ {
+  "name": "flicker",
+  "skill": "check",
+  "file": "skills/check/scripts/flicker.py",
+  "does": "Measures how much a film crawls and flickers from picture to picture, in places that hardly move.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_pictures",
+  "sources": [],
+  "for": [
+   "how many samples, so that walls do not crawl?",
+   "walls crawl enough"
+  ]
+ },
+ {
+  "name": "mend",
+  "skill": "check",
+  "file": "skills/check/scripts/mend.py",
+  "does": "Makes single missing or spoiled pictures of a film out of their neighbours, so that nothing has to be rendered again.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_mend",
+  "sources": [
+   "backyard-pov"
+  ],
+  "for": [
+   "can I make that one picture out of its neighbours?",
+   "one picture black in a shot in which nothing moves on the card, a thing that came to rest (seen several times, cause not proven)",
+   "one thing black, unlit or missing in ONE picture let a thing that comes to rest creep on invisibly",
+   "\"something flashed\" the second before and after, every picture",
+   "one spoiled picture made out of its neighbours; how many samples",
+   "a picture is black, or its lamp dropped out a render fault"
+  ]
+ },
+ {
+  "name": "one_picture",
+  "skill": "check",
+  "file": "skills/check/scripts/one_picture.py",
+  "does": "Finds things that look wrong in ONE picture only, for 1/24 of a second, also small ones and beside quick movement.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_pictures",
+  "sources": [],
+  "for": [
+   "is something black, missing or doubled for ONE picture?",
+   "one thing black, unlit or missing in ONE picture let a thing that comes to rest creep on invisibly"
+  ]
+ },
+ {
+  "name": "pictures",
+  "skill": "check",
+  "file": "skills/check/scripts/pictures.py",
+  "does": "Reads the pictures of a film one by one, from a folder of numbered pictures or from a finished film file.",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "test_pictures",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "scene_check",
+  "skill": "check",
+  "file": "skills/check/scripts/scene_check.py",
+  "does": "Checks in seconds what the renderer will really get from a Blender scene, without rendering and without the card.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_scene_check",
+  "sources": [
+   "headless-cinema"
+  ],
+  "for": [
+   "what will the renderer really get?",
+   "health of the scene",
+   "missing texture, surface right in front of the lens",
+   "9 long render as pure light: how many samples, scene check, every sixth picture first, look, then the rest"
+  ]
+ },
+ {
+  "name": "tells",
+  "skill": "check",
+  "file": "skills/check/scripts/tells.py",
+  "does": "Names what gives a picture away as computer-made, by looking at a Blender scene through its camera.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_tells",
+  "sources": [
+   "zero-crew-studio",
+   "blender-skills",
+   "film-realism-workflow",
+   "filament"
+  ],
+  "for": [
+   "what gives this picture away as computed?",
+   "one sees",
+   "trees whose leaves are single copies --not \"TREE_\"",
+   "black wedges, dotted lines along an edge, squares in the light",
+   "something floats, razor edges, one flat gloss, flat light, wrong size",
+   "glass or water inside out; a dark hole in a body",
+   "a round thing has corners at its outline",
+   "\"flat\", \"like an advertisement\", \"like 3D\" can you point to where the light comes from? no main light, sky too strong, no light from below",
+   "7 what gives it away? Correct the list, then look at one 4K picture, pieces at full size, beside a real photo",
+   "a round thing with corners"
+  ]
+ },
+ {
+  "name": "viewings",
+  "skill": "check",
+  "file": "skills/check/scripts/viewings.py",
+  "does": "Prepares three viewings of a finished shot or preview, each with one job, and a table for what you see.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_viewings",
+  "sources": [
+   "zero-crew-studio",
+   "dkundel"
+  ],
+  "for": [
+   "fingers melt, a thing passes through a hand, a cup fills by itself",
+   "does something blink, jump, stand dead, or sound without a cause?",
+   "something blinks, a part moves in jerks, a bang without a cause, a sudden movement without a sound ",
+   "camera too fast, blurred background shots_check (column speed, lines about blur)",
+   "\"something flashed\" the second before and after, every picture",
+   "8 small moving version with sound: what lets it live, three viewings, at most four rounds",
+   "beautiful still, strange film stills hide time"
+  ]
+ },
+ {
+  "name": "farm",
+  "skill": "render",
+  "file": "skills/render/scripts/farm.py",
+  "does": "Runs commands on the other computers of a home network, sends files there, looks at jobs, stops them, gets results.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_farm",
+  "sources": [],
+  "for": [
+   "a command on another computer of the house: send, run, look, stop, fetch",
+   "a job does not see drive Z: it was started by plain SSH",
+   "an exam with 20 of 255 everywhere another Blender version or colour setting, a texture missing"
+  ]
+ },
+ {
+  "name": "farm_clean",
+  "skill": "render",
+  "file": "skills/render/scripts/farm_clean.py",
+  "does": "Cleans the noise out of pictures that farm_raw_layers.py has saved, exactly as Blender itself would have done it.",
+  "runs": "blender",
+  "needs": [],
+  "card": "optional",
+  "test": "test_farm_clean",
+  "sources": [
+   "oidn"
+  ],
+  "for": [
+   "noise cleaned on another card than the one that draws"
+  ]
+ },
+ {
+  "name": "farm_raw_layers",
+  "skill": "render",
+  "file": "skills/render/scripts/farm_raw_layers.py",
+  "does": "Leaves the noise in the pictures of any drawing program in Blender and saves all that cleaning them later needs.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_farm_clean",
+  "sources": [],
+  "for": [
+   "noise cleaned on another card than the one that draws"
+  ]
+ },
+ {
+  "name": "farm_remap",
+  "skill": "render",
+  "file": "skills/render/scripts/farm_remap.py",
+  "does": "Turns the file paths of a scene to their place on another computer, and ends Blender if a file is missing.",
+  "runs": "blender",
+  "needs": [],
+  "card": "no",
+  "test": "test_farm",
+  "sources": [],
+  "for": [
+   "a scene's files listed, its paths turned on another computer"
+  ]
+ },
+ {
+  "name": "farm_share",
+  "skill": "render",
+  "file": "skills/render/scripts/farm_share.py",
+  "does": "Lets several computers draw one film in small batches and checks every picture that comes back before it is used.",
+  "runs": "python",
+  "needs": [
+   "blender"
+  ],
+  "card": "optional",
+  "test": "test_farm",
+  "sources": [],
+  "for": [
+   "one film drawn by several computers"
+  ]
+ },
+ {
+  "name": "farm_there",
+  "skill": "render",
+  "file": "skills/render/scripts/farm_there.py",
+  "does": "The helper that farm.py puts on every other computer; it takes files, gives files, starts jobs and says how they are.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_farm",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "picture_gate",
+  "skill": "render",
+  "file": "skills/render/scripts/picture_gate.py",
+  "does": "Finds single faulty pictures in a rendered film, like a lamp that dropped out, a missing thing, a half written file.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_picture_gate",
+  "sources": [],
+  "for": [
+   "is something black, missing or doubled for ONE picture?",
+   "single faulty pictures in a film found, and drawn again",
+   "to know whether two cards, versions or settings give the same picture",
+   "one picture darker than its neighbours a lamp dropped out",
+   "a lamp is missing in one picture happens at random, more often with light linking"
+  ]
+ },
+ {
+  "name": "render_film",
+  "skill": "render",
+  "file": "skills/render/scripts/render_film.py",
+  "does": "Draws a long film on this computer without waste, every sixth picture first, and goes on after a crash or a stop.",
+  "runs": "python",
+  "needs": [
+   "blender"
+  ],
+  "card": "optional",
+  "test": "test_render_film",
+  "sources": [
+   "gary-hometown-3d",
+   "headless-cinema"
+  ],
+  "for": [
+   "a whole film drawn on this computer, with everything that goes wrong at night taken care of",
+   "to know how far a render is, also one that somebody else has started",
+   "two versions in one shot the script was edited while it was drawn",
+   "\"busy\" for an hour without a picture nobody looked at the files"
+  ]
+ },
+ {
+  "name": "build",
+  "skill": "browser",
+  "file": "skills/browser/scripts/build.mjs",
+  "does": "Packs a page script and everything it imports (Three.js) into one file that runs without internet.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "no",
+  "test": "test_frames",
+  "sources": [
+   "three",
+   "esbuild"
+  ],
+  "for": [
+   "to pack a page and its packages into one file"
+  ]
+ },
+ {
+  "name": "frames",
+  "skill": "browser",
+  "file": "skills/browser/scripts/frames.mjs",
+  "does": "Films a Three.js page picture by picture in real 4K, with the motion blur and the open lens of a camera.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "optional",
+  "test": "test_frames",
+  "sources": [
+   "three",
+   "teddyaisi"
+  ],
+  "for": [
+   "a film or single pictures of a Three.js page, real 4K, true motion blur"
+  ]
+ },
+ {
+  "name": "page_look",
+  "skill": "browser",
+  "file": "skills/browser/scripts/page_look.mjs",
+  "does": "Opens an HTML page in an invisible browser, waits until it is ready and takes a picture of it; can also ask the page something.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "optional",
+  "test": "test_page_look",
+  "sources": [
+   "playwright"
+  ],
+  "for": [
+   "to open any page invisibly, take a picture, ask it something"
+  ]
+ },
+ {
+  "name": "page_look_gpu",
+  "skill": "browser",
+  "file": "skills/browser/scripts/page_look_gpu.mjs",
+  "does": "Opens a page that needs WebGPU and lets the processor do the work of the graphics card; stops if it would get a real one.",
+  "runs": "node",
+  "needs": [
+   "node-modules"
+  ],
+  "card": "no",
+  "test": "test_picture_gpu",
+  "sources": [
+   "playwright"
+  ],
+  "for": [
+   "the same for a page that needs WebGPU, without the graphics card",
+   "a page with WebGPU takes the graphics card by itself the browser gives it the strongest adapter"
+  ]
+ }
+]
