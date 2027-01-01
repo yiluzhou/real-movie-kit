@@ -1,5 +1,6 @@
 """Takes over cameras that another program has found, for the photos in which scan finds nothing: plain walls, few
-pictures, hardly any overlap. Neural networks guess such cameras in seconds; here they are checked and made exact.
+pictures, hardly any overlap. Neural networks guess such cameras in seconds; here they are checked and, where there are
+enough marks, made exact.
 
     python kit.py run cameras_in RESULT OUT [--pictures FOLDER] [--refine] [--width 1600] [--lens 26]
           RESULT = a folder of WorldMirror 3 or Delta3R (cameras.npz), or any model of COLMAP (cameras, images, points3D
@@ -8,8 +9,8 @@ pictures, hardly any overlap. Neural networks guess such cameras in seconds; her
     --pictures FOLDER   the photos in full size, under the names they had for the other program. Without them it takes
                         the small copies that lie in the result, if there are any
     --refine            COLMAP looks for marks in the photos, `adjust` puts cameras and lens right with them, held by
-                        where they were (--cpu before the tool's name: without a card). Nearly always worth it: a network
-                        is some degrees and centimetres off, and splats learned from that become fog
+                        where they were (--cpu before the tool's name: without a card). Worth it with large photos full of
+                        things. With fewer than 40 marks a photo it would make them worse: then they stay as they are
     --lens 26           the true lens (as on 35 mm film), when it is known
 
 It says what it found: one lens or many (a phone has one: many = guessed), how far the pictures were moved, which ones
@@ -20,7 +21,9 @@ Measured with cameras made wrong on purpose, as a network makes them wrong (proc
   a made-up film of 1.7 m, 27 pictures: 1.6 degrees, 37 mm, lens 27.6 before; .02 degrees, .8 mm, 25.99 after (true 26)
   a small room with plain walls, 112 photos only 480 wide, of which `scan` alone placed 7: 1.5 degrees and 9 cm before,
   .6 to 1 degree and 6 to 7 cm after. Good enough for laying things out, not for sharp splats: larger photos
-Not tried: a real result of these networks; their formats are read after their own description.
+Real results of WorldMirror 3, the same two places: the film .05 degrees, 7 mm; after --refine .03 degrees, 3 mm. The room
+with 8, 24, 112 photos .31, .26, .21 degrees, 1.9 to 1.3 cm; --refine gained nothing there.
+Not tried: a real result of the other networks; their formats are read after their own description.
 """
 
 # The format of WorldMirror 3 after wm_common/utils/export.py and results.py (Apache 2.0), read, not copied. Own code.
@@ -31,6 +34,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import shutil
 import struct
 import sys
@@ -45,6 +49,7 @@ import adjust
 import scan
 
 FLIP = np.diag([1., -1., -1., 1.])  # the others look along +z with y down, we along -z with y up
+ENOUGH = 40  # marks a photo: below, adjusting made every result worse, good or bad (room of the exam, 8 and 24 photos)
 SHAPES = {0: ("SIMPLE_PINHOLE", 3), 1: ("PINHOLE", 4), 2: ("SIMPLE_RADIAL", 4), 3: ("RADIAL", 5), 4: ("OPENCV", 8)}
 
 
@@ -160,6 +165,25 @@ def read_network(d):
     return out, X, C, small
 
 
+def by_order(L, there, pictures, small):
+    """WorldMirror 3 calls the photos image_0000.png ... in the order of their names: which photo is which? Its small
+    copies must look like them, otherwise nothing is believed"""
+    if not pictures or not all(re.fullmatch(r"image_\d+\.(png|jpg)", n[0]) for n in L) or L[0][0] in there:
+        return None
+    P = sorted((p for p in glob.glob(glob.escape(pictures) + "/*")
+        if os.path.splitext(p)[1].lower() in (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff")), key=os.path.basename)
+    if len(P) != len(L):
+        sys.exit("the other program numbered its %d photos, but %s holds %d: give the same folder that it got" % (len(L),
+                pictures, len(P)))
+    for i, p in enumerate(P):
+        a, b = small(i) if small else None, cv2.imread(p)
+        if a is not None and b is not None:
+            a, b = (cv2.resize(q, (32, 32), interpolation=cv2.INTER_AREA).astype(float) for q in (a, b))
+            if np.abs(a - b).mean() > 6:
+                sys.exit("%s is not the photo number %d that the other program saw: give the same folder" % (p, i))
+    return P
+
+
 def read(d):
     if os.path.isfile(d + "/cameras.npz"):
         return read_network(d)
@@ -207,15 +231,16 @@ def take(src, out, pictures=None, width=1600, better=False, true_lens=None, spot
     there = {}
     for p in glob.glob(glob.escape(pictures or src + "/images") + "/**/*", recursive=True):
         there.setdefault(os.path.basename(p).lower(), p)
+    numbered = by_order(L, there, pictures, small)
     use, F, shift, lost = [], [], [], []
     W = H = None
     for i, (name, w, h, (fx, fy, cx, cy, k1, k2), m) in enumerate(L):
-        p = there.get(os.path.basename(name.replace("\\", "/")).lower())
+        p = numbered[i] if numbered else there.get(os.path.basename(name.replace("\\", "/")).lower())
         im = cv2.imread(p) if p else small(i) if small and not pictures else None
         if im is None:
             lost.append(name)
             continue
-        if abs(im.shape[1] / im.shape[0] / (w / h) - 1) > .02:
+        if abs(im.shape[1] / im.shape[0] / (w / h) - 1) > .035:  # WorldMirror stretches to sides of 16 pixels
             sys.exit("%s is %d x %d, the other program saw %d x %d: it had cut the photo. Give --pictures the photos as "
                 "it saw them" % (name, im.shape[1], im.shape[0], w, h))
         if W is None:
@@ -251,6 +276,12 @@ def take(src, out, pictures=None, width=1600, better=False, true_lens=None, spot
         if q is None:
             sys.exit("NOTHING TO HOLD ON TO: hardly any marks in the photos. Run it without --refine; the cameras then "
                 "stay a guess")
+        few = np.median(q["marks"])
+        if few < ENOUGH:
+            print("KEPT AS THEY WERE: only %d marks in the middle photo (%d are needed). With so few, putting right makes "
+                "cameras worse. Larger photos or more of them help" % (few, ENOUGH))
+            better = False
+    if better:
         N, f, k1, e, k2 = q["M"], q["f"], q["k1"], q["error"], 0.
         weak = [int(i) for i in np.flatnonzero(q["marks"] < 15)]
         size = np.median(np.linalg.norm(M[:, :3, 3] - np.median(M[:, :3, 3], 0), axis=1)) + 1e-9

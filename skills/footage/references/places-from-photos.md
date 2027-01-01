@@ -51,9 +51,18 @@ $K splats shoot place.ply place_start.json look --width 1280     # what one sees
 $K splats shoot place.ply CAMERA.json pictures --width 3840 --exr
 ```
 
-[Mundus Dev](https://github.com/speridlabs/mundus-dev) by Speridlabs does it on one's own computer (read on 2027-01-01, not run by us): Linux, an NVIDIA card with 24 GB; `fast` takes a minute and 20 GB of download, `dev` 11 to 15 minutes and 64 GB, and also makes what is hidden from the start. Ask it for `--format ply`. Its rules, in short: pictures and films made with it may be used, also commercially below 5 million dollars of yearly income; the program itself must not be passed on commercially or offered as a service; say that it is made by AI where the law wants it. Its first step, the panorama model iris-360, is only for non-commercial use outside of production: with a panorama of your own (`--panorama`, 2:1, at least 2048 wide) that step is not needed.
+[Mundus Dev](https://github.com/speridlabs/mundus-dev) by Speridlabs does it on one's own computer (`fast` run by us on 2027-01-01 with a panorama of our own): Linux, an NVIDIA card with 24 GB; `fast` takes a minute and 20 GB of download, `dev` 11 to 15 minutes and 64 GB, and also makes what is hidden from the start. Ask it for `--format ply`. Its rules, in short: pictures and films made with it may be used, also commercially below 5 million dollars of yearly income; the program itself must not be passed on commercially or offered as a service; say that it is made by AI where the law wants it. Its first step, the panorama model iris-360, is only for non-commercial use outside of production: with a panorama of your own (`--panorama`, 2:1, at least 2048 wide) that step is not needed.
 
-- **Stay near the start:** .5 to 1.5 m, say its makers; with `fast` only turn and breathe. Farther away gaps and stretched surfaces appear.
+**Measured with `fast`** on a room whose true shape we know: a panorama of 4096 x 2048 drawn in Blender went in, six views were compared with the truth. 2 minutes, 13 GB of the card, 3 GB of memory.
+
+| camera | same place | .3 m beside | .6 m | 1 m | .5 m ahead |
+|---|---|---|---|---|---|
+| against the true view | 25.2 dB | 22.8 | 20.5 | 18.9 | 23.3 |
+
+- **The shape is right:** walls, table and lamp stand where they belong even 1 m beside the start. Its metre was 15 % too short: set `--size` with something whose size you know.
+- **The picture is soft, also at the start:** some 580 spots on 90 degrees, made wide at every edge, so bright things get a halo and thin ones (a cable) dissolve. That is not enough for a sharp 4K background. Use it for what lies behind a pane, far away or in motion; for a camera that only turns, the panorama itself is sharper. Its own renderer gives the same picture as `splats shoot` (44 to 49 dB apart), so it is the world, not the drawing.
+- **Out of words** it needs more: the panorama step took 18 GB of the card and more than 12 GB of memory. On a PC with 64 GB and other programs open we had to stop it, so its pictures are not judged here.
+- **Stay near the start:** .5 to 1.5 m, say its makers; with `fast` .3 m. Farther away gaps and stretched surfaces appear.
 - **Keep it behind something real:** own floor, own window, own things in front, lit like the place. The invented part far away and a little out of reach is believed; close up it is a painting.
 - It is invented: no measures of a real place, no real address, and nothing in it moves. Water, smoke, leaves and people have to be added.
 - Scripts, signs and faces in it are nonsense. Look for them in a large picture before the long render.
@@ -68,7 +77,7 @@ $K splats train "$KIT/skills/footage/data/exam_workshop" room.ply --width 320 --
 $K splat_exam room.ply views.jpg
 ```
 
-**To beat: 23.5 dB on the photos kept aside, 18.0 dB on the control views** (8 minutes, 3,500 steps, 5 threads). It is a ruler for changes of the program, not an example of quality: one recognises bench, box and window, the walls are still clouds and the lamp is missing. With `--steps 3500 --minutes 60` the result no longer depends on the speed of the computer.
+**To beat: 23.5 dB on the photos kept aside, 18.0 dB on the control views** (8 minutes, 3,500 steps, 5 threads). It is a ruler for changes of the program, not an example of quality: one recognises bench, box and window, the walls are still clouds and the lamp is missing. A dense start helps more than true cameras: with cameras and points of WorldMirror 3 the same exam gives 30.1 and 22.0 dB ([walks-and-photos.md](walks-and-photos.md)). With `--steps 3500 --minutes 60` the result no longer depends on the speed of the computer.
 
 `python kit.py test test_splats` checks the calculation itself: pictures against the definition, gradients against trying it out.
 

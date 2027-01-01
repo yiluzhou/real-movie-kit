@@ -69,6 +69,28 @@ ok("its points come along", np.abs(np.stack([v[q] for q in "xyz"], 1) - X).max()
 from camfile import Cam
 ok("the other tools can read it", Cam(W + "/a/camera.json").n == n)
 
+# as a real result of WorldMirror 3 came: its own numbers for names, photos stretched to sides of 16 pixels
+def numbered(d, which, order=1):
+    os.makedirs(d + "/frames")
+    K = np.tile(np.array([[F, 0, 240], [0, F * 272 / 270, 136], [0, 0, 1]]), (len(which), 1, 1))
+    np.savez(d + "/cameras.npz", c2w=(T[which] @ flip).astype(np.float32), intrinsics=K.astype(np.float32),
+        image_names=np.array(["image_%04d.png" % i for i in range(len(which))]), image_size=np.array([(480, 272)] * len(which)))
+    os.makedirs(d + "_photos")
+    for i, q in enumerate(which):
+        shutil.copy(EXAM + "/pictures/%06d.jpg" % q, d + "_photos/IMG_%d.jpg" % (1000 + 7 * i))
+        im = cv2.resize(cv2.imread(EXAM + "/pictures/%06d.jpg" % which[::order][i]), (480, 272), interpolation=cv2.INTER_CUBIC)
+        np.savez(d + "/frames/%06d.npz" % i, image=im[..., ::-1])
+    return d
+
+
+eight = np.linspace(0, n - 1, 8).round().astype(int)
+j = Q.take(numbered(W + "/real", eight), W + "/real_out", W + "/real_photos")
+ok("photos that were given numbers are found by their order", np.abs(np.array(j["matrix"]) - T[eight]).max() < 1e-3
+    and abs(j["focal_px"] - F) < 2 and j["names"][1] == "image_0001.png", "lens %.2f mm" % j["lens_mm"])
+j = Q.take(W + "/real", W + "/real_kept", W + "/real_photos", better=True)
+ok("--refine with hardly any marks leaves good cameras alone", np.abs(np.array(j["matrix"]) - T[eight]).max() < 1e-3)
+numbered(W + "/mixed", eight, -1)
+
 os.makedirs(W + "/bin/sparse/0")
 d = W + "/bin/sparse/0"
 with open(d + "/cameras.bin", "wb") as c, open(d + "/images.bin", "wb") as im:
@@ -133,6 +155,7 @@ ok("--refine, plain walls and small photos: clearly better", part < .75 and abs(
 # 3 what is wrong is said
 for name, f in (("an empty folder is refused", lambda: Q.take(W, W + "/x")),
     ("missing photos are refused", lambda: Q.take(W + "/film", W + "/y")),
+    ("photos in another order are refused", lambda: Q.take(W + "/mixed", W + "/z", W + "/mixed_photos")),
     ("an old result is not overwritten", lambda: Q.take(W + "/net", W + "/a"))):
     try:
         f()

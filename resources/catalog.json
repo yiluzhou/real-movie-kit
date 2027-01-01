@@ -3615,7 +3615,7 @@
   "url": "https://github.com/Wang-pengfei/WorldMirror-3",
   "category": "footage",
   "what": "Finds cameras, distances and points of a place from photos in any order, hundreds in one go.",
-  "use_for": "Rooms with plain walls and few photos, where COLMAP finds nothing; then cameras_in --refine.",
+  "use_for": "Rooms with plain walls and few photos, where COLMAP finds nothing; then cameras_in.",
   "agent": "python",
   "licence": "Apache-2.0 (code); the trained file names no licence; example pictures under a Tencent licence",
   "commercial": "unclear: trained file",
@@ -3623,7 +3623,7 @@
   "size": "4.6 GB",
   "needs": "Linux, NVIDIA card",
   "verdict": "watch",
-  "why": "Best numbers of its kind by its makers; ask them for the licence of the weights before publishing. Not run by us.",
+  "why": "Run by us on 2027-01-01: 8 photos of a bare room placed within .3 degrees and 2 cm in 1.5 minutes, 9 to 14 GB of the card; its dense points make splats of bare rooms much better. Ask its makers for the licence of the weights before publishing.",
   "kit": "results read by cameras_in",
   "checked": "2027-01-01",
   "source": "repository, docs and https://huggingface.co/wangpengfeiatpolyu/WorldMirror-3"
@@ -6093,7 +6093,7 @@
   "size": "20 GB (fast), 64 GB (dev)",
   "needs": "Linux, NVIDIA card with 24 GB",
   "verdict": "try",
-  "why": "A minute for a place; holds within .5 to 1.5 m of the start. Its panorama step iris-360 is non-commercial. Not run by us.",
+  "why": "`fast` run by us with our own panorama: 2 minutes, 13 GB of the card; shape right, picture too soft for a sharp 4K background. Its panorama step iris-360 is non-commercial.",
   "kit": "its worlds are read by splats world",
   "checked": "2027-01-01",
   "source": "README.md, LICENSE.md"

@@ -66,7 +66,7 @@ Nothing to hold on to: plain walls, mirrors, glass, water, leaves in the wind, p
 
 ## When `scan` finds nothing: cameras guessed by a network
 
-Neural networks guess all cameras of a place at once, also where walls are plain and pictures few. They are quick and never quite right: some degrees, some centimetres, often another lens for every picture. `cameras_in` takes their result over and puts it right with the marks that there are.
+Neural networks guess all cameras of a place at once, also where walls are plain and pictures few. They are quick and never exact: from some tenths of a degree to some degrees, a centimetre or more, often another lens for every picture. `cameras_in` takes their result over and puts it right with the marks that there are.
 
 ```bash
 $K cameras_in RESULT walk --pictures PHOTOS --refine       # RESULT: a folder of WorldMirror 3 or Delta3R, or any COLMAP model
@@ -78,7 +78,22 @@ $K scan look walk                                          # then on as above: p
 | a film of 1.7 m way, 27 pictures, enough to hold on to | 1.6 degrees, 37 mm, lens 27.6 | **.02 degrees, .8 mm, lens 25.99** (true 26) |
 | a small room with plain walls, 112 photos only 480 pixels wide; `scan` alone placed 7 of them | 1.5 degrees, 9 cm | .6 to 1 degree, 6 to 7 cm |
 
-COLMAP's own adjuster pulled the room 5 degrees away from the truth, even when it began with the true cameras: with few marks the wrong ones win. `adjust` takes their weight away and holds every camera near the place it came with. In the second case the result is good enough for laying out a room, not for sharp splats: take larger photos.
+**A real network, measured** on 2027-01-01 with WorldMirror 3 on the same two places, whose cameras are known (RTX 3090, 9 to 14 GB of it, 9.6 GB of memory):
+
+| photos | time | WorldMirror alone | after `--refine` |
+|---|---|---|---|
+| room with plain walls, 8 photos, 480 wide | 1.5 minutes | **.31 degrees, 1.9 cm**, lens 24.1 (true 24) | left alone: too few marks |
+| the same, 24 photos | 1.5 minutes | .26 degrees, 1.3 cm | left alone |
+| the same, 112 photos | 2 minutes | .21 degrees, 1.3 cm | .22 degrees, 1.1 cm: nothing gained |
+| the film, 27 pictures, 1120 wide, full of marks | 2 minutes | .05 degrees, 7 mm | **.03 degrees, 3 mm** |
+
+(In the middle; the worst photo was 2 to 4 times as far off. A way of 5 m in the room, of 1.6 m in the film. Most of the time is loading.) So: where photos are large and full of things, `--refine`; in a bare room the network's answer is the better one. With fewer than 40 marks a photo, putting right made every start worse, good or bad, so the tool then leaves the cameras as they are and says so.
+
+**And the place learned from it** (`splats train`, the same 3,500 steps, 320 pixels wide): with WorldMirror's cameras and its dense points the bare room came out far better than with the true cameras and the 2,000 points that COLMAP would give: **30.1 dB against 23.5** on photos kept aside, 22.0 against 18.0 from places beside the walk, in 4 minutes. Walls, shelf and lamp are there instead of fog. With only 2,000 of its points: 26.5 and 18.9. What hardly any photo shows (here the ceiling) stays black.
+
+Two made-up places are not the world: look with `scan look`. Its size is not in metres (here 3.4 to 5.3 times too small): `place set`.
+
+COLMAP's own adjuster pulled the room 5 degrees away from the truth, even when it began with the true cameras: with few marks the wrong ones win. `adjust` takes their weight away and holds every camera near the place it came with. In the second case, 1.5 degrees off at the start, the result is good enough for laying out a room, not for sharp splats.
 
 **Which network?** Most can write a COLMAP model. Look at the licence of the trained file, not only of the code ([resources/footage.md](../../../resources/footage.md)):
 
@@ -86,4 +101,6 @@ COLMAP's own adjuster pulled the room 5 degrees away from the truth, even when i
 - [WorldMirror 3](https://github.com/Wang-pengfei/WorldMirror-3): photos in any order, very good numbers of its makers (1,000 pictures in 4 minutes, 360 degree places). Linux and an NVIDIA card. Its code is Apache 2.0, but **its trained file names no licence** (looked up on 2027-01-01): ask the makers before a film made with it goes online.
 - Delta3R, the sister for video in order: its trained file is under a Tencent licence that **does not allow even its results in the EU, the United Kingdom and South Korea**. A film on the internet is seen there: not for films that are published.
 
-None of these networks was run by us. The formats are read after the makers' own description.
+Only WorldMirror 3 was run by us, in Ubuntu under Windows (WSL 2): `python -m worldmirror3.pipeline --input PHOTOS --output RESULT --export-format frames ply npz`. It gives the photos numbers in the order of their names; `cameras_in --pictures` finds them again and compares each with the small copy. Of the others the formats are read after their makers' description.
+
+**WSL and memory:** Ubuntu keeps every file it has read in memory and takes it from Windows (29 GB after one download). Windows also sets aside memory for what lies on the card. Beside other work, start such a program with a limit: `systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0 COMMAND`.

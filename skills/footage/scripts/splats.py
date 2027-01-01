@@ -837,6 +837,9 @@ def train(folder, out, minutes=20., most=120_000, width=480, gb=6., steps=15000,
     X = X * unit
     A = [(q[0], np.block([[q[1][:3, :3], q[1][:3, 3:] * unit], [np.array([[0, 0, 0, 1.]])]]), *q[2:]) for q in A]
     X, C = X[k], C[k]
+    if len(X) > most // 2:  # a network gives millions: they would fill the memory, and spots multiply by themselves
+        i = np.random.default_rng(3).permutation(len(X))[:most // 2]
+        X, C = X[i], C[i]
     X, C = sprinkle(X, C, [q for i, q in enumerate(A) if i % 8 != 4], min(30000, most // 4) - len(X))
     mk = lambda q: dict(M=T.as_tensor(np.float32(q[1]), device=dev), f=float(q[2]), im=T.as_tensor(q[3]),
         **(dict(mask=T.as_tensor(q[4])) if q[4].any() else {}))
