@@ -41,6 +41,24 @@ To show a place to somebody: `$K splats page place_m.ply OUT.html --at 0,0,1.6 -
 - Nearly empty rooms defeat the camera finder, not this tool ([walks-and-photos.md](walks-and-photos.md)).
 - The phone changed its exposure while walking: `train --light` evens it out.
 
+## A place that nobody filmed
+
+Programs invent a whole place of splats out of words, a few photos or a panorama. For a film that is a backdrop with real depth: a street at dusk behind a window, a valley behind a terrace. `splats world` brings it into our world: upright, in metres, the floor at 0, a camera at the start.
+
+```bash
+$K splats world world.ply place.ply                         # finds the floor; or --floor 1.5, --size .9, --turn 90
+$K splats shoot place.ply place_start.json look --width 1280     # what one sees from the start
+$K splats shoot place.ply CAMERA.json pictures --width 3840 --exr
+```
+
+[Mundus Dev](https://github.com/speridlabs/mundus-dev) by Speridlabs does it on one's own computer (read on 2027-01-01, not run by us): Linux, an NVIDIA card with 24 GB; `fast` takes a minute and 20 GB of download, `dev` 11 to 15 minutes and 64 GB, and also makes what is hidden from the start. Ask it for `--format ply`. Its rules, in short: pictures and films made with it may be used, also commercially below 5 million dollars of yearly income; the program itself must not be passed on commercially or offered as a service; say that it is made by AI where the law wants it. Its first step, the panorama model iris-360, is only for non-commercial use outside of production: with a panorama of your own (`--panorama`, 2:1, at least 2048 wide) that step is not needed.
+
+- **Stay near the start:** .5 to 1.5 m, say its makers; with `fast` only turn and breathe. Farther away gaps and stretched surfaces appear.
+- **Keep it behind something real:** own floor, own window, own things in front, lit like the place. The invented part far away and a little out of reach is believed; close up it is a painting.
+- It is invented: no measures of a real place, no real address, and nothing in it moves. Water, smoke, leaves and people have to be added.
+- Scripts, signs and faces in it are nonsense. Look for them in a large picture before the long render.
+- A grey preview of our own set can steer it: render a panorama of the grey model and let an image model paint it (idea of its makers; skill `ai-video`).
+
 ## The exam to repeat after every change
 
 `data/exam_workshop` holds 112 drawn photos (480 pixels wide) of the workshop of this kit with their true cameras, and twelve control views from places where the phone never was (2.3 MB). `splat_exam_make` drew them and can make others.

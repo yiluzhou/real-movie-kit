@@ -147,6 +147,8 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 
 | tool | what it does | runs in | card | needs |
 |---|---|---|---|---|
+| [`adjust`](skills/footage/scripts/adjust.py) | Puts cameras right that are nearly right: all cameras, the lens and the marks in the photos at once, held gently by where the cameras were said to be (the work behind `cameras_in --refine`). | module-python | no |  |
+| [`cameras_in`](skills/footage/scripts/cameras_in.py) | Takes over cameras that another program has found, for the photos in which scan finds nothing: plain walls, few pictures, hardly any overlap. | python | optional | colmap |
 | [`camfile`](skills/footage/scripts/camfile.py) | The camera of a filmed clip as solve, scan and place write it, with lens, bending and its place in every picture. | module | no |  |
 | [`find_footage`](skills/footage/scripts/find_footage.py) | Looks for real film and photos that may be used in a film, with licence, maker and page. | python | no |  |
 | [`follow`](skills/footage/scripts/follow.py) | Follows a few hundred small spots through a clip, step 1 of laying 3D things into it (camera tracking). | python | no |  |
@@ -200,6 +202,8 @@ Runs in: **python** = basic environment, **torch**, **optics**, **voice** = envi
 | [`graph`](skills/edit/scripts/graph.py) | Draws graphs that grow and cannot lie, because line, dot, bar, mark and number all come from the same value. | python | no |  |
 | [`recap`](skills/edit/scripts/recap.py) | Makes a recap and a card with the key points for the end of a film out of pictures that already exist, without rendering anything. | python | no |  |
 | [`same_film`](skills/edit/scripts/same_film.py) | Answers whether a new version is still the film that was approved, and names every place where the two differ. | python | no |  |
+| [`talk`](skills/edit/scripts/talk.py) | Cuts a filmed talk, interview or explanation by its words: strike them out in a text file, picture and sound follow. | python | no |  |
+| [`talk_words`](skills/edit/scripts/talk_words.py) | Writes down every word of a filmed talk with the moment at which it is spoken: the first step of `talk`, which cuts the clip by its words. | voice | no | whisper-turbo |
 | [`titles`](skills/edit/scripts/titles.py) | Draws words, lines and rings into a picture, exact to a fraction of a pixel, so that nothing shimmers when it glides. | module-python | no |  |
 | [`two_versions`](skills/edit/scripts/two_versions.py) | Lists every difference between two versions of the same film of equal length, in the picture and in the sound. | python | no |  |
 

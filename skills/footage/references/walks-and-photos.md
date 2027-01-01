@@ -62,4 +62,28 @@ One unit of COLMAP is not a metre: `place set` with one known length, then `scan
 | the photos have different sizes | two phones, or one held upright and sideways | one phone, one way of holding it |
 | everything right, but ten times too large | metres not set | `place set --known`, then `scan like` |
 
-Nothing to hold on to: plain walls, mirrors, glass, water, leaves in the wind, people who move. Stronger tools for plain walls exist (Depth Anything 3, DMap; [resources/footage.md](../../../resources/footage.md)), none tried here.
+Nothing to hold on to: plain walls, mirrors, glass, water, leaves in the wind, people who move. For plain walls see the next section.
+
+## When `scan` finds nothing: cameras guessed by a network
+
+Neural networks guess all cameras of a place at once, also where walls are plain and pictures few. They are quick and never quite right: some degrees, some centimetres, often another lens for every picture. `cameras_in` takes their result over and puts it right with the marks that there are.
+
+```bash
+$K cameras_in RESULT walk --pictures PHOTOS --refine       # RESULT: a folder of WorldMirror 3 or Delta3R, or any COLMAP model
+$K scan look walk                                          # then on as above: place set, splats train, footage
+```
+
+| made wrong on purpose | before | after `--refine` |
+|---|---|---|
+| a film of 1.7 m way, 27 pictures, enough to hold on to | 1.6 degrees, 37 mm, lens 27.6 | **.02 degrees, .8 mm, lens 25.99** (true 26) |
+| a small room with plain walls, 112 photos only 480 pixels wide; `scan` alone placed 7 of them | 1.5 degrees, 9 cm | .6 to 1 degree, 6 to 7 cm |
+
+COLMAP's own adjuster pulled the room 5 degrees away from the truth, even when it began with the true cameras: with few marks the wrong ones win. `adjust` takes their weight away and holds every camera near the place it came with. In the second case the result is good enough for laying out a room, not for sharp splats: take larger photos.
+
+**Which network?** Most can write a COLMAP model. Look at the licence of the trained file, not only of the code ([resources/footage.md](../../../resources/footage.md)):
+
+- [LingBot-Map](https://github.com/Robbyant/lingbot-map): code and trained files Apache 2.0, for long walks. [Depth Anything 3](https://github.com/ByteDance-Seed/Depth-Anything-3): writes COLMAP; some trained files non-commercial.
+- [WorldMirror 3](https://github.com/Wang-pengfei/WorldMirror-3): photos in any order, very good numbers of its makers (1,000 pictures in 4 minutes, 360 degree places). Linux and an NVIDIA card. Its code is Apache 2.0, but **its trained file names no licence** (looked up on 2027-01-01): ask the makers before a film made with it goes online.
+- Delta3R, the sister for video in order: its trained file is under a Tencent licence that **does not allow even its results in the EU, the United Kingdom and South Korea**. A film on the internet is seen there: not for films that are published.
+
+None of these networks was run by us. The formats are read after the makers' own description.

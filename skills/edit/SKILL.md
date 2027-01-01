@@ -1,6 +1,6 @@
 ---
 name: edit
-description: Joins, labels, compares and delivers films with plain programs, no cutting software. Checks every cut and the phone size, proves that a new version is still the film that was approved, matches the colours of two cameras, lays two recordings together by sound, removes hum, loops a sound, draws titles that do not tremble and graphs that cannot lie, makes a recap from finished pictures, exports real 4K with right colour labels and loudness. Use for cutting, titles, captions, numbers, charts, easing, "too fast", "feels like slides", "what changed between these two films", a washed-out or too loud upload, and the last check of a finished file.
+description: Joins, labels, compares and delivers films with plain programs, no cutting software. Cuts a filmed talk or interview by its words (ums, slips, double takes, long pauses). Checks every cut and the phone size, proves that a new version is still the film that was approved, matches the colours of two cameras, lays two recordings together by sound, removes hum, loops a sound, draws titles that do not tremble and graphs that cannot lie, makes a recap from finished pictures, exports real 4K with right colour labels and loudness. Use for cutting, "take out the ums", "make this interview tighter", titles, captions, numbers, charts, easing, "too fast", "feels like slides", "what changed between these two films", a washed-out or too loud upload, and the last check of a finished file.
 ---
 
 # Edit
@@ -23,6 +23,7 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show cuts          # the m
 
 | you want | use |
 |---|---|
+| a filmed talk, interview, explanation cut by its words | `talk_words`, `talk`: [references/filmed-talk.md](references/filmed-talk.md) |
 | every cut as a strip, movement before and after, one picture of each shot as large as on a phone | `cuts` |
 | is the new version still the approved film? seconds gone or new, other shots, other light | `same_film` (first) |
 | every picture and the sound of two films of equal length: single bad pictures, small words, 45 ms late | `two_versions` (then) |
@@ -80,4 +81,4 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; python "$KIT/kit.py" show cuts          # the m
 
 ## Sources
 
-[HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen (Apache 2.0): movement across cuts, judging fields. [rea-video](https://github.com/JuneYaooo/rea-video) (Apache 2.0): order of a comparison. [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) by kajisho5 (MIT): colour, sync, hum, loop, strip. [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache 2.0) and [text-to-lottie](https://github.com/diffusionstudio/lottie) (MIT): order of a graph. [guwen-cinema-studio](https://github.com/10291124jcjc-dotcom/guwen-cinema-studio) by DDJCXX (MIT): recap and key points. All code here is own. Outside projects: [resources/edit.md](../../resources/edit.md).
+[HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen (Apache 2.0): movement across cuts, judging fields. [rea-video](https://github.com/JuneYaooo/rea-video) (Apache 2.0): order of a comparison. [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) by kajisho5 (MIT): colour, sync, hum, loop, strip. [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache 2.0) and [text-to-lottie](https://github.com/diffusionstudio/lottie) (MIT): order of a graph. [guwen-cinema-studio](https://github.com/10291124jcjc-dotcom/guwen-cinema-studio) by DDJCXX (MIT): recap and key points. Filmed talk: [ChatCut agent plugin](https://github.com/ChatCut-Inc/agent-plugin) (Apache 2.0), [Diffusion Studio editor](https://github.com/diffusionstudio/editor) (MPL 2.0), ideas in own words. All code here is own. Outside projects: [resources/edit.md](../../resources/edit.md).

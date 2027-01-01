@@ -61,7 +61,7 @@ def wait(need, why):
 
 
 class Spoken:
-    def __init__(s, threads=4):
+    def __init__(s, threads=4, **config):
         """the large layers in 8 bits, read one after the other: nine times as fast as with full numbers"""
         wait(float(os.environ.get('SPOKEN_NEEDS', 14)), 'to begin')
         from transformers import WhisperForConditionalGeneration, WhisperProcessor, WhisperConfig, GenerationConfig
@@ -73,7 +73,7 @@ class Spoken:
         f = safe_open(os.path.join(W, 'model.safetensors'), 'pt')
         have = set(f.keys())
         with torch.device('meta'):
-            s.m = WhisperForConditionalGeneration(WhisperConfig.from_pretrained(W)).eval()
+            s.m = WhisperForConditionalGeneration(WhisperConfig.from_pretrained(W, **config)).eval()
 
         def fill(y, where):
             for n, _ in list(y.named_parameters()):

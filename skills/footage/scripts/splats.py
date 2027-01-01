@@ -10,6 +10,10 @@ every one of the photos; from places between the photos they look like a photo t
           exposure. An empty file PLACE.ply.stop ends it in order
     python kit.py run splats metres PLACE.ply SCAN PLACE.json OUT.ply
           from the units of scan into metres, z up, after place has set PLACE.json
+    python kit.py run splats world WORLD.ply OUT.ply [--floor auto|1.5] [--size 1] [--turn 0]
+          a world that a program invented out of words, photos or a panorama (Mundus and others: x right, y down, z
+          ahead, the start at 0) -> ours: z up, floor at 0, the start at eye height, looking along +y. --floor: how deep
+          the floor lies below the start; auto looks for it. --size: made larger. OUT_start.json: a camera at the start
     python kit.py run splats shoot PLACE.ply CAMERA.json OUT [--frames 1-120] [--width 3840] [--exr] [--blur 8]
           pictures for our camera (the format of camfile: scan, place and `camera` below write it). Processor only, some
           seconds a picture in 4K. --exr: light instead of screen colours, with depth and cover, for laying our things
@@ -949,6 +953,53 @@ def metres(ply, folder, place, out):
     print('1 unit = %.4f m, %s' % (s, out))
 
 
+def floor_below(S, near=6.):
+    """how deep the floor lies below the start (place z up, start at 0), and how sure: the level, .4 to 3.5 m below, on
+    which most of what one sees from above lies flat"""
+    x, a = S['x'], 1 / (1 + np.exp(-S['o']))
+    r = np.linalg.norm(x[:, :2], axis=1)
+    k = (r > .5) & (r < near) & (x[:, 2] < -.4) & (x[:, 2] > -3.5) & (a > .3)
+    if k.sum() < 50:
+        return None, 0.
+    e = np.sort(np.exp(S['s'][k]), 1)
+    # its area as seen from above, every square of 20 cm counts once: ten spots on one leaf are not a floor
+    lie = np.abs(np.take_along_axis(turning(S['q'][k])[:, 2], np.argmin(S['s'][k], 1)[:, None], 1))[:, 0]
+    w = lie * np.minimum(e[:, 1] * e[:, 2], .02) + 1e-6
+    z = x[k, 2]
+    cell = np.floor(x[k, :2] / .2).astype(int) @ (1, 1000)
+    best = (0., None)
+    for h in np.arange(-3.5, -.4, .02):
+        m = np.abs(z - h) < .06
+        n = len(np.unique(cell[m & (w > 1e-5)]))
+        if n > best[0]:
+            best = (n, h)
+    m = np.abs(z - best[1]) < .06
+    return -float(np.average(z[m], weights=w[m])), float(best[0] * .04 / (math.pi * (near ** 2 - .25)))
+
+
+def world(ply, out, floor='auto', size=1., turn=0.):
+    S = move(load(ply), size, [[1, 0, 0], [0, 0, 1], [0, -1, 0]])
+    if floor == 'auto':
+        deep, share = floor_below(S)
+        if deep is None or share < .05:
+            sys.exit('NO FLOOR found below the start: say it with --floor METRES (a person looks from about 1.5)')
+        print('floor %.2f m below the start, seen on %.0f %% of the ground around it%s' % (deep, 100 * share,
+                '' if 1 < deep < 2 else '. A person looks from about 1.5 m: does --size %.2f make the doors right?' % (
+                    1.5 / deep)))
+    else:
+        deep = float(floor)
+    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    save(out, move(S, 1., [[c, -s, 0], [s, c, 0], [0, 0, 1]], (0, 0, deep)))
+    M = np.eye(4)
+    M[:3, :3] = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]) @ [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+    M[2, 3] = deep
+    q = out.rsplit('.', 1)[0] + '_start.json'
+    json.dump(dict(kind='placed', width=1920, height=1080, fps=24, first=0, n=1, focal_px=1280., lens_mm=24., k1=0.,
+            k2=0., points=[], frames=[1], matrix=[M.tolist()]), open(q, 'w'))
+    print('%d spots: %s. Look: splats shoot %s %s FOLDER. Such worlds hold within .5 to 1.5 m of the start' % (
+            len(S['x']), out, out, q))
+
+
 def cut(ply, out, box, keep=True):
     S = load(ply)
     b = np.array(box, float).reshape(2, 3)
@@ -960,7 +1011,7 @@ def cut(ply, out, box, keep=True):
 if __name__ == '__main__':
     A = sys.argv[1:]
     opt = lambda n, d=None: A[A.index(n) + 1] if n in A else d
-    if not A or A[0] not in ('train', 'shoot', 'metres', 'cut', 'page'):
+    if not A or A[0] not in ('train', 'shoot', 'metres', 'world', 'cut', 'page'):
         sys.exit(__doc__)
     if A[0] == 'train':
         train(A[1].rstrip('/'), A[2], float(opt('--minutes', 20)), int(opt('--most', 120000)),
@@ -972,6 +1023,8 @@ if __name__ == '__main__':
         shoot(A[1], A[2], A[3], fr, opt('--width'), '--exr' in A, int(opt('--blur', 0)))
     elif A[0] == 'metres':
         metres(*A[1:5])
+    elif A[0] == 'world':
+        world(A[1], A[2], opt('--floor', 'auto'), float(opt('--size', 1)), float(opt('--turn', 0)))
     elif A[0] == 'cut':
         cut(A[1], A[2], [float(q) for q in opt('--box').split(',')], '--not' not in A)
     else:

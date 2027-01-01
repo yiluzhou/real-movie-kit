@@ -1672,5 +1672,81 @@
   "used_in": [
    "skills/look/scripts/colour_table.py"
   ]
+ },
+ {
+  "id": "worldmirror-3",
+  "kind": "method",
+  "name": "WorldMirror 3 and Delta3R",
+  "by": "Pengfei Wang and others (PolyU, Tencent Hunyuan, CASIA, Peking University)",
+  "url": "https://github.com/Wang-pengfei/WorldMirror-3",
+  "licence": "Apache-2.0 (code); trained files see the catalogue",
+  "took": "the format of its results, read and written down anew; the thought to put guessed cameras right with marks",
+  "used_in": [
+   "skills/footage/scripts/cameras_in.py",
+   "skills/footage/references/walks-and-photos.md"
+  ]
+ },
+ {
+  "id": "mundus-dev",
+  "kind": "text",
+  "name": "Mundus Dev",
+  "by": "Speridlabs",
+  "url": "https://github.com/speridlabs/mundus-dev",
+  "licence": "own licence, no code taken",
+  "took": "the axes and the size of its worlds, how far they hold, as its README says",
+  "used_in": [
+   "skills/footage/scripts/splats.py",
+   "skills/footage/references/places-from-photos.md"
+  ]
+ },
+ {
+  "id": "chatcut",
+  "kind": "method",
+  "name": "ChatCut agent plugin, talking-head-guide",
+  "by": "ChatCut",
+  "url": "https://github.com/ChatCut-Inc/agent-plugin",
+  "licence": "Apache-2.0",
+  "took": "what to keep and what to strike in filmed talk, in own words",
+  "used_in": [
+   "skills/edit/references/filmed-talk.md",
+   "skills/edit/scripts/talk.py"
+  ]
+ },
+ {
+  "id": "diffusion-editor",
+  "kind": "method",
+  "name": "Diffusion Studio editor, walkthroughs",
+  "by": "Diffusion Studio",
+  "url": "https://github.com/diffusionstudio/editor",
+  "licence": "MPL-2.0, ideas only",
+  "took": "a gap in the words may be a laugh: look at the loudness; quiet between sentences",
+  "used_in": [
+   "skills/edit/references/filmed-talk.md",
+   "skills/edit/scripts/talk.py"
+  ]
+ },
+ {
+  "id": "openchatcut",
+  "kind": "text",
+  "name": "OpenChatCut, skills for news and beats",
+  "by": "0xsline",
+  "url": "https://github.com/0xsline/OpenChatCut",
+  "licence": "AGPL-3.0, ideas only",
+  "took": "keeping the meaning of what people said; few strong beats instead of all",
+  "used_in": [
+   "skills/edit/references/filmed-talk.md"
+  ]
+ },
+ {
+  "id": "post-mikenevermiss",
+  "kind": "text",
+  "name": "14 repos that make your AI agent way better at video editing",
+  "by": "MIKE (@mikenevermiss)",
+  "url": "https://x.com/mikenevermiss/status/2138722159560102075",
+  "licence": "post, read only",
+  "took": "the list through which eight of the editing projects were found",
+  "used_in": [
+   "skills/edit/references/filmed-talk.md"
+  ]
  }
 ]

@@ -21,6 +21,9 @@ KIT="${CLAUDE_SKILL_DIR}/../.."; K="python $KIT/kit.py run"; python "$KIT/kit.py
 | **a walk** through a room, round a house or a table | `scan cams`, then as above; `scan dense` for its shape | [walks-and-photos.md](references/walks-and-photos.md) |
 | **a handful of photos** of one place | the same with a folder instead of the clip | [walks-and-photos.md](references/walks-and-photos.md) |
 | a walk or photos, and **another camera shall move there** | `scan cams`, `splats train`, `splats shoot` | [places-from-photos.md](references/places-from-photos.md) |
+| photos in which `scan` finds nothing (**plain walls**, few pictures), and cameras that another program has guessed | `cameras_in RESULT OUT --refine` | [walks-and-photos.md](references/walks-and-photos.md) |
+| **no place at all, only words or one photo**: a place generated from text, a world that a program invents, as a background | `splats world` | [places-from-photos.md](references/places-from-photos.md) |
+| **somebody talks** in the clip, and it has to become shorter | `talk`, skill `edit` | [filmed-talk.md](../edit/references/filmed-talk.md) |
 | a finished clip that wants a slightly different camera move | the same | [places-from-photos.md](references/places-from-photos.md) |
 | **one photo**: the camera shall move in it, or one wants distances | `photo3d`, `photo_in_blender` (NVIDIA card) | [one-photo.md](references/one-photo.md) |
 | **a 3D scan** (LiDAR, photogrammetry), or a clip that no tool can follow | marks by hand, scans as a ruler | [marks-and-scans.md](references/marks-and-scans.md) |
@@ -65,7 +68,7 @@ A solver's own error says little. It fell for twelve equal chairs, put half a ro
 | the clip is pale and dark | HDR opened as an ordinary clip | `phone CLIP.mov CLIP.mp4` |
 | the thing is lit where the sun does not come | no edge of the sun told | `shot.sunlit`, outlines read from the clip |
 | a shadow inside a shadow | the thing stands in the shade | move it, or `over lay --twice` |
-| only half of the photos found their place | plain walls, a cut in the walk | [walks-and-photos.md](references/walks-and-photos.md), last table |
+| only half of the photos found their place | plain walls, a cut in the walk | [walks-and-photos.md](references/walks-and-photos.md), last table; `cameras_in` |
 | shreds and spikes in a place of splats | our camera left the filmed way | keep the new picture inside the filmed one |
 | path of the camera false after stabilising | the clip was stabilised first | solve first, stabilise last |
 
@@ -78,7 +81,7 @@ A solver's own error says little. It fell for twelve equal chairs, put half a ro
 
 ## Tests
 
-`python kit.py test footage`: ten of them, without a graphics card, about 12 minutes (`--quick`: 4). `splat_exam`: how good is the trainer, against a room whose truth is known.
+`python kit.py test footage`: nine files, without a graphics card, about 15 minutes (`--quick`: 4). `splat_exam`: how good is the trainer, against a room whose truth is known.
 
 ## Sources
 

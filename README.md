@@ -51,15 +51,15 @@ python kit.py find sun through a window     # tools, pages and outside projects 
 | [`nature`](skills/nature/SKILL.md) | rainforest, lawn, leaves, wind, weather |
 | [`people`](skills/people/SKILL.md) | dressed people of every age with recorded movement and clothes that fold |
 | [`animals`](skills/animals/SKILL.md) | a furry dog that moves like a real one, fur for any animal |
-| [`footage`](skills/footage/SKILL.md) | real clips and photos: find the camera, lay things in, rebuild the place, walk through photos |
+| [`footage`](skills/footage/SKILL.md) | real clips and photos: find the camera, lay things in, rebuild the place, walk through photos or through an invented place |
 | [`audio`](skills/audio/SKILL.md) | recorded sounds, one narrator for a whole film, voices in places, mixing, finding faults without ears |
-| [`edit`](skills/edit/SKILL.md) | cutting, titles, graphs, comparing versions, export |
+| [`edit`](skills/edit/SKILL.md) | cutting, filmed talk cut by its words, titles, graphs, comparing versions, export |
 | [`check`](skills/check/SKILL.md) | what gives a picture away as computed, faults in movement, sound and cuts |
 | [`render`](skills/render/SKILL.md) | long renders that can be stopped, several PCs, time and noise |
 | [`browser`](skills/browser/SKILL.md) | films with Three.js in 4K with real motion blur |
 | [`ai-video`](skills/ai-video/SKILL.md) | when an open video model helps, and how a grey 3D preview steers it |
 
-Also: **[352 outside projects](resources/README.md)** (software, models, libraries, texts) in the same categories, each looked up on its makers' page: licence, size, what for, and an honest verdict, including the ones to avoid.
+Also: **[364 outside projects](resources/README.md)** (software, models, libraries, texts) in the same categories, each looked up on its makers' page: licence, size, what for, and an honest verdict, including the ones to avoid.
 
 ## What it does not do
 

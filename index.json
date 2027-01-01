@@ -1630,6 +1630,38 @@
   ]
  },
  {
+  "name": "adjust",
+  "skill": "footage",
+  "file": "skills/footage/scripts/adjust.py",
+  "does": "Puts cameras right that are nearly right: all cameras, the lens and the marks in the photos at once, held gently by where the cameras were said to be (the work behind `cameras_in --refine`).",
+  "runs": "module-python",
+  "needs": [],
+  "card": "no",
+  "test": "test_cameras_in",
+  "sources": [],
+  "for": []
+ },
+ {
+  "name": "cameras_in",
+  "skill": "footage",
+  "file": "skills/footage/scripts/cameras_in.py",
+  "does": "Takes over cameras that another program has found, for the photos in which scan finds nothing: plain walls, few pictures, hardly any overlap.",
+  "runs": "python",
+  "needs": [
+   "colmap"
+  ],
+  "card": "optional",
+  "test": "test_cameras_in",
+  "sources": [
+   "worldmirror-3",
+   "colmap"
+  ],
+  "for": [
+   "photos in which scan finds nothing (plain walls, few pictures), and cameras that another program has guessed",
+   "only half of the photos found their place plain walls, a cut in the walk"
+  ]
+ },
+ {
   "name": "camfile",
   "skill": "footage",
   "file": "skills/footage/scripts/camfile.py",
@@ -1723,6 +1755,7 @@
    "video-use"
   ],
   "for": [
+   "lips and sound drift apart uneven picture rate of the phone",
    "the clip is pale and dark HDR opened as an ordinary clip"
   ]
  },
@@ -1832,8 +1865,10 @@
   "for": [
    "a walk through a room, round a house or a table",
    "a walk or photos, and another camera shall move there",
+   "cameras_in RESULT OUT --refine walks-and-photos.md",
    "camera found out of the clip alone (80 of 80 pictures; lens 29.3 mm, true 30.0). 18 minutes at 640 x 360, 2,563 steps, 94,000 spots: photos it never saw are met with 34.1 dB, likeness .969. A move that nobody filmed, from 7 cm left to 4 cm right of the way and 15 cm nearer than the clip ever came: believable, softer than the clip. 10 cm to the side a chair frays, 15 cm: shreds",
-   "everything right, but ten times too large metres not set"
+   "everything right, but ten times too large metres not set",
+   "1.5 degrees, 9 cm .6 to 1 degree, 6 to 7 cm"
   ]
  },
  {
@@ -1909,7 +1944,8 @@
    "nerfstudio"
   ],
   "for": [
-   "a walk or photos, and another camera shall move there"
+   "a walk or photos, and another camera shall move there",
+   "no place at all, only words or one photo: a place generated from text, a world that a program invents, as a background"
   ]
  },
  {
@@ -1987,7 +2023,8 @@
   "for": [
    "a sound you have: cut, faded, as loud as asked, with the moment it hits; an even sound of any length",
    "CC BY yes",
-   "finer mixing, a voice in a place, recorded sounds"
+   "finer mixing, a voice in a place, recorded sounds",
+   "the room behind the voice jumps another noise before and after the join (a car, a fan)"
   ]
  },
  {
@@ -2362,6 +2399,43 @@
   "for": [
    "is the new version still the film that was approved?",
    "is the new version still the approved film? seconds gone or new, other shots, other light"
+  ]
+ },
+ {
+  "name": "talk",
+  "skill": "edit",
+  "file": "skills/edit/scripts/talk.py",
+  "does": "Cuts a filmed talk, interview or explanation by its words: strike them out in a text file, picture and sound follow.",
+  "runs": "python",
+  "needs": [],
+  "card": "no",
+  "test": "test_talk",
+  "sources": [
+   "chatcut",
+   "diffusion-editor"
+  ],
+  "for": [
+   "a filmed talk, interview, explanation cut by its words",
+   "a word loses its end or beginning words run into one another",
+   "somebody talks in the clip, and it has to become shorter"
+  ]
+ },
+ {
+  "name": "talk_words",
+  "skill": "edit",
+  "file": "skills/edit/scripts/talk_words.py",
+  "does": "Writes down every word of a filmed talk with the moment at which it is spoken: the first step of `talk`, which cuts the clip by its words.",
+  "runs": "voice",
+  "needs": [
+   "whisper-turbo"
+  ],
+  "card": "no",
+  "test": "test_talk_words",
+  "sources": [
+   "whisper"
+  ],
+  "for": [
+   "a filmed talk, interview, explanation cut by its words"
   ]
  },
  {
